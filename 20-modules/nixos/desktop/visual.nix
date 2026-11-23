@@ -4,6 +4,14 @@
   ...
 }:
 
+let
+  # Only the cursor theme out of sweet-nova (which also ships an SDDM theme,
+  # Kvantum, Plasma look-and-feel, etc. that we don't want installed).
+  sweet-cursors = pkgs.runCommand "sweet-cursors" { } ''
+    mkdir -p $out/share/icons
+    cp -r ${pkgs.sweet-nova}/share/icons/Sweet-cursors $out/share/icons/
+  '';
+in
 {
   programs.hyprland = {
     enable = true;
@@ -40,6 +48,15 @@
     enable = true;
     enableHidpi = true;
     wayland.enable = true;
+    # Weston (the NixOS default) never draws the pointer on the real screen
+    # here; KWin is SDDM's upstream default and handles cursors properly.
+    wayland.compositor = "kwin";
+    # The greeter runs as the `sddm` user under Weston, which can only see
+    # system-wide icon themes. Without one, the pointer is invisible.
+    settings.Theme = {
+      CursorTheme = "Sweet-cursors";
+      CursorSize = 24;
+    };
   };
 
   programs.qylock = {
@@ -89,6 +106,7 @@
 
   environment.systemPackages = with pkgs; [
     sddm-astronaut
+    sweet-cursors # system-wide so both SDDM and Hyprland can find it
     foot
     hypridle
     hyprlock
