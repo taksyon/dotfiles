@@ -1,0 +1,22 @@
+# ShellCheck configuration — https://www.shellcheck.net/wiki/Directive
+#
+# Applies to every script under this directory. Override per-file or
+# per-line with `# shellcheck disable=SCxxxx` where genuinely needed.
+
+# Assume bash when a script has no shebang (e.g. sourced snippets).
+shell=bash
+
+# Follow `source`/`.` statements to files not passed on the command line,
+# and resolve relative source paths against the script's own directory.
+external-sources=true
+source-path=SCRIPTDIR
+
+# Report everything down to style suggestions.
+severity=style
+
+# Useful opt-in checks that are off by default.
+enable=avoid-nullary-conditions   # SC2244: prefer [ -n "$x" ] over [ "$x" ]
+enable=check-unassigned-uppercase # SC2154 for UPPERCASE vars too
+enable=deprecate-which            # SC2230: prefer `command -v` over `which`
+enable=quote-safe-variables       # SC2248: quote even "safe" variables
+enable=require-double-brackets    # SC2292: prefer [[ ]] in bash
