@@ -13,6 +13,7 @@
       "image/jpg" = "qimgv.desktop";
       "image/jpeg" = "qimgv.desktop";
       "image/webp" = "qimgv.desktop";
+      "application/pdf" = "firefox.desktop";
     };
   };
   home.packages = with pkgs; [
@@ -27,7 +28,6 @@
     vlc
     mpv
 
-    chromium
     # steam
     lutris
     heroic
@@ -52,7 +52,6 @@
     direnv # for vscode extension
     btop
     tmux
-    brave
     tealdeer # Rust impl of tldr package
 
     gcc

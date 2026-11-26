@@ -29,6 +29,7 @@ in
     ../../20-modules/home/apps/vscode.nix
     ../../20-modules/home/apps/caelestia.nix
     ../../20-modules/home/apps/zathura.nix
+    ../../20-modules/home/apps/firefox.nix
 
   ]
   ++ lib.optional (hostModule != null) hostModule;
@@ -47,7 +48,7 @@ in
   # custom file sourcing
   # xdg.configFile."gtk-3.0/gtk.css".source = ./source/gtk/gtk-3.0/gtk.css;
   # xdg.configFile."gtk-4.0/gtk.css".source = ./source/gtk/gtk-4.0/gtk.css;
-  # xdg.configFile."btop/btop.conf".source = ./source/btop/btop.conf;
+  xdg.configFile."btop/btop.conf".source = ./source/btop/btop.conf;
 
   #### foot.ini for reference only. do not source. --> /nix/20-modules/common/shell.nix
   # xdg.configFile."foot/foot.ini".source = ./source/foot/foot.ini;
