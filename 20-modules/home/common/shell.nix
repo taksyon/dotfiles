@@ -20,7 +20,7 @@
       };
       scrollback = {
         lines = 10000;
-        multiplier = 3.0;
+        multiplier = 8.0;
       };
     };
   };

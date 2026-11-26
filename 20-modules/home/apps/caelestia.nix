@@ -43,15 +43,6 @@ in
 
     settings = {
       appearance = {
-        font = {
-          family = {
-            clock = "Rubik";
-            material = "Material Symbols Rounded";
-            mono = "Hack Nerd Font Mono";
-            sans = "Rubik";
-          };
-          size.scale = 1.3;
-        };
         padding.scale = 1;
         rounding.scale = 1;
         spacing.scale = 1;
@@ -64,30 +55,56 @@ in
 
       bar = {
         clock.showIcon = false;
-        # status = {
-        # showAudio = true;
-        # showBattery = false;
-        # };
+        statusIcons = [
+          {
+            id = "lockStatus";
+            enabled = true;
+          }
+          {
+            id = "audio";
+            enabled = true;
+          }
+
+          {
+            id = "bluetooth";
+            enabled = true;
+          }
+          {
+            id = "network";
+            enabled = true;
+          }
+          {
+            id = "battery";
+            enabled = true;
+          }
+        ];
       };
 
-      general.idle.timeouts = [
-        {
-          timeout = 800;
-          idleAction = "lock";
-        }
-        {
-          timeout = 1200;
-          idleAction = "brightnessctl set 1";
-          returnAction = "brightnessctl set 80%";
-        }
-        {
-          timeout = 1600;
-          idleAction = [
-            "systemctl"
-            "suspend-then-hibernate"
+      general = {
+        idle = {
+          inhibitWhenAudio = true;
+
+          timeouts = [
+            {
+              timeout = 800;
+              idleAction = "lock";
+              inhibitWhenAudio = true;
+            }
+            {
+              timeout = 1200;
+              idleAction = "brightnessctl set 1";
+              returnAction = "brightnessctl set 80%";
+            }
+            {
+              timeout = 1600;
+              idleAction = [
+                "systemctl"
+                "suspend-then-hibernate"
+              ];
+            }
           ];
-        }
-      ];
+        };
+      };
 
       paths.wallpaperDir = "~/Pictures/Wallpapers";
     };
@@ -95,7 +112,7 @@ in
     cli = {
       enable = true;
       settings.theme = {
-        enableBtop = true;
+        enableBtop = false;
         enableDiscord = true;
         enableHypr = true;
         enableTerm = true;
