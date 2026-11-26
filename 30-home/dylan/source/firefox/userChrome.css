@@ -12,29 +12,42 @@
 /* 1. Address bar: Firefox gives #urlbar-container a fixed, non-shrinking
  *    width of --urlbar-container-min-width (275px with vertical tabs) plus
  *    room for the downloads/extensions buttons. Lower the floor and let it
- *    flex down; toolbar buttons that don't fit go to the overflow (») menu. */
+ *    flex down; toolbar buttons that don't fit go to the overflow (») menu. 
 :root {
-  --urlbar-container-min-width: 120px !important;
+  --urlbar-container-min-width: 60px !important;
 }
+
 #urlbar-container {
   flex-shrink: 1 !important;
-  min-width: 120px !important;
+  min-width: 60px !important;
 }
+
 #nav-bar,
 #nav-bar-customization-target {
   min-width: 0 !important;
 }
 
+#sidebar-launcher-splitter {
+  min-width: 0 !important;
+}
+
+/* 1b. (disabled — hiding the buttons with CSS stopped the nav bar from
+ *     shrinking; they're removed via browser.tabs.inTitlebar = 0 instead.)
+.titlebar-button {
+  display: none !important;
+}
+
+
 /* 2. Vertical tab strip: in narrow windows, cap the expanded tab strip so it
  *    can't eat most of the space. (Collapse it fully with the sidebar button
- *    if you want icons only.) */
+ *    if you want icons only.) 
 @media (max-width: 800px) {
-  #sidebar-main {
-    max-width: 180px !important;
+  #sidebar-container {
+    max-width: 40px !important;
   }
 }
 
-/* 3. Content area: never enforce a min width on the browser/web content. */
+/* 3. Content area: never enforce a min width on the browser/web content. 
 #browser,
 #tabbrowser-tabbox,
 #tabbrowser-tabpanels,

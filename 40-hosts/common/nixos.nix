@@ -74,6 +74,11 @@
         # set dark theme for firefox
         "browser.theme.content-theme" = 0;
         "browser.theme.toolbar-theme" = 0;
+        # load chrome/userChrome.css (see 20-modules/home/apps/firefox.nix)
+        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+        # don't draw tabs/window buttons in a client-side titlebar (Hyprland
+        # manages windows) — removes close/max/min from the nav bar
+        "browser.tabs.inTitlebar" = 0;
         /*
           "browser.contentblocking.category" = {
                 Value = "strict";

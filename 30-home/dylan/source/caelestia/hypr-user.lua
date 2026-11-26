@@ -10,6 +10,11 @@ hl.monitor({
     cm       = "srgb",
 })
 
+-- Tell XWayland apps to scale 1.5x (96 * 1.5 = 144 DPI)
+hl.on("hyprland.start", function()
+    hl.exec_cmd("echo 'Xft.dpi: 144' | xrdb -merge")
+end)
+
 -- Persistent workspaces (1-10)
 for i = 1, 10 do
     hl.workspace_rule({
@@ -17,6 +22,13 @@ for i = 1, 10 do
         persistent = true,
     })
 end
+
+-- Firefox: fully opaque (overrides caelestia's default window opacity)
+hl.window_rule({
+    match   = { class = "^(firefox|org\\.mozilla\\.firefox)$" },
+    opacity = "1.0 override 1.0 override",
+    opaque  = true,
+})
 
 -- Config options
 hl.config({
@@ -31,6 +43,12 @@ hl.config({
 
     misc = {
         middle_click_paste = false,
+    },
+
+    -- Let XWayland apps render at native resolution instead of being
+    -- upscaled (blurry) by the compositor; they scale themselves via Xft.dpi
+    xwayland = {
+        force_zero_scaling = true,
     },
 
     render = {
@@ -52,3 +70,35 @@ hl.gesture({
     direction = "pinch",
     action    = "fullscreen",
 })
+
+local function is_minecraft(win)
+    if not win then return false end
+    local class = (win.class or ""):lower()
+    local title = (win.title or ""):lower()
+    return class:find("^minecraft") ~= nil or title:find("^minecraft") ~= nil
+end
+
+local dwt_off = false
+local function update_touchpad_dwt(win)
+    local want_off = is_minecraft(win)
+    if want_off == dwt_off then return end
+    dwt_off = want_off
+    hl.config({
+        input = {
+            touchpad = {
+                disable_while_typing = (not want_off) and vars.touchpadDisableTyping,
+            },
+        },
+    })
+end
+
+hl.on("window.active", update_touchpad_dwt)
+-- Minecraft sets its title after mapping, so re-check on title/class changes
+local function recheck_if_active(win)
+    local active = hl.get_active_window()
+    if win and active and win.address == active.address then
+        update_touchpad_dwt(win)
+    end
+end
+hl.on("window.title", recheck_if_active)
+hl.on("window.class", recheck_if_active)
