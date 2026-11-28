@@ -23,12 +23,15 @@ for i = 1, 10 do
     })
 end
 
--- Firefox: fully opaque (overrides caelestia's default window opacity)
+-- Apps that ignore caelestia's default window opacity (entries are regexes)
+local opaque_apps = { "code", "firefox", "org\\.mozilla\\.firefox", }
+
 hl.window_rule({
-    match   = { class = "^(firefox|org\\.mozilla\\.firefox)$" },
+    match   = { class = "^(" .. table.concat(opaque_apps, "|") .. ")$" },
     opacity = "1.0 override 1.0 override",
     opaque  = true,
 })
+
 
 -- Config options
 hl.config({
