@@ -2,6 +2,7 @@
 
 {
   fonts.packages = with pkgs; [
+    intel-one-mono
     nerd-fonts.droid-sans-mono
     nerd-fonts.fira-code
     nerd-fonts.fira-mono
