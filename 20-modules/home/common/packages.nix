@@ -18,6 +18,7 @@
   };
   home.packages = with pkgs; [
 
+    brave
     betterdiscordctl
     discord
     signal-desktop
