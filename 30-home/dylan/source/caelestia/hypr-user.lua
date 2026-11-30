@@ -10,10 +10,19 @@ hl.monitor({
     cm       = "srgb",
 })
 
--- Tell XWayland apps to scale 1.5x (96 * 1.5 = 144 DPI)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--      ▗     ▗                 
+--    ▛▘▜▘▀▌▛▘▜▘▌▌▛▌  █▌▚▘█▌▛▘▛▘
+--    ▄▌▐▖█▌▌ ▐▖▙▌▙▌  ▙▖▞▖▙▖▙▖▄▌
+--                ▌             
+
 hl.on("hyprland.start", function()
+    -- Tell XWayland apps to scale 1.5x (96 * 1.5 = 144 DPI)
     hl.exec_cmd("echo 'Xft.dpi: 144' | xrdb -merge")
+    hl.exec_cmd("protonvpn-app --start-minimized")
 end)
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 -- Persistent workspaces (1-10)
 for i = 1, 10 do
