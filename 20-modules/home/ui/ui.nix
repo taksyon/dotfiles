@@ -2,6 +2,23 @@
 
 {
 
+  # Cursor for everything outside Hyprland's own env vars: writes
+  # ~/.icons/default/index.theme, Xcursor.* in Xresources (XWayland apps
+  # like Steam read these) and the GTK cursor settings. Same slim package
+  # as the system one in nixos/desktop/visual.nix (just the cursors out of
+  # sweet-nova); name/size must match cursorTheme/cursorSize in hypr-vars.lua.
+  home.pointerCursor = {
+    enable = true;
+    name = "Sweet-cursors";
+    size = 24;
+    package = pkgs.runCommand "sweet-cursors" { } ''
+      mkdir -p $out/share/icons
+      cp -r ${pkgs.sweet-nova}/share/icons/Sweet-cursors $out/share/icons/
+    '';
+    x11.enable = true;
+    gtk.enable = true;
+  };
+
   gtk = {
     enable = true;
 
