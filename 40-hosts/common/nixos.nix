@@ -13,6 +13,7 @@
     ../../20-modules/nixos/common/packages.nix
     ../../20-modules/nixos/apps/gaming.nix
     ../../20-modules/nixos/services/networking.nix
+    ../../20-modules/nixos/services/i2p.nix
     ../../20-modules/nixos/services/dashboard.nix
     ../../20-modules/nixos/services/netmon.nix
     ../../20-modules/nixos/services/power.nix

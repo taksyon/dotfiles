@@ -31,6 +31,7 @@ in
     ../../20-modules/home/apps/zathura.nix
     ../../20-modules/home/apps/firefox.nix
     ../../20-modules/home/apps/tor-browser.nix
+    ../../20-modules/home/apps/i2p-browser.nix
 
   ]
   ++ lib.optional (hostModule != null) hostModule;
