@@ -62,7 +62,7 @@
     meson
     ninja
     pkg-config
-    llvm
+    llvmPackages_23.llvm
     # clang
     # clang-tools
     rustup
