@@ -15,7 +15,7 @@
     bzip2
 
     claude-code
-    clang-tools
+    llvmPackages_23.clang-tools
     curl
     snapshot
 
