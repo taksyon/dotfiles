@@ -17,9 +17,9 @@ hl.monitor({
 --                ▌             
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("protonvpn-app --start-minimized")
     -- Tell XWayland apps to scale 1.5x (96 * 1.5 = 144 DPI)
     hl.exec_cmd("echo 'Xft.dpi: 144' | xrdb -merge")
-    hl.exec_cmd("protonvpn-app --start-minimized")
 end)
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

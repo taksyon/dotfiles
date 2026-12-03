@@ -10,6 +10,7 @@
 
     bat
     bat-extras.core
+    bc
     bibletime
     brightnessctl
     bzip2

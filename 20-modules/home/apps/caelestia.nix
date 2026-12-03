@@ -51,6 +51,11 @@ in
           base = 0.85;
           layers = 0.4;
         };
+        font = {
+          clock = "Hack Nerd Font";
+          workspaces = "Hack Nerd Font";
+          mono.family = "Hack Nerd Font";
+        };
       };
 
       bar = {
