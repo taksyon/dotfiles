@@ -11,10 +11,10 @@ hl.monitor({
 })
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
---      ▗     ▗                 
+--      ▗     ▗
 --    ▛▘▜▘▀▌▛▘▜▘▌▌▛▌  █▌▚▘█▌▛▘▛▘
 --    ▄▌▐▖█▌▌ ▐▖▙▌▙▌  ▙▖▞▖▙▖▙▖▄▌
---                ▌             
+--                ▌
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("protonvpn-app --start-minimized")
@@ -40,7 +40,6 @@ hl.window_rule({
     opacity = "1.0 override 1.0 override",
     opaque  = true,
 })
-
 
 -- Config options
 hl.config({
@@ -82,6 +81,18 @@ hl.gesture({
     direction = "pinch",
     action    = "fullscreen",
 })
+hl.gesture({
+    fingers   = vars.gestureFingersMore,
+    direction = "up",
+    scale     = 1.5,
+    action    = "close",
+})
+--[[ hl.gesture({
+    fingers   = 3,
+    direction = "left",
+    scale     = 1.5,
+    action    = "float"
+}) ]]
 
 local function is_minecraft(win)
     if not win then return false end
@@ -114,3 +125,25 @@ local function recheck_if_active(win)
 end
 hl.on("window.title", recheck_if_active)
 hl.on("window.class", recheck_if_active)
+
+-- Tor Browser: float any window opened while another Tor window already
+-- exists (site popups, window.open, etc.), so it keeps the size it asked for
+-- instead of being tiled and resizing the main window (letterboxing/
+-- fingerprinting). The first/main window still tiles normally.
+local function is_tor_browser(win)
+    local class = (win and win.class or ""):lower():gsub("[%s%-_]", "")
+    return class == "torbrowser"
+end
+
+local tor_windows = {}
+hl.on("window.open", function(win)
+    if not is_tor_browser(win) then return end
+    if next(tor_windows) ~= nil then
+        hl.dispatch(hl.dsp.window.float({ action = "on", window = win }))
+        hl.dispatch(hl.dsp.window.center({ window = win }))
+    end
+    tor_windows[win.stable_id] = true
+end)
+hl.on("window.close", function(win)
+    if win then tor_windows[win.stable_id] = nil end
+end)
