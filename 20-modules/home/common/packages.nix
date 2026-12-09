@@ -87,7 +87,7 @@
     shellcheck
 
     git-crypt
-    gh
+    # gh: installed via programs.gh in git.nix
 
     app2unit
 

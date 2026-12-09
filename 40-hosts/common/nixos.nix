@@ -19,6 +19,7 @@
     ../../20-modules/nixos/services/power.nix
     ../../20-modules/nixos/services/audio.nix
     ../../20-modules/nixos/services/services.nix
+    ../../20-modules/nixos/services/keyring.nix
     ../../20-modules/nixos/desktop/visual.nix
   ];
 
