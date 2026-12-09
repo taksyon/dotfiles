@@ -17,7 +17,11 @@
     };
   };
   home.packages = with pkgs; [
-
+    /*
+        (brave.override {
+          commandLineArgs = "--force-device-scale-factor=1.25";
+        })
+    */
     brave
     betterdiscordctl
     discord

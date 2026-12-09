@@ -62,6 +62,9 @@
 
   environment.systemPackages = with pkgs; [
     hyprmon # for configuring monitors with keyboard and mouse
-    inputs.nix-citizen.packages.${stdenv.hostPlatform.system}.rsi-launcher
+    # Use XWayland: the native wine wayland driver misaligns the mouse cursor in-game
+    (inputs.nix-citizen.packages.${stdenv.hostPlatform.system}.rsi-launcher.override {
+      enforceWaylandDrv = false;
+    })
   ];
 }

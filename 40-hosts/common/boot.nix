@@ -11,6 +11,7 @@
         device = "nodev"; # UEFI: install to the ESP, not an MBR
         configurationLimit = 10;
         useOSProber = true; # picks up Windows / other OSes if present
+        memtest86.enable = true; # adds a memtest86+ entry to the boot menu
 
         theme = "${pkgs.sleek-grub-theme.override { withStyle = "dark"; }}";
 

@@ -8,7 +8,7 @@
 
     settings = {
       main = {
-        font = "Hack Nerd Font Mono:size=9";
+        font = "Hack Nerd Font Mono:size=14";
         dpi-aware = "yes";
       };
       colors-dark = {
