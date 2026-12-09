@@ -9,6 +9,16 @@ hl.monitor({
     vrr      = 0,
     cm       = "srgb",
 })
+-- Default monitor conf
+hl.monitor({
+    output   = "DP-3",
+    mode     = "3840x2160@240",
+    position = "auto",
+    scale    = 1.6,
+    vrr      = 0,
+    -- cm       = "srgb",
+})
+
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 --      ▗     ▗
