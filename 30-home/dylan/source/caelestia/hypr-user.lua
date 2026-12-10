@@ -1,5 +1,7 @@
 local vars = require("hypr-vars")
 
+
+
 -- Default monitor conf
 hl.monitor({
     output   = "eDP-1",
