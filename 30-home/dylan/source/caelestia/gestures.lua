@@ -72,6 +72,61 @@ hl.gesture({
     end
 })
 
+-- 3-finger swipe left/right *while a special workspace is open*: cycle
+-- through the other special workspaces instead of the normal ones underneath.
+-- Caelestia binds 3-finger horizontal to the live "workspace" swipe, and a
+-- built-in gesture can't be conditional, so swap the binding whenever a
+-- special workspace opens or closes. Swipe left = next, right = previous
+-- (same feel as the normal "natural" workspace swipe).
+-- Cycles through special workspaces that exist and have windows (plus the
+-- one open now), with the "special" scratchpad first, then by name.
+local function special_ring()
+    local active = hl.get_active_special_workspace()
+    local names = {}
+    for _, ws in ipairs(hl.get_workspaces() or {}) do
+        if ws.special and ((ws.windows or 0) > 0 or (active and ws.name == active.name)) then
+            names[#names + 1] = (ws.name:gsub("^special:", ""))
+        end
+    end
+    table.sort(names, function(a, b)
+        if a == "special" or b == "special" then return a == "special" and b ~= "special" end
+        return a < b
+    end)
+    return names, active and (active.name:gsub("^special:", ""))
+end
+
+local function cycle_special(step)
+    local names, current = special_ring()
+    if not current or #names < 2 then return end
+    local idx = 1
+    for i, n in ipairs(names) do
+        if n == current then idx = i end
+    end
+    local target = names[(idx - 1 + step) % #names + 1]
+    hl.dispatch(hl.dsp.workspace.toggle_special(target))
+end
+
+local special_swipe_mode = false
+local function set_special_swipe(on)
+    if on == special_swipe_mode then return end
+    special_swipe_mode = on
+    if on then
+        hl.gesture({ fingers = 3, direction = "horizontal", action = "unset" })
+        hl.gesture({ fingers = 3, direction = "left", action = function() cycle_special(1) end })
+        hl.gesture({ fingers = 3, direction = "right", action = function() cycle_special(-1) end })
+    else
+        hl.gesture({ fingers = 3, direction = "left", action = "unset" })
+        hl.gesture({ fingers = 3, direction = "right", action = "unset" })
+        hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+    end
+end
+
+hl.on("workspace.special_active", function(ws)
+    set_special_swipe(ws ~= nil and ws.special == true)
+end)
+-- A config reload re-registers Caelestia's gestures; re-apply if one is open.
+set_special_swipe(hl.get_active_special_workspace() ~= nil)
+
 -- Pinch directions: Hyprland names them after *zooming*, not finger motion:
 --   fingers together → "pinchout" (alias "zoomout")
 --   fingers apart    → "pinchin"  (alias "zoomin")
