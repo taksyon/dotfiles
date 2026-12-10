@@ -56,12 +56,12 @@ return {
     sleepGestureCmd            = "systemctl suspend-then-hibernate",
     specialWsCloseAny          = true,
 
-    -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    -- ━━━━━━━━━━━━━━━━━━
     --    ▖▖    ▌ ▘   ▌
     --    ▙▘█▌▌▌▛▌▌▛▌▛▌▛▘
     --    ▌▌▙▖▙▌▙▌▌▌▌▙▌▄▌
     --        ▄▌
-    -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    -- ━━━━━━━━━━━━━━━━━━
 
     -- Modifier only, the actual binds will be mod + 0-9. These should be strings and not arrays.
     kbGoToWs                   = "SUPER",

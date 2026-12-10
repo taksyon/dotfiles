@@ -1,0 +1,242 @@
+-- ~/.config/caelestia/gestures.lua  —  touchpad gesture set for Hyprland 0.55+ (Lua config)
+-- Symlinked by caelestia.nix; loaded from hypr-user.lua with require("gestures")
+--
+-- External tools used: wpctl (WirePlumber), brightnessctl, playerctl, grim, slurp, wl-copy (wl-clipboard)
+
+---------------------------------------------------------------------------
+-- Helpers
+---------------------------------------------------------------------------
+local function clamp(x, lo, hi) return math.max(lo, math.min(hi, x)) end
+
+-- Live gestures fire `update` many times per second. Spawning a process on every
+-- event would be laggy, so this collects the tiny deltas and only calls
+-- on_step(+1 / -1) each time they add up to one whole `step`.
+local function live_steps(get_amount, step, on_step)
+    local acc = 0
+    local function feed(e)
+        acc = acc + (get_amount(e) or 0)
+        while math.abs(acc) >= step do
+            local dir = acc > 0 and 1 or -1
+            on_step(dir)
+            acc = acc - dir * step
+        end
+    end
+    return {
+        start  = function(e)
+            acc = 0; feed(e)
+        end,
+        update = feed,
+        finish = function() acc = 0 end,
+    }
+end
+
+local function sh(cmd) hl.exec_cmd(cmd) end
+
+---------------------------------------------------------------------------
+-- Gesture tuning
+---------------------------------------------------------------------------
+hl.config({
+    ["gestures.workspace_swipe_forever"]      = true, -- long swipe flies past several workspaces
+    ["gestures.workspace_swipe_cancel_ratio"] = 0.3,  -- commit after 30% of the distance
+    ["gestures.workspace_swipe_create_new"]   = true, -- swipe past the last one = new workspace
+})
+
+---------------------------------------------------------------------------
+-- 1. Built-in 1:1 actions (these animate with your fingers)
+---------------------------------------------------------------------------
+-- 3-finger swipe left/right: switch workspaces
+-- hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+
+-- 3-finger swipe up: drop-down scratchpad (send windows there with
+--   hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:scratch" })) )
+--[[ hl.gesture({
+    fingers = 3,
+    direction = "up",
+    action = "special",
+    workspace_name =
+    "scratch"
+}) ]]
+
+-- 3-finger swipe up: toggle the "special" scratchpad, one-shot on release.
+-- Replaces Caelestia's live `action = "special"` gesture: while tracking your
+-- fingers, that one plays the *open* animation in reverse (so with the
+-- "slidevert bottom" style in hypr-user.lua it dragged the workspace down
+-- before closing up through the top). A plain function fires on release and
+-- lets specialWorkspaceIn/Out play their own directions.
+hl.gesture({ fingers = 3, direction = "up", action = "unset" })
+hl.gesture({
+    fingers = 3,
+    direction = "up",
+    action = function()
+        hl.dispatch(hl.dsp.workspace.toggle_special("special"))
+    end
+})
+
+-- 3-finger pinch in: toggle fullscreen
+hl.gesture({ fingers = 3, direction = "pinchin", action = "fullscreen" })
+
+-- 4-finger pinch in: close the window (it shrinks away under your fingers)
+-- for some reason, 4 finger pinch maps opposite. So pinching in actually makes this fire
+hl.gesture({ fingers = 4, direction = "pinchout", action = "close" })
+
+-- 4-finger pinch out: maximize (spread to make it big)
+-- same deal here as gesture above
+hl.gesture({
+    fingers = 4,
+    direction = "pinchin",
+    action = "fullscreen",
+    mode =
+    "maximize"
+})
+
+-- SUPER + 3-finger swipe: drag the active window around, no clicking
+hl.gesture({ fingers = 3, direction = "swipe", mods = "SUPER", action = "move" })
+
+-- SUPER + ALT + 3-finger swipe: resize the active window
+hl.gesture({
+    fingers = 3,
+    direction = "swipe",
+    mods = "SUPER ALT",
+    action =
+    "resize"
+})
+
+-- ALT + 3-finger swipe up: toggle floating
+hl.gesture({ fingers = 3, direction = "up", mods = "ALT", action = "float" })
+
+-- SUPER + 2-finger pinch: live magnifier anchored at the cursor
+-- (mod-gated so normal pinch-to-zoom in browsers/PDF viewers still works)
+hl.gesture({
+    fingers = 2,
+    direction = "pinch",
+    mods = "SUPER",
+    action = "cursor_zoom",
+    zoom_level = 1,
+    mode = "live"
+})
+
+---------------------------------------------------------------------------
+-- 2. One-shot Lua actions
+---------------------------------------------------------------------------
+-- 4-finger swipe left/right: carry the active window to the next/previous
+-- workspace and follow it (matches the default "natural" swipe direction)
+hl.gesture({
+    fingers = 4,
+    direction = "left",
+    action = function()
+        hl.dispatch(hl.dsp.window.move({ workspace = "r+1", follow = true }))
+    end
+})
+hl.gesture({
+    fingers = 4,
+    direction = "right",
+    action = function()
+        hl.dispatch(hl.dsp.window.move({ workspace = "r-1", follow = true }))
+    end
+})
+
+-- unset 3 down
+hl.gesture({ fingers = 3, direction = "down", action = "unset" })
+-- 3-finger swipe down: region screenshot straight to the clipboard
+hl.gesture({
+    fingers = 3,
+    direction = "down",
+    action = function()
+        sh([[grim -g "$(slurp)" - | wl-copy]])
+    end
+})
+
+---------------------------------------------------------------------------
+-- 3. Live Lua gestures (react continuously while your fingers move)
+---------------------------------------------------------------------------
+-- 3-finger spread + TWIST: volume knob. Clockwise = louder. Capped at 100%.
+-- (pinch-out only, so 3-finger pinch-in stays free for fullscreen)
+hl.gesture({
+    fingers = 3,
+    direction = "pinchout",
+    action = live_steps(
+        function(e) return e.rotation end, 6, -- every 6° of twist = one step
+        function(dir)
+            sh("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%" ..
+                (dir > 0 and "+" or "-"))
+        end
+    )
+})
+
+hl.gesture({ fingers = 4, direction = "down", action = "unset" })
+-- 4-finger slide up/down: screen brightness dimmer
+hl.gesture({
+    fingers = 4,
+    direction = "vertical",
+    action = live_steps(
+        function(e) return -e.delta.y end, 12, -- up is negative y, so flip it
+        function(dir) sh("brightnessctl -q set 3%" .. (dir > 0 and "+" or "-")) end
+    )
+})
+
+-- ALT + 3-finger slide left/right: scrub through whatever is playing
+hl.gesture({
+    fingers = 3,
+    direction = "horizontal",
+    mods = "ALT",
+    action = live_steps(
+        function(e) return e.delta.x end, 15,
+        function(dir) sh("playerctl position 2" .. (dir > 0 and "+" or "-")) end
+    )
+})
+
+-- SUPER + 3-finger pinch: "glass dial" — pinch to fade windows see-through,
+-- spread to make them solid again (looks great with blur on)
+local base_opacity
+hl.gesture({
+    fingers = 3,
+    direction = "pinch",
+    mods = "SUPER",
+    action = {
+        start  = function()
+            base_opacity = hl.get_config(
+                "decoration.active_opacity")
+        end,
+        update = function(e)
+            local v = clamp(base_opacity + e.scale * 0.6, 0.3, 1.0)
+            hl.config({
+                ["decoration.active_opacity"]   = v,
+                ["decoration.inactive_opacity"] = v
+            })
+        end,
+    }
+})
+
+-- SUPER + 4-finger pinch: "breathing" gaps — pinch in for zen/no-gaps,
+-- spread out to give your windows room
+local base_in, base_out
+hl.gesture({
+    fingers = 4,
+    direction = "pinch",
+    mods = "SUPER",
+    action = {
+        start = function()
+            base_in  = hl.get_config("general.gaps_in").top
+            base_out = hl.get_config("general.gaps_out").top
+        end,
+        update = function(e)
+            hl.config({
+                ["general.gaps_in"]  = math.floor(clamp(base_in + e.scale * 20, 0,
+                    30)),
+                ["general.gaps_out"] = math.floor(clamp(base_out + e.scale * 40,
+                    0, 60)),
+            })
+        end,
+    }
+})
+
+---------------------------------------------------------------------------
+-- 4. Debug: uncomment to see the raw numbers your touchpad sends
+--    (handy for tuning the step sizes and multipliers above)
+---------------------------------------------------------------------------
+-- hl.gesture({ fingers = 5, direction = "pinch", action = {
+--     update = function(e)
+--         hl.notification.create({ text = string.format("dx=%.1f dy=%.1f scale=%.2f rot=%.1f",
+--             e.delta.x, e.delta.y, e.scale or 0, e.rotation or 0), timeout = 800, icon = 1 })
+--     end,
+-- } })

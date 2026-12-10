@@ -1,0 +1,79 @@
+{
+  "appearance": {
+    "font": {
+      "clock": "Hack Nerd Font",
+      "mono": {
+        "family": "Hack Nerd Font"
+      },
+      "workspaces": "Hack Nerd Font"
+    },
+    "padding": {
+      "scale": 1
+    },
+    "rounding": {
+      "scale": 1
+    },
+    "spacing": {
+      "scale": 1
+    },
+    "transparency": {
+      "base": 0.85,
+      "enabled": true,
+      "layers": 0.4
+    }
+  },
+  "bar": {
+    "clock": {
+      "showIcon": false
+    },
+    "statusIcons": [
+      {
+        "enabled": true,
+        "id": "lockStatus"
+      },
+      {
+        "enabled": true,
+        "id": "audio"
+      },
+      {
+        "enabled": true,
+        "id": "bluetooth"
+      },
+      {
+        "enabled": true,
+        "id": "network"
+      },
+      {
+        "enabled": true,
+        "id": "battery"
+      }
+    ]
+  },
+  "general": {
+    "idle": {
+      "inhibitWhenAudio": true,
+      "timeouts": [
+        {
+          "idleAction": "lock",
+          "inhibitWhenAudio": true,
+          "timeout": 800
+        },
+        {
+          "idleAction": "brightnessctl set 1",
+          "returnAction": "brightnessctl set 80%",
+          "timeout": 1200
+        },
+        {
+          "idleAction": [
+            "systemctl",
+            "suspend-then-hibernate"
+          ],
+          "timeout": 1600
+        }
+      ]
+    }
+  },
+  "paths": {
+    "wallpaperDir": "~/Pictures/Wallpapers"
+  }
+}

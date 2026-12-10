@@ -1,0 +1,54 @@
+--- a/modules/launcher/AppList.qml
++++ b/modules/launcher/AppList.qml
+@@ -187,6 +187,51 @@
+         }
+     }
+ 
++    // Touchpad scrolling: Flickable moves 1:1 with pixelDelta, which feels very
++    // slow when the compositor scales touchpad scroll down (Hyprland
++    // scroll_factor). Scale it back up here, and fake kinetic scrolling on
++    // release. Mouse wheels (no pixelDelta) fall through to the default handling.
++    property real touchpadScrollMultiplier: 3.0
++    property real _touchpadVelocity: 0
++    property double _lastTouchpadTime: 0
++
++    MouseArea {
++        parent: root
++        anchors.fill: parent
++        z: 1
++        acceptedButtons: Qt.NoButton
++
++        onWheel: wheel => {
++            const dy = wheel.pixelDelta.y;
++
++            if (dy === 0) {
++                // Mouse wheel: let the ListView handle it as usual
++                if (wheel.angleDelta.y !== 0) {
++                    wheel.accepted = false;
++                    return;
++                }
++                // Zero-delta event marks the end of a touchpad scroll: coast
++                if (Math.abs(root._touchpadVelocity) > 100)
++                    root.flick(0, root._touchpadVelocity);
++                root._touchpadVelocity = 0;
++                return;
++            }
++
++            root.cancelFlick();
++
++            const delta = dy * root.touchpadScrollMultiplier;
++            const maxY = root.originY + Math.max(0, root.contentHeight - root.height);
++            root.contentY = Math.max(root.originY, Math.min(maxY, root.contentY - delta));
++
++            // Track velocity (px/s) for the coast on release
++            const now = Date.now();
++            const dt = Math.max(1, now - root._lastTouchpadTime);
++            root._lastTouchpadTime = now;
++            const v = dt < 100 ? delta * 1000 / dt : 0;
++            root._touchpadVelocity = root._touchpadVelocity * 0.5 + v * 0.5;
++        }
++    }
++
+     StyledScrollBar.vertical: StyledScrollBar {
+         flickable: root
+     }

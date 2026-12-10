@@ -1,0 +1,81 @@
+--- a/modules/dashboard/Content.qml
++++ b/modules/dashboard/Content.qml
+@@ -181,7 +181,78 @@
+                 WeatherTab {}
+             }
+ 
++            // Touchpad swiping: Flickable moves 1:1 with pixelDelta, which is
++            // very slow when the compositor scales touchpad scroll down
++            // (Hyprland scroll_factor), and never snaps to a tab afterwards.
++            // Follow the fingers with a multiplier, then snap on release like
++            // onDragEnded does. Mouse wheels and vertical gestures fall through.
++            property real touchpadScrollMultiplier: 3.0
++            property bool touchpadSwiping: false
++            property string _touchpadAxis: "" // "", "x" or "y" for the current gesture
++
++            function finishTouchpadSwipe(): void {
++                const wasSwiping = touchpadSwiping;
++                _touchpadAxis = "";
++                touchpadSwiping = false;
++                if (!wasSwiping || !currentItem)
++                    return;
++
++                const x = contentX - currentItem.x;
++                if (x > currentItem.implicitWidth / 10)
++                    root.screenState.dashboardTab = Math.min(root.screenState.dashboardTab + 1, tabs.count - 1);
++                else if (x < -currentItem.implicitWidth / 10)
++                    root.screenState.dashboardTab = Math.max(root.screenState.dashboardTab - 1, 0);
++                contentX = Qt.binding(() => currentItem?.x ?? 0);
++            }
++
++            Timer {
++                id: touchpadEndTimer
++
++                interval: 150
++                onTriggered: view.finishTouchpadSwipe()
++            }
++
++            MouseArea {
++                parent: view
++                anchors.fill: parent
++                z: 1
++                acceptedButtons: Qt.NoButton
++
++                onWheel: wheel => {
++                    const dx = wheel.pixelDelta.x;
++                    const dy = wheel.pixelDelta.y;
++
++                    if (dx === 0 && dy === 0) {
++                        // Mouse wheel: default handling
++                        if (wheel.angleDelta.x !== 0 || wheel.angleDelta.y !== 0) {
++                            wheel.accepted = false;
++                            return;
++                        }
++                        // Zero-delta event marks the end of a touchpad gesture
++                        touchpadEndTimer.stop();
++                        view.finishTouchpadSwipe();
++                        return;
++                    }
++
++                    if (view._touchpadAxis === "")
++                        view._touchpadAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
++                    touchpadEndTimer.restart();
++
++                    if (view._touchpadAxis !== "x") {
++                        wheel.accepted = false;
++                        return;
++                    }
++
++                    view.cancelFlick();
++                    view.touchpadSwiping = true;
++                    const maxX = Math.max(0, view.contentWidth - view.width);
++                    view.contentX = Math.max(0, Math.min(maxX, view.contentX - dx * view.touchpadScrollMultiplier));
++                }
++            }
++
+             Behavior on contentX {
++                enabled: !view.touchpadSwiping
++
+                 Anim {}
+             }
+         }

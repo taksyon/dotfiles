@@ -135,6 +135,16 @@
         };
       };
     };
+
+    # Set via autoconfig rather than policies.Preferences, which only accepts
+    # an allowlist of pref prefixes.
+    preferences = {
+      # No momentum scrolling after lifting off the touchpad. When a 3/4-finger
+      # gesture starts with two fingers, libinput begins a scroll, then ends
+      # it as the gesture is recognised; Firefox turned that end into a fling.
+      "apz.gtk.kinetic_scroll.enabled" = false;
+    };
+    preferencesStatus = "default"; # still changeable in about:config
   };
 
   environment.sessionVariables = {
