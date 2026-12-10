@@ -72,22 +72,25 @@ hl.gesture({
     end
 })
 
--- 3-finger pinch in: toggle fullscreen
-hl.gesture({ fingers = 3, direction = "pinchin", action = "fullscreen" })
+-- Pinch directions: Hyprland names them after *zooming*, not finger motion:
+--   fingers together → "pinchout" (alias "zoomout")
+--   fingers apart    → "pinchin"  (alias "zoomin")
+-- so this file uses the zoom aliases to keep that readable.
 
--- 4-finger pinch in: close the window (it shrinks away under your fingers)
--- for some reason, 4 finger pinch maps opposite. So pinching in actually makes this fire
-hl.gesture({ fingers = 4, direction = "pinchout", action = "close" })
+-- 3-finger pinch, fingers together: toggle fullscreen
+hl.gesture({ fingers = 3, direction = "zoomout", action = "fullscreen" })
 
--- 4-finger pinch out: maximize (spread to make it big)
--- same deal here as gesture above
-hl.gesture({
+-- 4-finger spread, fingers apart: close the window
+hl.gesture({ fingers = 4, direction = "zoomin", action = "close" })
+
+-- 4-finger spread, fingers apart: maximize (spread to make it big)
+--[[ hl.gesture({
     fingers = 4,
-    direction = "pinchin",
+    direction = "zoomin",
     action = "fullscreen",
     mode =
     "maximize"
-})
+}) ]]
 
 -- SUPER + 3-finger swipe: drag the active window around, no clicking
 hl.gesture({ fingers = 3, direction = "swipe", mods = "SUPER", action = "move" })
@@ -150,10 +153,11 @@ hl.gesture({
 -- 3. Live Lua gestures (react continuously while your fingers move)
 ---------------------------------------------------------------------------
 -- 3-finger spread + TWIST: volume knob. Clockwise = louder. Capped at 100%.
--- (pinch-out only, so 3-finger pinch-in stays free for fullscreen)
+-- (fingers-apart only, so 3-finger fingers-together stays free for fullscreen;
+-- start the twist with a slight spread so it registers)
 hl.gesture({
     fingers = 3,
-    direction = "pinchout",
+    direction = "zoomin",
     action = live_steps(
         function(e) return e.rotation end, 6, -- every 6° of twist = one step
         function(dir)
