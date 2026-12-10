@@ -32,6 +32,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("protonvpn-app --start-minimized")
     -- Tell XWayland apps to scale 1.5x (96 * 1.5 = 144 DPI)
     hl.exec_cmd("echo 'Xft.dpi: 144' | xrdb -merge")
+    -- A foot terminal waiting in the scratchpad ("special" workspace, the one
+    -- the 3-finger swipe up toggles). "silent" keeps it from opening the
+    -- scratchpad at login.
+    hl.dispatch(hl.dsp.exec_cmd("foot", { workspace = "special:special silent" }))
 end)
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
