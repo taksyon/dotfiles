@@ -3,10 +3,12 @@
   inputs,
   config,
   lib,
+  pkgs,
   ...
 }:
 let
   src = "${inputs.self}/30-home/dylan/source";
+  liveSrc = "${config.home.homeDirectory}/.dotfiles/nix/30-home/dylan/source";
 
   # isYoga9Intel = host == "yoga9intel";
   # isVengeance = host == "vengeance";
@@ -35,84 +37,29 @@ in
   programs.caelestia = {
     enable = true;
 
+    # Touchpad fixes: faster launcher scrolling and dashboard tab swiping
+    # (Hyprland's 0.3 touchpad scroll_factor makes Qt's 1:1 Flickable
+    # scrolling crawl), and one workspace per swipe on the bar.
+    # QML-only patches, so the C++ plugin isn't rebuilt.
+    package =
+      inputs.caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.with-cli.overrideAttrs
+        (old: {
+          patches = (old.patches or [ ]) ++ [
+            ./caelestia-patches/launcher-touchpad-scroll.patch
+            ./caelestia-patches/dashboard-touchpad-swipe.patch
+            ./caelestia-patches/workspaces-touchpad-swipe.patch
+          ];
+        });
+
     systemd = {
       enable = false;
       target = "graphical-session.target";
       environment = [ ];
     };
 
-    settings = {
-      appearance = {
-        padding.scale = 1;
-        rounding.scale = 1;
-        spacing.scale = 1;
-        transparency = {
-          enabled = true;
-          base = 0.85;
-          layers = 0.4;
-        };
-        font = {
-          clock = "Hack Nerd Font";
-          workspaces = "Hack Nerd Font";
-          mono.family = "Hack Nerd Font";
-        };
-      };
-
-      bar = {
-        clock.showIcon = false;
-        statusIcons = [
-          {
-            id = "lockStatus";
-            enabled = true;
-          }
-          {
-            id = "audio";
-            enabled = true;
-          }
-
-          {
-            id = "bluetooth";
-            enabled = true;
-          }
-          {
-            id = "network";
-            enabled = true;
-          }
-          {
-            id = "battery";
-            enabled = true;
-          }
-        ];
-      };
-
-      general = {
-        idle = {
-          inhibitWhenAudio = true;
-
-          timeouts = [
-            {
-              timeout = 800;
-              idleAction = "lock";
-              inhibitWhenAudio = true;
-            }
-            {
-              timeout = 1200;
-              idleAction = "brightnessctl set 1";
-              returnAction = "brightnessctl set 80%";
-            }
-            {
-              timeout = 1600;
-              idleAction = [
-                "systemctl"
-                "suspend-then-hibernate"
-              ];
-            }
-          ];
-        };
-      };
-
-      paths.wallpaperDir = "~/Pictures/Wallpapers";
-    };
+    # Shell settings live in source/caelestia/shell.json (linked below)
+    # so they hot-reload. Leaving `settings` empty stops the module from
+    # generating its own store copy.
 
     cli = {
       enable = true;
@@ -127,6 +74,14 @@ in
     };
   };
 
-  xdg.configFile."caelestia/hypr-user.lua".source = hyprUser;
-  xdg.configFile."caelestia/hypr-vars.lua".source = hyprVars;
+  # Out-of-store symlinks: edits in the repo apply live, no rebuild needed.
+  xdg.configFile."caelestia/hypr-user.lua".source =
+    config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/hypr-user.lua";
+  xdg.configFile."caelestia/hypr-vars.lua".source =
+    config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/hypr-vars.lua";
+  # Loaded from hypr-user.lua via require("gestures")
+  xdg.configFile."caelestia/gestures.lua".source =
+    config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/gestures.lua";
+  xdg.configFile."caelestia/shell.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/shell.json";
 }

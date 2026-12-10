@@ -125,5 +125,6 @@ in
     */
 
     slurp
+    playerctl # media scrubbing gesture (caelestia/gestures.lua)
   ];
 }

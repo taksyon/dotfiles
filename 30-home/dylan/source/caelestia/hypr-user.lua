@@ -43,7 +43,8 @@ for i = 1, 10 do
 end
 
 -- Apps that ignore caelestia's default window opacity (entries are regexes)
-local opaque_apps = { "code", "firefox", "org\\.mozilla\\.firefox", }
+-- (VS Code runs under XWayland, where its class is "Code" rather than "code")
+local opaque_apps = { "[Cc]ode", "firefox", "org\\.mozilla\\.firefox", }
 
 hl.window_rule({
     match   = { class = "^(" .. table.concat(opaque_apps, "|") .. ")$" },
@@ -80,29 +81,46 @@ hl.config({
     },
 })
 
--- Gestures
-hl.gesture({
-    fingers   = vars.gestureFingersMore,
-    direction = "down",
-    action    = "unset",
+-- Gestures (gestures.lua is linked next to this file in ~/.config/caelestia,
+-- which hyprland.lua adds to package.path)
+require("gestures")
+
+
+-- animations for closing windows
+--[[ hl.animation({
+    leaf = "windowsOut",
+    enabled = true,
+    speed = 6,
+    curve = "default",
+    bezier = "standard",
+    style =
+    "slide up"
 })
-hl.gesture({
-    fingers   = vars.gestureFingers,
-    direction = "pinch",
-    action    = "fullscreen",
-})
-hl.gesture({
-    fingers   = vars.gestureFingersMore,
-    direction = "up",
-    scale     = 1.5,
-    action    = "close",
-})
---[[ hl.gesture({
-    fingers   = 3,
-    direction = "left",
-    scale     = 1.5,
-    action    = "float"
+hl.animation({
+    leaf = "fadeOut",
+    enabled = true,
+    speed = 6,
+    curve = "default",
+    bezier = "emphasizedAccel"
 }) ]]
+
+-- Scratchpad (special workspace): rise up from the bottom when opened, keep
+-- going and leave through the top when closed. The "bottom" arg pins the
+-- direction for both In and Out (Hyprland's WorkspaceAnimationController).
+hl.animation({
+    leaf    = "specialWorkspaceIn",
+    enabled = true,
+    speed   = 4,
+    bezier  = "emphasizedDecel",
+    style   = "slidevert bottom",
+})
+hl.animation({
+    leaf    = "specialWorkspaceOut",
+    enabled = true,
+    speed   = 3,
+    bezier  = "emphasizedAccel",
+    style   = "slidevert bottom",
+})
 
 local function is_minecraft(win)
     if not win then return false end

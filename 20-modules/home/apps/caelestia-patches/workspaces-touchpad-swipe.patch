@@ -1,0 +1,55 @@
+--- a/modules/bar/Bar.qml
++++ b/modules/bar/Bar.qml
+@@ -75,10 +75,27 @@
+         }
+     }
+ 
+-    function handleWheel(y: real, angleDelta: point): void {
++    // A touchpad swipe produces many wheel steps; only switch one workspace per
++    // swipe. The swipe counts as over after a short pause with no scrolling.
++    property bool touchpadWsSwipeUsed: false
++
++    Timer {
++        id: touchpadWsSwipeTimer
++
++        interval: 400
++        onTriggered: root.touchpadWsSwipeUsed = false
++    }
++
++    function handleWheel(y: real, angleDelta: point, isTouchpad: bool): void {
+         const ch = childAt(width / 2, y) as EntryWrapper;
+         if (ch?.entryId === "workspaces" && Config.bar.scrollActions.workspaces) {
+             // Workspace scroll
++            if (isTouchpad) {
++                touchpadWsSwipeTimer.restart();
++                if (touchpadWsSwipeUsed)
++                    return;
++                touchpadWsSwipeUsed = true;
++            }
+             const mon = Hypr.monitorFor(screen);
+             const specialWs = mon?.lastIpcObject.specialWorkspace.name;
+             if (specialWs?.length > 0)
+--- a/modules/bar/BarWrapper.qml
++++ b/modules/bar/BarWrapper.qml
+@@ -32,8 +32,8 @@
+         (content.item as Bar)?.checkPopout(y);
+     }
+ 
+-    function handleWheel(y: real, angleDelta: point): void {
+-        (content.item as Bar)?.handleWheel(y, angleDelta);
++    function handleWheel(y: real, angleDelta: point, isTouchpad: bool): void {
++        (content.item as Bar)?.handleWheel(y, angleDelta, isTouchpad);
+     }
+ 
+     clip: true
+--- a/modules/drawers/Interactions.qml
++++ b/modules/drawers/Interactions.qml
+@@ -56,7 +56,7 @@
+         if (fullscreen)
+             return;
+         if (event.x < bar.implicitWidth) {
+-            bar.handleWheel(event.y, event.angleDelta);
++            bar.handleWheel(event.y, event.angleDelta, event.pixelDelta.y !== 0);
+         }
+     }
+ 
