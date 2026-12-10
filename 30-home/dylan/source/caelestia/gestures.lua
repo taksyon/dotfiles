@@ -64,11 +64,15 @@ hl.config({
 -- before closing up through the top). A plain function fires on release and
 -- lets specialWorkspaceIn/Out play their own directions.
 hl.gesture({ fingers = 3, direction = "up", action = "unset" })
+-- If any special workspace is open (e.g. sysmon after swiping sideways),
+-- close *that* one; toggling "special" by name would switch to it instead.
 hl.gesture({
     fingers = 3,
     direction = "up",
     action = function()
-        hl.dispatch(hl.dsp.workspace.toggle_special("special"))
+        local active = hl.get_active_special_workspace()
+        local target = active and (active.name:gsub("^special:", "")) or "special"
+        hl.dispatch(hl.dsp.workspace.toggle_special(target))
     end
 })
 
