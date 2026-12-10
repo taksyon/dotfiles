@@ -96,6 +96,14 @@ hl.config({
 -- which hyprland.lua adds to package.path)
 require("gestures")
 
+-- Keybind & gesture cheatsheet: cheatsheet.lua writes the list for the
+-- quickshell "cheatsheet" widget; the bind toggles it (kill it if it's open,
+-- otherwise start it). Escape or a click outside also closes it.
+-- (pcall: a missing or broken cheatsheet.lua must not stop the rest of this file)
+local ok, err = pcall(require, "cheatsheet")
+if not ok then hl.notification.create({ text = "cheatsheet.lua: " .. tostring(err), timeout = 5000, icon = 0 }) end
+hl.bind(vars.kbCheatsheet, hl.dsp.exec_cmd("qs kill -c cheatsheet || qs -c cheatsheet -n -d"))
+
 
 -- animations for closing windows
 --[[ hl.animation({
