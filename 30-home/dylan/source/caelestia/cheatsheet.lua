@@ -1,0 +1,229 @@
+-- ~/.config/caelestia/cheatsheet.lua  —  data for the keybind/gesture cheatsheet
+-- Symlinked by caelestia.nix; loaded from hypr-user.lua with require("cheatsheet").
+--
+-- On every config load this resolves the kb* variables (Caelestia's defaults
+-- merged with hypr-vars.lua) to their current keys and writes the list to
+-- $XDG_RUNTIME_DIR/hypr-cheatsheet.json, which the quickshell "cheatsheet"
+-- widget reads. Rebinding a key in hypr-vars.lua updates the widget on its own;
+-- adding a new bind or gesture means adding a line here.
+--
+-- Key entries: { <kb* variable name, or a literal "MOD + Key" string, or a list of either>, "description" }
+-- Gesture entries: { mods, fingers, motion, "description" }
+
+local vars = require("variables")
+
+local function ws(var) return vars[var] .. " + 1-0" end
+
+local keybinds = {
+    { "Workspaces", {
+        { ws("kbGoToWs"),                            "Go to workspace 1–10" },
+        { ws("kbMoveWinToWs"),                       "Move window to workspace 1–10" },
+        { ws("kbMoveWinToWsSilent"),                 "Send window to workspace 1–10 (stay here)" },
+        { ws("kbGoToWsGroup"),                       "Go to workspace group" },
+        { ws("kbMoveWinToWsGroup"),                  "Move window to workspace group" },
+        { "kbNextWs",                                "Next workspace" },
+        { "kbPrevWs",                                "Previous workspace" },
+        { "kbNextWsGroup",                           "Next workspace group" },
+        { "kbPrevWsGroup",                           "Previous workspace group" },
+        { "kbMoveWinToWsNext",                       "Move window to next workspace" },
+        { "kbMoveWinToWsPrev",                       "Move window to previous workspace" },
+    } },
+    { "Special workspaces", {
+        { "kbSpecialWs",                             "Toggle scratchpad" },
+        { "kbMoveWinToWsSpecial",                    "Move window to scratchpad" },
+        { "kbMoveWinFromWsSpecial",                  "Move window out of scratchpad" },
+        { "kbSystemMonitorWs",                       "Toggle system monitor (btop)" },
+        { "kbMusicWs",                               "Toggle music" },
+        { "kbCommunicationWs",                       "Toggle communication" },
+        { "kbTodoWs",                                "Toggle todo" },
+    } },
+    { "Windows", {
+        { "SUPER + Arrows",                          "Focus window in direction" },
+        { "SUPER + SHIFT + Arrows",                  "Swap window in direction" },
+        { "kbCloseWindow",                           "Close window" },
+        { "kbWindowFullscreen",                      "Fullscreen" },
+        { "kbWindowBorderedFullscreen",              "Maximise (keep bar and gaps)" },
+        { "kbToggleWindowFloating",                  "Toggle floating" },
+        { "kbPinWindow",                             "Pin (show on every workspace)" },
+        { "kbWindowPip",                             "Picture-in-picture (float, pin, corner)" },
+        { "kbCenterWindow",                          "Centre window" },
+        { "kbNormalizeWindow",                       "Reset size (55×70%) and centre" },
+        { { vars.kbMoveWindow, "SUPER + mouse:272" }, "Drag to move window" },
+        { { vars.kbResizeWindow, "SUPER + mouse:273" }, "Drag to resize window" },
+        { "kbWindowIncreaseWidth",                   "Wider" },
+        { "kbWindowDecreaseWidth",                   "Narrower" },
+        { "kbWindowIncreaseHeight",                  "Taller" },
+        { "kbWindowDecreaseHeight",                  "Shorter" },
+        { "kbWindowCycleNext",                       "Cycle windows" },
+        { "kbWindowCyclePrev",                       "Cycle windows backwards" },
+    } },
+    { "Groups (tabs)", {
+        { "kbToggleGroup",                           "Make window a group / ungroup all" },
+        { "kbUngroup",                               "Take window out of group" },
+        { "kbGroupLockActive",                       "Lock group" },
+        { "kbWindowGroupCycleNext",                  "Next tab in group" },
+        { "kbWindowGroupCyclePrev",                  "Previous tab in group" },
+    } },
+    { "Apps", {
+        { "kbTerminal",                              "Terminal (" .. vars.terminal .. ")" },
+        { "kbBrowser",                               "Browser (" .. vars.browser .. ")" },
+        { "kbEditor",                                "Editor (" .. vars.editor .. ")" },
+        { "kbFileExplorer",                          "Files (" .. vars.fileExplorer .. ")" },
+        { "kbAudioSettings",                         "Audio settings (" .. vars.audioSettings .. ")" },
+    } },
+    { "Shell", {
+        { "kbLauncher",                              "App launcher (tap Super)" },
+        { "kbCheatsheet",                            "This cheatsheet" },
+        { "kbShowSidebar",                           "Notification sidebar" },
+        { "kbShowPanels",                            "Show all panels" },
+        { "kbClearNotifs",                           "Clear notifications" },
+        { "kbClipboard",                             "Clipboard history" },
+        { "kbClipboardDel",                          "Delete from clipboard history" },
+        { "kbClipboardPasteLatest",                  "Type out latest clipboard entry" },
+        { "kbEmoji",                                 "Emoji picker" },
+        { "CTRL + SUPER + SHIFT + R",                "Kill shell" },
+        { "CTRL + SUPER + ALT + R",                  "Restart shell" },
+    } },
+    { "Session", {
+        { "kbLock",                                  "Lock screen" },
+        { "kbRestoreLock",                           "Restore lock screen (if the shell crashed)" },
+        { "kbSleep",                                 "Sleep (suspend, then hibernate)" },
+        { "kbSession",                               "Session menu (log out, power)" },
+    } },
+    { "Screenshots & recording", {
+        { "kbScreenshotFreeze",                      "Screenshot region (frozen screen)" },
+        { "kbScreenshotRegion",                      "Screenshot region" },
+        { "kbScreenshot",                            "Screenshot full screen" },
+        { "kbRecord",                                "Record screen" },
+        { "kbRecordSound",                           "Record screen with sound" },
+        { "kbRecordRegion",                          "Record region" },
+        { "kbColorPicker",                           "Pick colour to clipboard" },
+    } },
+    { "Media & hardware", {
+        { { vars.kbMediaToggle, "XF86AudioPlay" },   "Play / pause" },
+        { { vars.kbMediaNext, "XF86AudioNext" },     "Next track" },
+        { { vars.kbMediaPrev, "XF86AudioPrev" },     "Previous track" },
+        { { vars.kbMediaStop, "XF86AudioStop" },     "Stop" },
+        { { vars.kbVolumeMute, "XF86AudioMute" },    "Mute output" },
+        { "XF86AudioMicMute",                        "Mute microphone" },
+        { { "XF86AudioRaiseVolume", "XF86AudioLowerVolume" }, "Volume ±" .. vars.volumeStep .. "%" },
+        { { "XF86MonBrightnessUp", "XF86MonBrightnessDown" }, "Brightness" },
+    } },
+}
+
+-- Mirrors gestures.lua (plus Caelestia's workspace swipe it keeps).
+local gestures = {
+    { "Touchpad", {
+        { "",          3, "swipe ← →",       "Switch workspace (follows your fingers)" },
+        { "",          3, "swipe ← →",       "…with a special workspace open: cycle special workspaces" },
+        { "",          3, "swipe ↑",         "Toggle scratchpad / close open special workspace" },
+        { "",          3, "swipe ↓",         "Screenshot region to clipboard" },
+        { "",          3, "pinch",           "Toggle fullscreen" },
+        { "",          3, "spread + twist",  "Volume knob (clockwise = louder)" },
+        { "",          4, "swipe ← →",       "Carry window to next / previous workspace" },
+        { "",          4, "slide ↑ ↓",       "Screen brightness" },
+        { "",          4, "spread",          "Close window" },
+    } },
+    { "Touchpad + modifiers", {
+        { "SUPER",     3, "swipe",           "Move window" },
+        { "SUPER ALT", 3, "swipe",           "Resize window" },
+        { "ALT",       3, "swipe ↑",         "Toggle floating" },
+        { "ALT",       3, "slide ← →",       "Seek in playing media" },
+        { "SUPER",     2, "pinch / spread",  "Magnifier at cursor" },
+        { "SUPER",     3, "pinch / spread",  "Window transparency" },
+        { "SUPER",     4, "pinch / spread",  "Window gaps" },
+    } },
+}
+
+---------------------------------------------------------------------------
+-- Key-name prettifying
+---------------------------------------------------------------------------
+local names = {
+    super = "Super", super_l = "Super", ctrl = "Ctrl", alt = "Alt", shift = "Shift",
+    mouse_down = "Scroll ↓", mouse_up = "Scroll ↑", ["mouse:272"] = "Left click", ["mouse:273"] = "Right click",
+    page_down = "PgDn", page_up = "PgUp", backslash = "\\", comma = ",", period = ".", slash = "/",
+    minus = "-", equal = "=", escape = "Esc", backspace = "Backspace", delete = "Del", space = "Space",
+    tab = "Tab", arrows = "← ↑ ↓ →", print = "Print", left = "←", right = "→", up = "↑", down = "↓",
+    xf86audioplay = "Play", xf86audiopause = "Pause", xf86audionext = "Next", xf86audioprev = "Prev",
+    xf86audiostop = "Stop", xf86audiomute = "Mute", xf86audiomicmute = "Mic mute",
+    xf86audioraisevolume = "Vol +", xf86audiolowervolume = "Vol −",
+    xf86monbrightnessup = "Bright +", xf86monbrightnessdown = "Bright −",
+}
+
+local function combo(str)
+    local out, seen = {}, {}
+    for raw in str:gmatch("[^+]+") do
+        local tok = raw:match("^%s*(.-)%s*$")
+        local label = names[tok:lower()] or (#tok == 1 and tok:upper() or tok)
+        if not seen[label] then -- "SUPER + SUPER_L" → just "Super"
+            seen[label] = true
+            out[#out + 1] = label
+        end
+    end
+    return out
+end
+
+-- Resolve an entry's key spec to a list of combos (each a list of labels).
+local function resolve(spec, acc)
+    acc = acc or {}
+    if type(spec) == "table" then
+        for _, s in ipairs(spec) do resolve(s, acc) end
+    elseif type(spec) == "string" and spec:match("%S") then
+        local v = vars[spec]
+        if v ~= nil then return resolve(v, acc) end
+        acc[#acc + 1] = combo(spec)
+    end
+    return acc
+end
+
+---------------------------------------------------------------------------
+-- Tiny JSON encoder (arrays and string-keyed objects only)
+---------------------------------------------------------------------------
+local function encode(v)
+    local t = type(v)
+    if t == "string" then
+        return '"' .. v:gsub('[%c"\\]', function(c)
+            return ({ ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\\n", ["\t"] = "\\t" })[c]
+                or string.format("\\u%04x", c:byte())
+        end) .. '"'
+    elseif t == "number" or t == "boolean" then
+        return tostring(v)
+    elseif t == "table" then
+        local parts = {}
+        if v[1] ~= nil or next(v) == nil then
+            for _, x in ipairs(v) do parts[#parts + 1] = encode(x) end
+            return "[" .. table.concat(parts, ",") .. "]"
+        end
+        for k, x in pairs(v) do parts[#parts + 1] = encode(tostring(k)) .. ":" .. encode(x) end
+        return "{" .. table.concat(parts, ",") .. "}"
+    end
+    return "null"
+end
+
+---------------------------------------------------------------------------
+-- Build and write
+---------------------------------------------------------------------------
+local sections = {}
+for _, sec in ipairs(keybinds) do
+    local items = {}
+    for _, e in ipairs(sec[2]) do
+        local keys = resolve(e[1])
+        if #keys > 0 then items[#items + 1] = { keys = keys, desc = e[2] } end
+    end
+    sections[#sections + 1] = { title = sec[1], kind = "keys", items = items }
+end
+for _, sec in ipairs(gestures) do
+    local items = {}
+    for _, e in ipairs(sec[2]) do
+        items[#items + 1] = { mods = e[1] ~= "" and combo((e[1]:gsub(" ", " + "))) or {},
+            fingers = e[2], motion = e[3], desc = e[4] }
+    end
+    sections[#sections + 1] = { title = sec[1], kind = "gestures", items = items }
+end
+
+local dir = os.getenv("XDG_RUNTIME_DIR") or "/tmp"
+local f = io.open(dir .. "/hypr-cheatsheet.json", "w")
+if f then
+    f:write(encode({ sections = sections }))
+    f:close()
+end

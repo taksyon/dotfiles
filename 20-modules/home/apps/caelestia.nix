@@ -82,6 +82,12 @@ in
   # Loaded from hypr-user.lua via require("gestures")
   xdg.configFile."caelestia/gestures.lua".source =
     config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/gestures.lua";
+  # Keybind/gesture cheatsheet: data (loaded from hypr-user.lua) and the
+  # quickshell widget that shows it (`qs -c cheatsheet`, kbCheatsheet)
+  xdg.configFile."caelestia/cheatsheet.lua".source =
+    config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/cheatsheet.lua";
+  xdg.configFile."quickshell/cheatsheet".source =
+    config.lib.file.mkOutOfStoreSymlink "${liveSrc}/quickshell/cheatsheet";
   xdg.configFile."caelestia/shell.json".source =
     config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/shell.json";
 }

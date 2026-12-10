@@ -144,6 +144,7 @@ return {
     kbShowSidebar              = "SUPER + N",
     kbClearNotifs              = "CTRL + ALT + C",
     kbShowPanels               = "SUPER + K",
+    kbCheatsheet               = "SUPER + Slash", -- keybind/gesture cheatsheet (hypr-user.lua)
     kbLock                     = "SUPER + L",
     kbRestoreLock              = "SUPER + ALT + L",
     kbSleep                    = "SUPER + SHIFT + L",
