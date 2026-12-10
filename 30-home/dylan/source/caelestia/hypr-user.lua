@@ -36,6 +36,11 @@ hl.on("hyprland.start", function()
     -- the 3-finger swipe up toggles). "silent" keeps it from opening the
     -- scratchpad at login.
     hl.dispatch(hl.dsp.exec_cmd("foot", { workspace = "special:special silent" }))
+    -- btop waiting in the "sysmon" special workspace, so swiping sideways from
+    -- the scratchpad lands on it. Same app-id/title as Caelestia's sysmon
+    -- toggle (so its keybind finds this window instead of spawning another),
+    -- but without Caelestia's `fish -C "exec btop"` wrapper: fish isn't installed.
+    hl.dispatch(hl.dsp.exec_cmd("foot -a btop -T btop btop", { workspace = "special:sysmon silent" }))
 end)
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
