@@ -130,8 +130,8 @@ local gestures = {
         { "ALT",       3, "swipe ↑",         "Toggle floating" },
         { "ALT",       3, "slide ← →",       "Seek in playing media" },
         { "SUPER",     2, "pinch / spread",  "Magnifier at cursor" },
-        { "SUPER",     3, "pinch / spread",  "Window transparency" },
-        { "SUPER",     4, "pinch / spread",  "Window gaps" },
+        { "SUPER",     3, "pinch / spread",  "Fade active window (together) / solid (apart)" },
+        { "SUPER",     4, "pinch / spread",  "Shrink (together) / grow (apart) gaps" },
     } },
 }
 

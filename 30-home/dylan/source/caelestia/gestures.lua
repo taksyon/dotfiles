@@ -44,18 +44,6 @@ hl.config({
 ---------------------------------------------------------------------------
 -- 1. Built-in 1:1 actions (these animate with your fingers)
 ---------------------------------------------------------------------------
--- 3-finger swipe left/right: switch workspaces
--- hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-
--- 3-finger swipe up: drop-down scratchpad (send windows there with
---   hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:scratch" })) )
---[[ hl.gesture({
-    fingers = 3,
-    direction = "up",
-    action = "special",
-    workspace_name =
-    "scratch"
-}) ]]
 
 -- 3-finger swipe up: toggle the "special" scratchpad, one-shot on release.
 -- Replaces Caelestia's live `action = "special"` gesture: while tracking your
@@ -141,15 +129,6 @@ hl.gesture({ fingers = 3, direction = "zoomout", action = "fullscreen" })
 
 -- 4-finger spread, fingers apart: close the window
 hl.gesture({ fingers = 4, direction = "zoomin", action = "close" })
-
--- 4-finger spread, fingers apart: maximize (spread to make it big)
---[[ hl.gesture({
-    fingers = 4,
-    direction = "zoomin",
-    action = "fullscreen",
-    mode =
-    "maximize"
-}) ]]
 
 -- SUPER + 3-finger swipe: drag the active window around, no clicking
 hl.gesture({ fingers = 3, direction = "swipe", mods = "SUPER", action = "move" })
@@ -248,45 +227,58 @@ hl.gesture({
     )
 })
 
--- SUPER + 3-finger pinch: "glass dial" — pinch to fade windows see-through,
--- spread to make them solid again (looks great with blur on)
-local base_opacity
+-- SUPER + 3-finger pinch: "glass dial" — pinch fingers together to fade the
+-- active window see-through, spread them to make it solid again (looks great
+-- with blur on). No twist: it follows the distance between your fingers.
+-- Sets the window's own opacity prop: Caelestia's `opacity ... override`
+-- window rule makes every window ignore decoration.active_opacity.
+-- Hyprland can't report a window's opacity back, so remember what we set.
+local glass = {}         -- stable_id → opacity this dial last set
+local glass_win, glass_base, glass_s0
 hl.gesture({
     fingers = 3,
     direction = "pinch",
     mods = "SUPER",
     action = {
-        start  = function()
-            base_opacity = hl.get_config(
-                "decoration.active_opacity")
+        start  = function(e)
+            glass_win = hl.get_active_window()
+            glass_base = glass_win and glass[glass_win.stable_id] or require("variables").windowOpacity
+            glass_s0 = e and e.scale -- pinch scale starts at ~1.0, so measure from here
         end,
         update = function(e)
-            local v = clamp(base_opacity + e.scale * 0.6, 0.3, 1.0)
-            hl.config({
-                ["decoration.active_opacity"]   = v,
-                ["decoration.inactive_opacity"] = v
-            })
+            if not glass_win or not e.scale then return end
+            glass_s0 = glass_s0 or e.scale
+            local v = clamp(glass_base + (e.scale - glass_s0) * 0.8, 0.2, 1.0)
+            glass[glass_win.stable_id] = v
+            hl.dispatch(hl.dsp.window.set_prop({
+                prop = "opacity", value = string.format("%.2f override", v),
+                window = "address:" .. glass_win.address,
+            }))
         end,
     }
 })
+hl.on("window.close", function(win)
+    if win then glass[win.stable_id] = nil end
+end)
 
 -- SUPER + 4-finger pinch: "breathing" gaps — pinch in for zen/no-gaps,
 -- spread out to give your windows room
-local base_in, base_out
+local base_in, base_out, gaps_s0
 hl.gesture({
     fingers = 4,
     direction = "pinch",
     mods = "SUPER",
     action = {
-        start = function()
+        start = function(e)
+            gaps_s0  = e and e.scale
             base_in  = hl.get_config("general.gaps_in").top
             base_out = hl.get_config("general.gaps_out").top
         end,
         update = function(e)
             hl.config({
-                ["general.gaps_in"]  = math.floor(clamp(base_in + e.scale * 20, 0,
+                ["general.gaps_in"]  = math.floor(clamp(base_in + (e.scale - (gaps_s0 or 1)) * 20, 0,
                     30)),
-                ["general.gaps_out"] = math.floor(clamp(base_out + e.scale * 40,
+                ["general.gaps_out"] = math.floor(clamp(base_out + (e.scale - (gaps_s0 or 1)) * 40,
                     0, 60)),
             })
         end,
