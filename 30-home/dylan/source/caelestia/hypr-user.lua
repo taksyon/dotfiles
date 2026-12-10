@@ -53,16 +53,6 @@ for i = 1, 10 do
     })
 end
 
--- Apps that ignore caelestia's default window opacity (entries are regexes)
--- (VS Code runs under XWayland, where its class is "Code" rather than "code")
-local opaque_apps = { "[Cc]ode", "firefox", "org\\.mozilla\\.firefox", }
-
-hl.window_rule({
-    match   = { class = "^(" .. table.concat(opaque_apps, "|") .. ")$" },
-    opacity = "1.0 override 1.0 override",
-    opaque  = true,
-})
-
 -- Config options
 hl.config({
     gestures = {
