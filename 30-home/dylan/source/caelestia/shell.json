@@ -73,6 +73,9 @@
       ]
     }
   },
+  "launcher": {
+    "showOnHover": true
+  },
   "paths": {
     "wallpaperDir": "~/Pictures/Wallpapers"
   }
