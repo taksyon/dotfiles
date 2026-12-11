@@ -36,7 +36,10 @@
 
   programs.qylock = {
     enable = true;
-    theme = "pixel-night-city"; # any directory name under themes/
+    # clockwork is a group of variants, not a theme: name one of
+    # clockwork/orbital, clockwork/tape or clockwork/neo-orbital.
+    theme = "clockwork/orbital";
+    # theme = "pixel-night-city"; # any directory name under themes/
     # sddm.enable = true;             # installs theme + sets it active (default)
     # quickshell.enable = true;       # adds `qylock-lock` to PATH (default)
 
