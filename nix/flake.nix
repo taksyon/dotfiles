@@ -24,14 +24,14 @@
 
     # Caelestia's dotfiles repo: the Hyprland config the shell expects.
     # The shell repo above doesn't ship it, so it's linked in
-    # 20-modules/home/apps/caelestia.nix. Update together with caelestia-shell.
+    # home/dylan/programs/caelestia. Update together with caelestia-shell.
     caelestia-dots = {
       url = "github:caelestia-dots/caelestia";
       flake = false;
     };
 
     # Every VS Code Marketplace / Open VSX extension as a package, for the
-    # ones nixpkgs' vscode-extensions doesn't have (20-modules/home/apps/vscode.nix).
+    # ones nixpkgs' vscode-extensions doesn't have (home/dylan/programs/vscode.nix).
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -66,21 +66,25 @@
           home-manager.extraSpecialArgs = {
             inherit host inputs;
           };
-          home-manager.users.dylan = import ./30-home/dylan/default.nix;
+          home-manager.users.dylan = import ./home/dylan;
         };
 
+      # Each host is hosts/<name>, built as nixosConfigurations.<name> with
+      # that hostname. Every host gets the base role; hosts pick the others.
       mkHost =
-        hostName: hostPath:
+        name:
         lib.nixosSystem {
           inherit system;
 
           specialArgs = {
             inherit inputs;
-            host = hostName;
+            host = name;
           };
 
           modules = [
-            hostPath
+            ./hosts/${name}
+            ./nixos/roles/base.nix
+            { networking.hostName = name; }
             home-manager.nixosModules.home-manager
             hmModule
             inputs.qylock.nixosModules.default
@@ -90,10 +94,10 @@
     {
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
 
-      nixosConfigurations = {
-        yoga9intel = mkHost "yoga9intel" ./40-hosts/yoga9intel/default.nix;
-        vengeance = mkHost "vengeance" ./40-hosts/corsair-vengeance/default.nix;
-        legion7a = mkHost "legion7a" ./40-hosts/legion7a/default.nix;
-      };
+      nixosConfigurations = lib.genAttrs [
+        "yoga9intel"
+        "vengeance"
+        "legion7a"
+      ] mkHost;
     };
 }
