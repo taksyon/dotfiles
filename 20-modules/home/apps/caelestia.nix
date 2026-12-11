@@ -67,7 +67,13 @@ in
       # The shell calls its own bundled CLI (launcher scheme picker), so
       # swap in the one with our schemes. The C++ plugin is a separate
       # derivation and isn't rebuilt by this.
-      (inputs.caelestia-shell.packages.${system}.with-cli.override { caelestia-cli = caelestiaCli; }).overrideAttrs
+      (inputs.caelestia-shell.packages.${system}.with-cli.override {
+        caelestia-cli = caelestiaCli;
+        # Our wrapped brightnessctl (skips NVIDIA's dummy backlight, see the
+        # overlay in 20-modules/nixos/common/nixpkgs.nix); the shell puts its
+        # own copy on its PATH, so the system one alone wouldn't reach it
+        inherit (pkgs) brightnessctl;
+      }).overrideAttrs
         (old: {
           patches = (old.patches or [ ]) ++ [
             ./caelestia-patches/launcher-touchpad-scroll.patch
