@@ -16,96 +16,126 @@
       "application/pdf" = "firefox.desktop";
     };
   };
+  # Per-user apps, CLI and dev tools.
+  # Hardware, audio and system administration tools live in 20-modules/nixos/common/packages.nix.
   home.packages = with pkgs; [
+    app2unit
+    audacity
+
+    bat
+    bat-extras.core
+    betterdiscordctl
+    bibletime
     /*
         (brave.override {
           commandLineArgs = "--force-device-scale-factor=1.25";
         })
     */
     brave
-    betterdiscordctl
-    discord
-    signal-desktop
-    telegram-desktop
 
-    qimgv # image viewer
-    swayimg
-    vlc
-    mpv
-
-    # steam
-    lutris
-    heroic
-    mangohud
-    gamemode
-    wineWow64Packages.stable
-    winetricks
-    protonup-qt
     cabextract
-    inkscape # vector gfx editor
+    # clang
+    llvmPackages_23.clang-tools
+    claude-code
+    cmake
 
-    zip
-    unzip
-    p7zip
-    tree
-    fastfetch
-    ripgrep
-    fd
-    fzf
-    hyprls
-    jq
+    deno
     direnv # for vscode extension
-    btop
-    tmux
-    tealdeer # Rust impl of tldr package
+    discord
 
+    eclipses.eclipse-java
+
+    fastfetch
+    fd
+    font-manager
+    fzf
+
+    gamemode
     gcc
     gdb
-    gnumake
-    cmake
-    meson
-    ninja
-    pkg-config
-    llvmPackages_23.llvm
-    # clang
-    # clang-tools
-    rustup
-    go
-    lua
-    ruby
-    python3
-    python3Packages.pip
-    python3Packages.virtualenv
-    python3Packages.black
-    python3Packages.isort
-    python3Packages.flake8
-    python3Packages.mypy
-    python3Packages.pylint
-    python3Packages.autopep8
-    python3Packages.pydocstyle
-    nodejs
-    yarn
-    typescript
-    deno
-    gopls
-    shellcheck
-
-    git-crypt
     # gh: installed via programs.gh in git.nix
+    git-crypt
+    gnumake
+    go
+    gopls
 
-    app2unit
+    heroic
+    hyprls
 
-    # Misc
+    image-roll
+    inkscape # vector gfx editor
+
     jdk25
-    nixfmt
+    jq
+
+    kitty
+
+    lftp # FTP client
+    llvmPackages_23.llvm
+    lua
     lua-language-server
-    xournalpp
+    lutris
+
+    mangohud
+    meson
+    mpv
+
+    nil # nix language server for vscode
+    ninja
+    nixfmt
     # node2nix
-    prismlauncher
+    nodejs
+
     obsidian # note taking
+    onlyoffice-desktopeditors
+
+    photoqt # image viewer
+    pkg-config
+    prismlauncher
+    protonup-qt
+    python3
+    python3Packages.autopep8
+    python3Packages.black
+    python3Packages.flake8
+    python3Packages.isort
+    python3Packages.mypy
+    python3Packages.pip
+    python3Packages.pydocstyle
+    python3Packages.pylint
+    python3Packages.virtualenv
+
+    qbittorrent
+    qimgv # image viewer
+    quickshell
+
+    ripgrep
+    ruby
+    rustup
+
+    shellcheck
+    signal-desktop
+    snapshot
+    # steam: installed via programs.steam in 20-modules/nixos/apps/gaming.nix
+    swayimg
+
+    tealdeer # Rust impl of tldr package
+    telegram-desktop
+    thunderbird
+    tmux
+    typescript
+
+    vlc
+
+    winetricks
+    wineWow64Packages.stable
+
+    xclip
+    xournalpp
+
+    yarn
     yazi
-    pulseaudio
-    pavucontrol
+
+    zathura
   ];
 
   # # For Monado:

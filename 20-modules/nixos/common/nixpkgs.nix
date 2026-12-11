@@ -1,9 +1,13 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   nixpkgs.config.allowUnfree = true;
 
   nixpkgs.overlays = [
+    # pkgs.vscode-marketplace / pkgs.open-vsx: every VS Code extension
+    inputs.nix-vscode-extensions.overlays.default
+
+
     # brightnessctl, but when no device is named it skips NVIDIA's backlight.
     # On hybrid laptops (Legion 7a) the NVIDIA driver registers nvidia_0 even
     # though the panel hangs off the AMD iGPU; brightnessctl took it as the

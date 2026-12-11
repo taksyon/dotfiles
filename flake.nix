@@ -30,6 +30,13 @@
       flake = false;
     };
 
+    # Every VS Code Marketplace / Open VSX extension as a package, for the
+    # ones nixpkgs' vscode-extensions doesn't have (20-modules/home/apps/vscode.nix).
+    nix-vscode-extensions = {
+      url = "github:nix-community/nix-vscode-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # For Star Citizen
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-citizen = {
