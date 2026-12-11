@@ -32,6 +32,15 @@ let
        "${src}/caelestia/hypr-user.lua";
   */
 
+  # Built-in screen config per host (every laptop's panel is "eDP-1"):
+  # source/caelestia/monitors/<host>.lua, or default.lua if there isn't one.
+  # Checked against the flake copy, linked to the live copy.
+  hyprMonitors =
+    if builtins.pathExists "${src}/caelestia/monitors/${host}.lua" then
+      "monitors/${host}.lua"
+    else
+      "monitors/default.lua";
+
   system = pkgs.stdenv.hostPlatform.system;
 
   # Caelestia CLI with our own colour schemes added next to the bundled
@@ -96,6 +105,9 @@ in
     config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/hypr-user.lua";
   xdg.configFile."caelestia/hypr-vars.lua".source =
     config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/hypr-vars.lua";
+  # Loaded from hypr-user.lua via require("hypr-monitors")
+  xdg.configFile."caelestia/hypr-monitors.lua".source =
+    config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/${hyprMonitors}";
   # Loaded from hypr-user.lua via require("gestures")
   xdg.configFile."caelestia/gestures.lua".source =
     config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/gestures.lua";
