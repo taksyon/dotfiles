@@ -95,7 +95,7 @@
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
 
       nixosConfigurations = lib.genAttrs [
-        "yoga9intel"
+        "yoga9i"
         "vengeance"
         "legion7a"
       ] mkHost;
