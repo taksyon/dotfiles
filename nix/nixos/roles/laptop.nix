@@ -14,6 +14,18 @@
 
   powerManagement.enable = true;
   powerManagement.powertop.enable = true;
+  # `powertop --auto-tune` turns on USB autosuspend for every device,
+  # keyboards included. The Legion's built-in keyboard (ITE 048d:c176) then
+  # sleeps after 2s idle and the keypress that wakes it is mangled: Super+W
+  # arrives as a bare Super tap, which opens the launcher instead. Keep
+  # anything with a HID interface (keyboards, mice, receivers) awake.
+  powerManagement.powertop.postStart = ''
+    for dev in /sys/bus/usb/devices/*; do
+      if grep -qx 03 "$dev"/*:*/bInterfaceClass 2>/dev/null; then
+        echo on > "$dev/power/control"
+      fi
+    done
+  '';
   services.power-profiles-daemon.enable = false; # conflicts with TLP
 
   # logind
