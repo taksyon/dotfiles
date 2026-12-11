@@ -48,6 +48,7 @@
 
     p7zip
     pavucontrol
+    procs
     pulseaudio
 
     sof-firmware
