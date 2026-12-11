@@ -17,11 +17,14 @@
   # `powertop --auto-tune` turns on USB autosuspend for every device,
   # keyboards included. The Legion's built-in keyboard (ITE 048d:c176) then
   # sleeps after 2s idle and the keypress that wakes it is mangled: Super+W
-  # arrives as a bare Super tap, which opens the launcher instead. Keep
-  # anything with a HID interface (keyboards, mice, receivers) awake.
+  # arrives as a bare Super tap, which opens the launcher instead. Keep just
+  # that keyboard awake. Not every HID device: with the Logitech Lightspeed
+  # receiver (046d:c54d) forced awake too, the ITE keyboard's reports stall
+  # in the USB controller until the mouse sends something (keys stick and
+  # repeat, SDDM takes no input unless the mouse is moving).
   powerManagement.powertop.postStart = ''
     for dev in /sys/bus/usb/devices/*; do
-      if grep -qx 03 "$dev"/*:*/bInterfaceClass 2>/dev/null; then
+      if [ "$(cat "$dev/idVendor" 2>/dev/null):$(cat "$dev/idProduct" 2>/dev/null)" = 048d:c176 ]; then
         echo on > "$dev/power/control"
       fi
     done
