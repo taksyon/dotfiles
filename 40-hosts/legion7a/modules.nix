@@ -8,16 +8,6 @@
   # hybrid mode) gets early KMS and Plymouth shows at native resolution
   hardware.amdgpu.initrd.enable = true;
 
-  # Internal OLED (Samsung ATNA60HU02) glitching: bars/blocks in the middle of
-  # the screen that vanish as soon as the whole screen redraws (e.g. a web page
-  # changing colour). That's the panel self-refresh feature showing a stale
-  # frame; Strix Point + OLED is a known-bad combo for it. dcdebugmask bits:
-  #   0x10  = disable PSR            (already reported as unsupported here)
-  #   0x400 = disable Panel Replay   (what Strix uses on this panel)
-  # Costs a little battery. To test whether it's still needed, remove it,
-  # rebuild, reboot, and see if the bars come back.
-  boot.kernelParams = [ "amdgpu.dcdebugmask=0x410" ];
-
   # Brightness: the NVIDIA driver also registers a backlight (nvidia_0) that
   # controls nothing here; brightnessctl is wrapped to skip it, see the
   # overlay in 20-modules/nixos/common/nixpkgs.nix.
