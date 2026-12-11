@@ -1,0 +1,169 @@
+{ config, pkgs, ... }:
+
+{
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = "firefox.desktop";
+      "x-scheme-handler/http" = "firefox.desktop";
+      "x-scheme-handler/https" = "firefox.desktop";
+      "x-scheme-handler/about" = "firefox.desktop";
+      "x-scheme-handler/unknown" = "firefox.desktop";
+      "image/png" = "qimgv.desktop";
+      "image/jpg" = "qimgv.desktop";
+      "image/jpeg" = "qimgv.desktop";
+      "image/webp" = "qimgv.desktop";
+      "application/pdf" = "firefox.desktop";
+    };
+  };
+  # Per-user apps, CLI and dev tools.
+  # Hardware, audio and system administration tools live in nixos/system/packages.nix.
+  home.packages = with pkgs; [
+    app2unit
+    audacity
+
+    bat
+    bat-extras.core
+    betterdiscordctl
+    bibletime
+    /*
+        (brave.override {
+          commandLineArgs = "--force-device-scale-factor=1.25";
+        })
+    */
+    brave
+
+    cabextract
+    # clang
+    llvmPackages_23.clang-tools
+    claude-code
+    cmake
+
+    deno
+    direnv # for vscode extension
+    discord
+
+    eclipses.eclipse-java
+
+    fastfetch
+    fd
+    font-manager
+    fzf
+
+    gamemode
+    gcc
+    gdb
+    # gh: installed via programs.gh in git.nix
+    git-crypt
+    gnumake
+    go
+    gopls
+
+    heroic
+    hyprls
+
+    image-roll
+    inkscape # vector gfx editor
+
+    jdk25
+    jq
+
+    kitty
+
+    lftp # FTP client
+    llvmPackages_23.llvm
+    lua
+    lua-language-server
+    lutris
+
+    mangohud
+    meson
+    mpv
+
+    nil # nix language server for vscode
+    ninja
+    nixfmt
+    # node2nix
+    nodejs
+
+    obsidian # note taking
+    onlyoffice-desktopeditors
+
+    photoqt # image viewer
+    pkg-config
+    prismlauncher
+    protonup-qt
+    python3
+    python3Packages.autopep8
+    python3Packages.black
+    python3Packages.flake8
+    python3Packages.isort
+    python3Packages.mypy
+    python3Packages.pip
+    python3Packages.pydocstyle
+    python3Packages.pylint
+    python3Packages.virtualenv
+
+    qbittorrent
+    qimgv # image viewer
+    quickshell
+
+    ripgrep
+    ruby
+    rustup
+
+    shellcheck
+    signal-desktop
+    snapshot
+    # steam: installed via programs.steam in nixos/apps/gaming.nix
+    swayimg
+
+    tealdeer # Rust impl of tldr package
+    telegram-desktop
+    thunderbird
+    tmux
+    typescript
+
+    vlc
+
+    winetricks
+    wineWow64Packages.stable
+
+    xclip
+    xournalpp
+
+    yarn
+    yazi
+
+    zathura
+  ];
+
+  # # For Monado:
+  # xdg.configFile."openxr/1/active_runtime.json".source =
+  #   "${pkgs.monado}/share/openxr/1/openxr_monado.json";
+
+  # # # For WiVRn v0.22 and below:
+  # # xdg.configFile."openxr/1/active_runtime.json".source =
+  # #   "${pkgs.wivrn}/share/openxr/1/openxr_wivrn.json";
+
+  # xdg.configFile."openvr/openvrpaths.vrpath".text = ''
+  #   {
+  #     "config" :
+  #     [
+  #       "${config.xdg.dataHome}/Steam/config"
+  #     ],
+  #     "external_drivers" : null,
+  #     "jsonid" : "vrpathreg",
+  #     "log" :
+  #     [
+  #       "${config.xdg.dataHome}/Steam/logs"
+  #     ],
+  #     "runtime" :
+  #     [
+  #       "${pkgs.opencomposite}/lib/opencomposite"
+  #     ],
+  #     "version" : 1
+  #   }
+  # '';
+
+}
