@@ -126,6 +126,7 @@
 
     vlc
 
+    winboat
     winetricks
     wineWow64Packages.stable
 
