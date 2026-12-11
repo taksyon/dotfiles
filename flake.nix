@@ -22,6 +22,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Caelestia's dotfiles repo: the Hyprland config the shell expects.
+    # The shell repo above doesn't ship it, so it's linked in
+    # 20-modules/home/apps/caelestia.nix. Update together with caelestia-shell.
+    caelestia-dots = {
+      url = "github:caelestia-dots/caelestia";
+      flake = false;
+    };
+
     # For Star Citizen
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-citizen = {
