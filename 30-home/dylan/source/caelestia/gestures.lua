@@ -291,18 +291,25 @@ hl.gesture({
 -- Caelestia opens the launcher when Super is released with no other key
 -- pressed in between. Gestures aren't keys, so letting go of Super after a
 -- SUPER gesture (move, resize, magnifier, dials…) opened the launcher too.
--- Built-in gestures have no Lua hook, so go by timing instead: only a quick
--- tap of Super opens it. The key event fires before binds are handled, so
--- the hold time is known by the time the release bind runs.
+-- Built-in gestures (and mouse buttons/scroll) have no Lua hook, so go by
+-- timing for those: only a quick tap of Super opens it. A quick SUPER + key
+-- (e.g. SUPER + W) is also short, so any other key pressed while Super is
+-- down cancels the tap outright. The key event fires before binds are
+-- handled, so both are known by the time the release bind runs.
 local SUPER_L_KEYCODE = 133 -- xkb keycode: evdev KEY_LEFTMETA (125) + 8
 local SUPER_TAP_MS    = 400 -- hold Super longer than this and it's not a tap
-local super_down_ms, super_tapped = nil, false
+local super_down_ms, super_combo, super_tapped = nil, false, false
 hl.on("input.keyboard.key", function(keycode, time_ms, state)
-    if keycode ~= SUPER_L_KEYCODE then return end
+    if keycode ~= SUPER_L_KEYCODE then
+        -- another key went down while Super is held: it's a keybind, not a tap
+        if state == 1 and super_down_ms ~= nil then super_combo = true end
+        return
+    end
     if state == 1 then -- pressed
-        super_down_ms = time_ms
+        super_down_ms, super_combo = time_ms, false
     else
-        super_tapped = super_down_ms ~= nil and (time_ms - super_down_ms) < SUPER_TAP_MS
+        super_tapped = super_down_ms ~= nil and not super_combo
+            and (time_ms - super_down_ms) < SUPER_TAP_MS
         super_down_ms = nil
     end
 end)
