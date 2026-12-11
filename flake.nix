@@ -78,6 +78,7 @@
       nixosConfigurations = {
         yoga9intel = mkHost "yoga9intel" ./40-hosts/yoga9intel/default.nix;
         vengeance = mkHost "vengeance" ./40-hosts/corsair-vengeance/default.nix;
+        legion7a = mkHost "legion7a" ./40-hosts/legion7a/default.nix;
       };
     };
 }
