@@ -9,7 +9,7 @@ shell as the desktop.
 | Host         | Machine                                         | Role                    |
 | ------------ | ----------------------------------------------- | ----------------------- |
 | `legion7a`   | Lenovo Legion 7a Gen 11 (AMD + RTX 5070 laptop) | laptop                  |
-| `yoga9intel` | Lenovo Yoga 9i (Intel Lunar Lake)               | laptop, fingerprint     |
+| `yoga9i` | Lenovo Yoga 9i (Intel Lunar Lake)               | laptop, fingerprint     |
 | `vengeance`  | Corsair Vengeance desktop (NVIDIA)              | desktop                 |
 
 ## Usage
