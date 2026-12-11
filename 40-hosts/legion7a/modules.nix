@@ -8,6 +8,12 @@
   # hybrid mode) gets early KMS and Plymouth shows at native resolution
   hardware.amdgpu.initrd.enable = true;
 
+  # Panel Replay off (0x400; 0x10 = PSR, which this panel doesn't do anyway).
+  # With it on, the OLED dims for a split second every time it wakes up to
+  # draw a change, e.g. a subtle flicker on each keypress, visible in the dark.
+  # Costs a little battery.
+  boot.kernelParams = [ "amdgpu.dcdebugmask=0x410" ];
+
   # Brightness: the NVIDIA driver also registers a backlight (nvidia_0) that
   # controls nothing here; brightnessctl is wrapped to skip it, see the
   # overlay in 20-modules/nixos/common/nixpkgs.nix.
