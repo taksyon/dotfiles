@@ -31,6 +31,19 @@ let
      else
        "${src}/caelestia/hypr-user.lua";
   */
+
+  system = pkgs.stdenv.hostPlatform.system;
+
+  # Caelestia CLI with our own colour schemes added next to the bundled
+  # ones (it only searches its package's data/schemes dir). Layout:
+  # caelestia-schemes/<name>/<flavour>/<mode>.txt
+  caelestiaCli = inputs.caelestia-shell.inputs.caelestia-cli.packages.${system}.default.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + "\n" + ''
+      for d in $out/lib/python*/site-packages/caelestia/data/schemes; do
+        cp -r --no-preserve=mode ${./caelestia-schemes}/. "$d/"
+      done
+    '';
+  });
 in
 
 {
@@ -42,7 +55,10 @@ in
     # scrolling crawl), and one workspace per swipe on the bar.
     # QML-only patches, so the C++ plugin isn't rebuilt.
     package =
-      inputs.caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.with-cli.overrideAttrs
+      # The shell calls its own bundled CLI (launcher scheme picker), so
+      # swap in the one with our schemes. The C++ plugin is a separate
+      # derivation and isn't rebuilt by this.
+      (inputs.caelestia-shell.packages.${system}.with-cli.override { caelestia-cli = caelestiaCli; }).overrideAttrs
         (old: {
           patches = (old.patches or [ ]) ++ [
             ./caelestia-patches/launcher-touchpad-scroll.patch
@@ -63,6 +79,7 @@ in
 
     cli = {
       enable = true;
+      package = caelestiaCli;
       settings.theme = {
         enableBtop = false;
         enableDiscord = true;
