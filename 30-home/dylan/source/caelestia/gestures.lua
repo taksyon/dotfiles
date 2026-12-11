@@ -292,33 +292,21 @@ hl.gesture({
 -- pressed in between. Gestures aren't keys, so letting go of Super after a
 -- SUPER gesture (move, resize, magnifier, dials…) opened the launcher too.
 -- Built-in gestures (and mouse buttons/scroll) have no Lua hook, so go by
--- timing for those: only a quick tap of Super opens it.
--- Keys: Hyprland already skips this release bind when another key is
--- pressed while Super is held (SUPER + C). But typing fast, Super often
--- comes up a few ms *before* the other key goes down; Hyprland then sees a
--- clean tap and the bind fires (and the key arrives without Super, so the
--- SUPER + C bind can't run either). So the launcher waits SUPER_GRACE_MS
--- after the release, and any key pressed in that gap cancels it.
--- The key event fires before binds are handled, so all of this is known by
--- the time the release bind runs.
+-- timing for those: only a quick tap of Super opens it. A quick SUPER + key
+-- (e.g. SUPER + W) is also short, so any other key pressed while Super is
+-- down cancels the tap outright. The key event fires before binds are
+-- handled, so both are known by the time the release bind runs.
 local SUPER_L_KEYCODE = 133 -- xkb keycode: evdev KEY_LEFTMETA (125) + 8
 local SUPER_TAP_MS    = 400 -- hold Super longer than this and it's not a tap
-local SUPER_GRACE_MS  = 150 -- a key within this long after release cancels the launcher
 local super_down_ms, super_combo, super_tapped = nil, false, false
-local launcher_pending = false
 hl.on("input.keyboard.key", function(keycode, time_ms, state)
     if keycode ~= SUPER_L_KEYCODE then
-        if state == 1 then
-            -- another key while Super is held: a keybind, not a tap
-            if super_down_ms ~= nil then super_combo = true end
-            -- ...or right after it was let go: a keybind typed too fast
-            launcher_pending = false
-        end
+        -- another key went down while Super is held: it's a keybind, not a tap
+        if state == 1 and super_down_ms ~= nil then super_combo = true end
         return
     end
     if state == 1 then -- pressed
         super_down_ms, super_combo = time_ms, false
-        launcher_pending = false
     else
         super_tapped = super_down_ms ~= nil and not super_combo
             and (time_ms - super_down_ms) < SUPER_TAP_MS
@@ -329,14 +317,7 @@ end)
 local launcher_key = "SUPER + SUPER_L" -- Caelestia's kbLauncher default
 hl.unbind(launcher_key)
 hl.bind(launcher_key, function()
-    if not super_tapped then return end
-    launcher_pending = true
-    hl.timer(function()
-        if launcher_pending then
-            launcher_pending = false
-            hl.dispatch(hl.dsp.global("caelestia:launcher"))
-        end
-    end, { timeout = SUPER_GRACE_MS, type = "oneshot" })
+    if super_tapped then hl.dispatch(hl.dsp.global("caelestia:launcher")) end
 end, { release = true })
 
 ---------------------------------------------------------------------------
