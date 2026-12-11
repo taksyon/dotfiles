@@ -106,6 +106,13 @@ in
     };
   };
 
+  # Caelestia's Hyprland env sets QT_QPA_PLATFORMTHEME=qtengine and the CLI
+  # (enableQt) writes ~/.config/qtengine/config.json (icon theme Papirus-Dark,
+  # wallpaper colours). Without the plugin itself Qt falls back to no icon
+  # theme, so themed icons in Qt menus (e.g. the Blueman tray menu in the
+  # bar) render as magenta/black "missing" squares.
+  home.packages = [ pkgs.qtengine ];
+
   # Out-of-store symlinks: edits in the repo apply live, no rebuild needed.
   xdg.configFile."caelestia/hypr-user.lua".source =
     config.lib.file.mkOutOfStoreSymlink "${liveSrc}/caelestia/hypr-user.lua";
