@@ -40,7 +40,13 @@
     };
     # don't let HM write gtk-4.0/gtk.css; Caelestia writes that file
     gtk4.theme = null;
+    # XDG sound theme for event sounds (libcanberra / GTK); see dconf below
+    gtk3.extraConfig.gtk-sound-theme-name = "ocean";
+    gtk4.extraConfig.gtk-sound-theme-name = "ocean";
   };
+
+  # KDE Plasma's sound theme, in place of the stock freedesktop one
+  home.packages = [ pkgs.kdePackages.ocean-sound-theme ];
 
   fonts = {
     fontconfig.defaultFonts = {
@@ -56,6 +62,10 @@
     gtk-theme = "adw-gtk3-dark";
     icon-theme = "Papirus-Dark";
     color-scheme = "prefer-dark";
+  };
+  dconf.settings."org/gnome/desktop/sound" = {
+    theme-name = "ocean";
+    event-sounds = true;
   };
 
   # Polkit authentication agent: shows the password / fingerprint prompt when an
