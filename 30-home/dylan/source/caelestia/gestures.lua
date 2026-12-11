@@ -128,7 +128,7 @@ set_special_swipe(hl.get_active_special_workspace() ~= nil)
 hl.gesture({ fingers = 3, direction = "zoomout", action = "fullscreen" })
 
 -- 4-finger spread, fingers apart: close the window
-hl.gesture({ fingers = 4, direction = "zoomin", action = "close" })
+hl.gesture({ fingers = 4, direction = "zoomout", action = "close" })
 
 -- SUPER + 3-finger swipe: drag the active window around, no clicking
 hl.gesture({ fingers = 3, direction = "swipe", mods = "SUPER", action = "move" })
