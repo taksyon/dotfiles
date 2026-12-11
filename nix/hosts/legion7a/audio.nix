@@ -72,11 +72,15 @@
     ];
   };
 
-  # Nothing restores ALSA mixer state at boot, and PipeWire no longer touches
-  # "Speaker", so set it to 0 dB once the card is up. The card is found by its
-  # codec, since its index/id depends on probe order.
+  # Nothing restores ALSA mixer state at boot, and with the soft mixer
+  # PipeWire leaves the hardware controls alone. The codec comes up with
+  # Master and Headphone muted, so pin every control on the output path
+  # ("Master", then "Speaker"/"Headphone" per UCM) at 0 dB and unmuted once
+  # the card is up. Speaker/headphone switching is left to the kernel's
+  # Auto-Mute Mode. The card is found by its codec, since its index/id depends
+  # on probe order.
   systemd.services.legion-speaker-0db = {
-    description = "Pin the ALC287 Speaker control at 0 dB";
+    description = "Pin the ALC287 output controls at 0 dB";
     wantedBy = [ "sound.target" ];
     after = [ "sound.target" ];
     serviceConfig.Type = "oneshot";
@@ -84,7 +88,9 @@
     script = ''
       for c in /proc/asound/card[0-9]*; do
         if grep -qs 'ALC287' "$c"/codec#*; then
-          amixer -q -c "''${c##*card}" sset Speaker 100% unmute
+          for ctl in Master Speaker Headphone; do
+            amixer -q -c "''${c##*card}" sset "$ctl" 100% unmute
+          done
         fi
       done
     '';
