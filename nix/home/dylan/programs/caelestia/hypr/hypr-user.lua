@@ -79,6 +79,13 @@ hl.config({
         -- (causes a full modeset / display blank, e.g. fullscreening VSCode)
         cm_auto_hdr    = 0,
     },
+
+    -- Also send Hyprland's log to stdout, which uwsm puts in the journal
+    -- (journalctl --user -t uwsm_hyprland.desktop -b -1). The file log under
+    -- /run/user is gone after a reboot, which is usually when it's needed.
+    debug = {
+        enable_stdout_logs = true,
+    },
 })
 
 -- Gestures (gestures.lua is linked next to this file in ~/.config/caelestia,
