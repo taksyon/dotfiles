@@ -43,6 +43,8 @@ let
 
   system = pkgs.stdenv.hostPlatform.system;
 
+  dotsHypr = "${inputs.caelestia-dots}/hypr";
+
   # Caelestia CLI with our own colour schemes added next to the bundled
   # ones (it only searches its package's data/schemes dir). Layout:
   # caelestia-schemes/<name>/<flavour>/<mode>.txt
@@ -112,6 +114,17 @@ in
   # theme, so themed icons in Qt menus (e.g. the Blueman tray menu in the
   # bar) render as magenta/black "missing" squares.
   home.packages = [ pkgs.qtengine ];
+
+  # Caelestia's Hyprland config, from the dots repo (the shell flake doesn't
+  # include it). Linked file by file so hypr/scheme/ stays a real directory:
+  # the CLI writes scheme/current.lua there on every theme change.
+  # Our own tweaks go in ~/.config/caelestia/hypr-*.lua (below), which this
+  # config loads.
+  xdg.configFile."hypr/hyprland.lua".source = "${dotsHypr}/hyprland.lua";
+  xdg.configFile."hypr/variables.lua".source = "${dotsHypr}/variables.lua";
+  xdg.configFile."hypr/hyprland".source = "${dotsHypr}/hyprland";
+  xdg.configFile."hypr/utils".source = "${dotsHypr}/utils";
+  xdg.configFile."hypr/scheme/default.lua".source = "${dotsHypr}/scheme/default.lua";
 
   # Out-of-store symlinks: edits in the repo apply live, no rebuild needed.
   xdg.configFile."caelestia/hypr-user.lua".source =
