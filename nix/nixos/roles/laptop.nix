@@ -29,6 +29,12 @@
       fi
     done
   '';
+  # powertop only runs at boot, and a USB device plugged in later stays
+  # awake (power/control=on) by default. Let the Logitech receiver sleep
+  # when it's hot-plugged too, or the stall above comes back.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c54d", TEST=="power/control", ATTR{power/control}="auto"
+  '';
   services.power-profiles-daemon.enable = false; # conflicts with TLP
 
   # logind
