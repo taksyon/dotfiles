@@ -6,4 +6,7 @@ final: prev: {
   };
 
   sweet-cursors = final.callPackage ./sweet-cursors.nix { };
+
+  qt-qml-docs = final.callPackage ./qt-qml-docs.nix { };
+  qml-tools = final.callPackage ./qml-tools.nix { };
 }

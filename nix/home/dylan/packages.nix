@@ -68,7 +68,6 @@
     jdk25
     jq
 
-    kdePackages.qtdeclarative # qmlls (QML language server), qmlformat, qmllint
     kitty
 
     lftp # FTP client
@@ -107,6 +106,7 @@
 
     qbittorrent
     qimgv # image viewer
+    qml-tools # qmlls (QML language server) with hover docs, qmlformat, qmllint (pkgs/)
     quickshell
 
     ripgrep
