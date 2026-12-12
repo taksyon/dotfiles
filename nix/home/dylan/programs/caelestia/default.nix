@@ -8,7 +8,7 @@
   ...
 }:
 let
-  # Built-in screen config per host (every laptop's panel is "eDP-1"):
+  # Monitor config per host (every laptop's panel is "eDP-1"):
   # hypr/monitors/<host>.lua, or default.lua if there isn't one.
   hyprMonitors =
     if builtins.pathExists ./hypr/monitors/${host}.lua then
