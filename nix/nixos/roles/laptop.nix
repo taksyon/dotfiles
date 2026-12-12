@@ -13,21 +13,16 @@
   local.netmon.autostart = false;
 
   powerManagement.enable = true;
-  powerManagement.powertop.enable = true;
-  # `powertop --auto-tune` turns on USB autosuspend for every device,
-  # keyboards included. The Legion's built-in keyboard (ITE 048d:c176) then
-  # sleeps after 2s idle and the keypress that wakes it is mangled: Super+W
-  # arrives as a bare Super tap, which opens the launcher instead. Keep just
-  # that keyboard awake. (Not every HID device: the PRO X 2 DEX's
-  # high-speed receiver, 046d:c54d, stalls the keyboard's reports when it's
-  # kept awake and the mouse goes quiet — likely its high polling rate.)
-  powerManagement.powertop.postStart = ''
-    for dev in /sys/bus/usb/devices/*; do
-      if [ "$(cat "$dev/idVendor" 2>/dev/null):$(cat "$dev/idProduct" 2>/dev/null)" = 048d:c176 ]; then
-        echo on > "$dev/power/control"
-      fi
-    done
-  '';
+  # No `powertop --auto-tune` at boot: it turns on USB autosuspend for every
+  # device, keyboards and mice included, overriding TLP (which keeps HID
+  # devices awake). Asleep, the Legion's built-in keyboard (ITE 048d:c176)
+  # mangled the keypress that woke it (Super+W arrived as a bare Super tap,
+  # opening the launcher) and mouse receivers lagged. TLP does the power
+  # tuning; powertop stays installed (below) for reading power use.
+  # Known issue left: the PRO X 2 DEX's high-speed receiver (046d:c54d),
+  # kept awake, stalls the keyboard when the mouse goes quiet — likely its
+  # 8 kHz polling; lower its report rate in Solaar.
+  powerManagement.powertop.enable = false;
   services.power-profiles-daemon.enable = false; # conflicts with TLP
 
   # logind
