@@ -63,6 +63,6 @@
 
   environment.systemPackages = with pkgs; [
     hyprmon # for configuring external monitors
-    nvtopPackages.full # GPU monitor for both AMD and NVIDIA
+    nvtop # GPU monitor for both AMD and NVIDIA
   ];
 }
