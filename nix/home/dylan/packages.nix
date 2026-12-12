@@ -68,6 +68,7 @@
     jdk25
     jq
 
+    kdePackages.qtdeclarative # qmlls (QML language server), qmlformat, qmllint
     kitty
 
     lftp # FTP client
