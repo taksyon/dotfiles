@@ -36,6 +36,7 @@ in
     ./shell.nix
     ./theme.nix
     ./night-light.nix
+    ./keyring.nix
     ./programs/vscode.nix
     ./programs/neovim
     ./programs/caelestia
