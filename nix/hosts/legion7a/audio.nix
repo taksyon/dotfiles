@@ -8,10 +8,14 @@
   # volume keys changed the tweeter/woofer balance (louder = more treble) and
   # the woofers only went quiet on mute. Use software volume instead, so the
   # whole signal is scaled before it splits, and pin "Speaker" at 0 dB.
+  # Match by vendor/product ID, not device.name: the name embeds the PCI bus
+  # number, which shifts between boots (c3:00.6 -> c2:00.6), and when it
+  # missed, PipeWire silently fell back to hardware volume. 0x15e3 is the
+  # Ryzen HD Audio Controller; the HDMI audio card has a different ID.
   services.pipewire.wireplumber.extraConfig."51-legion-soft-mixer" = {
     "monitor.alsa.rules" = [
       {
-        matches = [ { "device.name" = "alsa_card.pci-0000_c3_00.6"; } ];
+        matches = [ { "device.vendor.id" = "0x1022"; "device.product.id" = "0x15e3"; } ];
         actions.update-props."api.alsa.soft-mixer" = true;
       }
     ];
@@ -61,7 +65,12 @@
             "media.class" = "Audio/Sink";
             "filter.smart" = true;
             "filter.smart.name" = "speaker-eq";
-            "filter.smart.target" = { "node.name" = "alsa_output.pci-0000_c3_00.6.HiFi__Speaker__sink"; };
+            # Every key must match exactly (no regex), so avoid node.name,
+            # which embeds the PCI bus number (see the soft-mixer note).
+            "filter.smart.target" = {
+              "alsa.mixer_name" = "Realtek ALC287";
+              "device.profile.name" = "HiFi: Speaker: sink";
+            };
           };
           "playback.props" = {
             "node.name" = "effect_output.speaker_eq";
