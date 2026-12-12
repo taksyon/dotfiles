@@ -1,0 +1,321 @@
+{
+    "analytics_consent_banner": "v3-oss",
+    "analytics_reported_date": "2026-12-12",
+    "background": {
+        "mode": "Curated",
+        "values": {
+            "cacheExpiry": 1,
+            "brightnessDark": 100,
+            "brightnessLight": 80,
+            "blur": 0,
+            "color": "#000000",
+            "gradientType": "Radial",
+            "gradientColors": [
+                { "color": "#000000", "stop": 80 },
+                {
+                    "id": "f5add20d-5bbf-4527-afa2-7d5928b53557",
+                    "stop": 30,
+                    "color": "#3f0303"
+                },
+                { "color": "#ff0000", "stop": 100 }
+            ],
+            "image": { "key": "image-ed9d7b77-e137-4a81-a0cf-1d79369fae2e" }
+        }
+    },
+    "background_votes": { "unsplash:IHKBF23A_iw": true },
+    "fetchWebsiteIconsLocally": false,
+    "grid_settings": { "fullPage": true, "columns": 30, "spacing": 15 },
+    "host_permission_explained": true,
+    "install_date": { "__type__": "date", "value": "2026-12-12T18:51:08.721Z" },
+    "locked": false,
+    "onboarding_completed": true,
+    "review_request": {
+        "dismissed": true,
+        "installDate": {
+            "__type__": "date",
+            "value": "2024-02-26T12:11:04.750Z"
+        }
+    },
+    "theme": {
+        "fontFamily": "FreeSans",
+        "panelBorderRadius": 300,
+        "baseBorderRadius": 300
+    },
+    "widget-state-1": { "showSeconds": false, "dateStyle": "Full" },
+    "widget-state-15": {
+        "sources": [
+            {
+                "id": "d73eb86c-9270-4152-b042-0fd1512efc47",
+                "title": "Ars Technica",
+                "url": "https://feeds.arstechnica.com/arstechnica/index",
+                "htmlUrl": "https://www.bbc.co.uk/news"
+            },
+            {
+                "id": "7b38528d-3b54-4e4b-a569-4507d98f2130",
+                "title": "HN",
+                "url": "https://hnrss.org/best",
+                "htmlUrl": "https://news.ycombinator.com/"
+            }
+        ],
+        "combineSources": false,
+        "filters": [],
+        "openInNewTab": false,
+        "useWebsiteIcons": true,
+        "style": 1
+    },
+    "widget-state-16": {
+        "title": "School",
+        "showAddButton": false,
+        "useWebsiteIcons": true,
+        "links": [
+            {
+                "id": "90a08c51-9188-4814-98d5-1820f62130f6",
+                "title": "",
+                "url": "https://outlook.com/owa/bhccbos.onmicrosoft.com"
+            },
+            {
+                "id": "29181fc5-19d7-4eae-8c87-37d03300b08a",
+                "title": "",
+                "url": "https://teams.microsoft.com/v2/?lm=deeplink&lmsrc=homePageWeb&cmpid=WebSignIn&culture=en-us&country=us"
+            },
+            {
+                "id": "3a29170c-e117-4b37-b063-8a899deac481",
+                "title": "",
+                "icon": "",
+                "url": "https://selfservice.bhcc.edu/student/Account/Login?ReturnUrl=%2Fstudent%2F"
+            },
+            {
+                "id": "146673c3-f0a2-4b46-a7c4-ef7fb25fbcc7",
+                "title": "",
+                "url": "https://console.pearson.com/console/home"
+            },
+            {
+                "id": "fb5f1bc0-754b-4343-ab49-9868c6489ad9",
+                "title": "",
+                "url": "https://www.cengage.com/dashboard/home"
+            },
+            {
+                "id": "7881693a-407b-4097-977c-97c1e3cb3a89",
+                "title": "",
+                "url": "https://bhcc.hosted.panopto.com/Panopto/Pages/Home.aspx"
+            },
+            {
+                "id": "07f41e83-d875-4ab9-9a03-89c5c0429c5e",
+                "title": "",
+                "url": "https://www.mass.gov/employee-self-service"
+            },
+            {
+                "id": "95a3e2ad-0c39-4761-819e-3f0dc75796c8",
+                "title": "",
+                "url": "https://bhcc.instructure.com/"
+            }
+        ]
+    },
+    "widget-state-17": {
+        "title": "Main Links",
+        "showAddButton": false,
+        "useWebsiteIcons": true,
+        "links": [
+            {
+                "id": "1091235e-98e5-43a5-a51d-1486b77ffbf8",
+                "title": "",
+                "url": "https://gmail.com"
+            },
+            {
+                "id": "052d80c3-6eb3-4266-9aad-c0956a4cb15e",
+                "title": "",
+                "icon": "",
+                "url": "https://claude.ai"
+            },
+            {
+                "id": "69dac905-c773-4489-9b8f-02e3febf70d4",
+                "title": "",
+                "icon": "",
+                "url": "https://github.com"
+            },
+            {
+                "id": "e449caef-d567-408d-bf41-fde0a4d97ceb",
+                "title": "",
+                "icon": "",
+                "url": "https://keepersecurity.com/vault/#"
+            },
+            {
+                "id": "bc85a792-7a81-4d91-936f-6817e66d31f4",
+                "title": "",
+                "url": "https://www.icloud.com/"
+            },
+            {
+                "id": "42814bed-5d38-4c8f-a857-c26ac7157071",
+                "title": "",
+                "icon": "",
+                "url": "https://www.youtube.com/"
+            },
+            {
+                "id": "f2dd1faf-6c7d-4d44-94c3-d25634e2911a",
+                "title": "",
+                "url": "https://patorjk.com/software/taag/?p=display&f=miniwi&t=&x=cppComment"
+            },
+            {
+                "id": "598de8ba-4a0c-40f9-9f40-0554753c5b50",
+                "title": "",
+                "url": "https://music.apple.com/us/new"
+            },
+            {
+                "id": "b48f119e-60d0-4b6d-a407-a778fb540c0d",
+                "title": "",
+                "url": "https://itch.io/"
+            },
+            {
+                "id": "933818d2-6baa-489d-a20d-1c1239ce4dc4",
+                "title": "",
+                "url": "https://www.codewars.com/"
+            },
+            {
+                "id": "a2e33225-f5c8-4207-882c-eac2bbc5f8bf",
+                "title": "",
+                "url": "https://www.amazon.com/"
+            },
+            {
+                "id": "09728323-494c-4d07-91cb-fe3f2ff5f85e",
+                "title": "",
+                "url": "https://terminaltyper.com/"
+            },
+            {
+                "id": "a8557052-55a7-4220-8ea0-c70b4cf778b5",
+                "title": "",
+                "url": "https://milconnect.dmdc.osd.mil/milconnect/"
+            },
+            {
+                "id": "156c195a-6fc9-4d7e-9aa1-fdf9444c47a5",
+                "title": "",
+                "icon": "",
+                "url": "https://searchfox.org/firefox-main/source/modules/libpref/init/StaticPrefList.yaml"
+            }
+        ]
+    },
+    "widget-state-18": {
+        "birthDate": {
+            "__type__": "date",
+            "value": "1996-10-07T00:00:00.000Z"
+        },
+        "birthTime": "00:00",
+        "display": 0,
+        "label": 0
+    },
+    "widget-state-20": { "rates": [{ "from": "BTC", "to": "USD" }] },
+    "widget-state-21": {
+        "url": "about:config",
+        "icon": "",
+        "text": "Settings",
+        "useWebsiteIcons": false
+    },
+    "widget-state-22": {
+        "url": "https://files.jameskr.dev/dylan/",
+        "icon": "",
+        "text": "JAMES' SERVER /home/dylan/",
+        "useWebsiteIcons": true
+    },
+    "widgets": [
+        {
+            "type": "Button",
+            "theme": {
+                "showPanelBG": true,
+                "listBoxStyle": 0,
+                "color": "#000000",
+                "showText": true,
+                "fontScaling": 100,
+                "opacity": 40
+            },
+            "id": 21,
+            "position": { "__type__": "vec2", "x": 0, "y": 0 },
+            "size": { "__type__": "vec2", "x": 5, "y": 1 }
+        },
+        {
+            "type": "Button",
+            "theme": {
+                "showPanelBG": true,
+                "listBoxStyle": 0,
+                "color": "#007DB8",
+                "showText": true,
+                "fontScaling": 100,
+                "opacity": 40
+            },
+            "id": 22,
+            "position": { "__type__": "vec2", "x": 5, "y": 0 },
+            "size": { "__type__": "vec2", "x": 5, "y": 1 }
+        },
+        {
+            "type": "Currencies",
+            "theme": {
+                "showPanelBG": false,
+                "listBoxStyle": 0,
+                "showText": true,
+                "fontScaling": 100
+            },
+            "id": 20,
+            "position": { "__type__": "vec2", "x": 13, "y": 0 },
+            "size": { "__type__": "vec2", "x": 4, "y": 1 }
+        },
+        {
+            "type": "Feed",
+            "theme": {
+                "showPanelBG": true,
+                "listBoxStyle": 0,
+                "showText": true,
+                "fontScaling": 100
+            },
+            "id": 15,
+            "position": { "__type__": "vec2", "x": 0, "y": 1 },
+            "size": { "__type__": "vec2", "x": 10, "y": 14 }
+        },
+        {
+            "type": "Links",
+            "theme": {
+                "showPanelBG": true,
+                "listBoxStyle": "Icons",
+                "showText": true,
+                "fontScaling": 100
+            },
+            "id": 16,
+            "position": { "__type__": "vec2", "x": 12, "y": 11 },
+            "size": { "__type__": "vec2", "x": 6, "y": 4 }
+        },
+        {
+            "type": "Links",
+            "theme": {
+                "showPanelBG": true,
+                "listBoxStyle": "Icons",
+                "showText": true,
+                "fontScaling": 100
+            },
+            "id": 17,
+            "position": { "__type__": "vec2", "x": 12, "y": 5 },
+            "size": { "__type__": "vec2", "x": 6, "y": 6 }
+        },
+        {
+            "type": "Clock",
+            "theme": {
+                "showPanelBG": false,
+                "listBoxStyle": 0,
+                "textColor": "#ffffff",
+                "showText": true,
+                "fontScaling": 100
+            },
+            "id": 1,
+            "position": { "__type__": "vec2", "x": 10, "y": 1 },
+            "size": { "__type__": "vec2", "x": 10, "y": 3 }
+        },
+        {
+            "type": "Age",
+            "theme": {
+                "showPanelBG": false,
+                "listBoxStyle": 0,
+                "showText": true,
+                "fontScaling": 100
+            },
+            "id": 18,
+            "position": { "__type__": "vec2", "x": 13, "y": 4 },
+            "size": { "__type__": "vec2", "x": 5, "y": 1 }
+        }
+    ]
+}
