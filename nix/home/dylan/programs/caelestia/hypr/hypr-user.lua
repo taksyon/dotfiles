@@ -30,6 +30,7 @@ hl.on("hyprland.start", function()
     -- toggle (so its keybind finds this window instead of spawning another),
     -- but without Caelestia's `fish -C "exec btop"` wrapper: fish isn't installed.
     hl.dispatch(hl.dsp.exec_cmd("foot -a btop -T btop btop", { workspace = "special:sysmon silent" }))
+    hl.dispatch(hl.dsp.exec_cmd("foot -a yazi -T yazi yazi", { workspace = "special:explorer silent" }))
 end)
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
