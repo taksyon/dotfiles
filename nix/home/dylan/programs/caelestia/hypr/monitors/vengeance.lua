@@ -19,6 +19,22 @@ hl.monitor({
     -- cm       = "srgb",
 })
 
+-- Each screen gets its own set of workspaces: 1-10 on DP-3, 11-20 on DP-2.
+-- Caelestia's Super+1..0 binds go to that number within the focused
+-- workspace's group of 10, so on DP-2 they reach 11-20. 1 and 11 are where
+-- each screen starts. Persistent like 1-10 in hypr-user.lua (which runs this
+-- file first and adds its own persistent rule for 1-10; `hyprctl
+-- workspacerules` shows whether the monitor here survived that).
+for i = 1, 20 do
+    local left = i <= 10
+    hl.workspace_rule({
+        workspace  = tostring(i),
+        monitor    = left and "DP-3" or "DP-2",
+        default    = i == 1 or i == 11,
+        persistent = true,
+    })
+end
+
 -- Returned values are read by hypr-user.lua
 return {
     -- DPI for XWayland apps: 96 * scale. 144 = what this host used before.
