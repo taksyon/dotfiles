@@ -1,4 +1,20 @@
 { pkgs, ... }:
+let
+  # Qt's QML extension looks for qmlls in the Qt kit's bin dir, but nixpkgs
+  # ships it in qtdeclarative rather than qtbase, so it reports "QML language
+  # server not found". Bake our wrapped qmlls (pkgs/qml-tools.nix: hover docs)
+  # in as the default qt-qml.qmlls.customExePath, which keeps settings.json
+  # free of store paths and always in step with the installed qml-tools.
+  qt-qml = pkgs.vscode-marketplace.theqtcompany.qt-qml.overrideAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.jq ];
+    postInstall = (old.postInstall or "") + ''
+      pkg=$out/share/vscode/extensions/theqtcompany.qt-qml/package.json
+      jq '.contributes.configuration.properties["qt-qml.qmlls.customExePath"].default = $exe' \
+        --arg exe ${pkgs.qml-tools}/bin/qmlls "$pkg" > "$pkg.new"
+      mv "$pkg.new" "$pkg"
+    '';
+  });
+in
 {
   programs.vscode = {
     enable = true;
@@ -102,6 +118,10 @@
         # Java
         richardwillis.vscode-gradle-extension-pack
         youmaycallmev.vscode-java-saber
+
+        # QML (quickshell)
+        theqtcompany.qt-core
+        qt-qml
 
         # Web / data formats
         joy-yu.css-snippets
