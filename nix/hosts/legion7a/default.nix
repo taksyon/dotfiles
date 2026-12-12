@@ -7,12 +7,22 @@
     ./hardware-configuration.nix
     ./hardware.nix
     ./audio.nix
+    ../../nixos/apps/star-citizen.nix
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # Some games (Star Citizen, newer Proton titles) want a large map count
-  boot.kernel.sysctl."vm.max_map_count" = 16777216;
+  # Render on the RTX 5070; the iGPU drives the desktop (PRIME offload, see hardware.nix).
+  # star-citizen.nix also sets the large vm.max_map_count SC and newer Proton titles want.
+  programs.rsi-launcher.launchCommand = "nvidia-offload %command%";
+
+  # XWayland apps aren't scaled by Hyprland here (force_zero_scaling), and wine
+  # ignores Xft.dpi: it reads its own DPI from the prefix, 96 by default, so the
+  # launcher came out at 1/1.6 size. 154 = 96 * the panel's 1.6 scale, the same
+  # value as xftDpi in caelestia/hypr/monitors/legion7a.lua. Raise it for bigger text.
+  programs.rsi-launcher.preCommands = ''
+    wine reg add 'HKCU\Control Panel\Desktop' /v LogPixels /t REG_DWORD /d 154 /f
+  '';
 
   hardware.enableAllFirmware = true;
 
