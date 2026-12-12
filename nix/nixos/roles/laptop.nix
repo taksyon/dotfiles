@@ -18,22 +18,15 @@
   # keyboards included. The Legion's built-in keyboard (ITE 048d:c176) then
   # sleeps after 2s idle and the keypress that wakes it is mangled: Super+W
   # arrives as a bare Super tap, which opens the launcher instead. Keep just
-  # that keyboard awake. Not every HID device: with the Logitech Lightspeed
-  # receiver (046d:c54d) forced awake too, the ITE keyboard's reports stall
-  # in the USB controller until the mouse sends something (keys stick and
-  # repeat, SDDM takes no input unless the mouse is moving).
+  # that keyboard awake. (Not every HID device: the PRO X 2 DEX's
+  # high-speed receiver, 046d:c54d, stalls the keyboard's reports when it's
+  # kept awake and the mouse goes quiet — likely its high polling rate.)
   powerManagement.powertop.postStart = ''
     for dev in /sys/bus/usb/devices/*; do
       if [ "$(cat "$dev/idVendor" 2>/dev/null):$(cat "$dev/idProduct" 2>/dev/null)" = 048d:c176 ]; then
         echo on > "$dev/power/control"
       fi
     done
-  '';
-  # powertop only runs at boot, and a USB device plugged in later stays
-  # awake (power/control=on) by default. Let the Logitech receiver sleep
-  # when it's hot-plugged too, or the stall above comes back.
-  services.udev.extraRules = ''
-    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c54d", TEST=="power/control", ATTR{power/control}="auto"
   '';
   services.power-profiles-daemon.enable = false; # conflicts with TLP
 

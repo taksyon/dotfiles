@@ -9,6 +9,7 @@
     ../desktop/firefox.nix
     ../desktop/audio.nix
     ../desktop/keyring.nix
+    ../hardware/logitech.nix
   ];
 
   # enable graphics
