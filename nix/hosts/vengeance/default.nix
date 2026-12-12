@@ -16,6 +16,11 @@
     trusted-public-keys = [ "nix-citizen.cachix.org-1:lPMkWc2X8XD4/7YPEEwXKKBg+SVbYTVrAaLA2wQTKCo=" ];
   };
 
+  # Two 32" 4K screens at Hyprland scale 1.6 (caelestia/hypr/monitors/vengeance.lua).
+  # Firefox's autoscale estimate for them (1.45) came out too small, so match
+  # the screens instead.
+  home-manager.users.dylan.local.firefox.devPixelsPerPx = "1.6";
+
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # For Star Citizen
