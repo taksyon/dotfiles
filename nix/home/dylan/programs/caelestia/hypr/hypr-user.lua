@@ -1,23 +1,13 @@
 local vars = require("hypr-vars")
 
--- Per-host monitor rules. Laptops all call their panel "eDP-1", so the
--- built-in screen is set up in monitors/<hostname>.lua, which caelestia.nix
+-- Per-host monitor rules. Laptops all call their panel "eDP-1", so each
+-- host's screens are set up in monitors/<hostname>.lua, which caelestia.nix
 -- links here as hypr-monitors.lua (monitors/default.lua if the host has none).
 local ok_mon, monitors = pcall(require, "hypr-monitors")
 if not ok_mon then
     hl.notification.create({ text = "hypr-monitors.lua: " .. tostring(monitors), timeout = 5000, icon = 0 })
     monitors = {}
 end
-
--- Shared monitor rules (connector names that only one machine has)
-hl.monitor({
-    output   = "DP-3",
-    mode     = "3840x2160@240",
-    position = "auto",
-    scale    = 1.6,
-    vrr      = 0,
-    -- cm       = "srgb",
-})
 
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
