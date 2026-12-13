@@ -31,7 +31,8 @@
       Login = {
         HandlePowerKey = "ignore";
         HandlePowerKeyLongPress = "poweroff";
-        # Same action as the shell's idle timeout and the sleep gesture.
+        # Same action as the idle timeout (hypridle, caelestia/default.nix)
+        # and the sleep gesture.
         # On AC too (HandleLidSwitchExternalPower falls back to this).
         HandleLidSwitch = "suspend-then-hibernate";
         HandleLidSwitchDocked = "ignore";

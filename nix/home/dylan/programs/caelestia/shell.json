@@ -51,26 +51,7 @@
   },
   "general": {
     "idle": {
-      "inhibitWhenAudio": true,
-      "timeouts": [
-        {
-          "idleAction": "lock",
-          "inhibitWhenAudio": true,
-          "timeout": 800
-        },
-        {
-          "idleAction": "brightnessctl set 1",
-          "returnAction": "brightnessctl set 80%",
-          "timeout": 1200
-        },
-        {
-          "idleAction": [
-            "systemctl",
-            "suspend-then-hibernate"
-          ],
-          "timeout": 1600
-        }
-      ]
+      "timeouts": []
     }
   },
   "launcher": {
