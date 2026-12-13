@@ -29,7 +29,7 @@
         memtest86.enable = true; # adds a memtest86+ entry to the boot menu
 
         # Criticality: the Plymouth splash with the reactor cold, so the
-        # boot menu hands off to Plymouth in place (pkgs/criticality-plymouth-theme)
+        # boot menu hands off to Plymouth in place (pkgs/criticality-boot-theme)
         theme = pkgs.criticality-grub-theme.override {
           resolution = config.local.grubResolution;
         };

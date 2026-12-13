@@ -33,7 +33,7 @@
   # boot loading screen
   boot.plymouth = {
     enable = true;
-    # Criticality: our own theme (pkgs/criticality-plymouth-theme, a submodule)
+    # Criticality: our own theme (pkgs/criticality-boot-theme, a submodule)
     theme = "criticality";
     themePackages = [ pkgs.criticality-plymouth-theme ];
     # for the LUKS prompt and boot messages; the theme's own text is baked

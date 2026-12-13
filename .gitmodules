@@ -1,3 +1,3 @@
-[submodule "nix/pkgs/criticality-plymouth-theme"]
-	path = nix/pkgs/criticality-plymouth-theme
-	url = https://github.com/taksyon/criticality-plymouth-theme.git
+[submodule "nix/pkgs/criticality-boot-theme"]
+	path = nix/pkgs/criticality-boot-theme
+	url = https://github.com/taksyon/criticality-boot-theme.git

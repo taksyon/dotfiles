@@ -26,7 +26,7 @@
     # Weston (the NixOS default) never draws the pointer on the real screen
     # here; KWin is SDDM's upstream default and handles cursors properly.
     wayland.compositor = "kwin";
-    # Criticality's control room (pkgs/criticality-plymouth-theme), following
+    # Criticality's control room (pkgs/criticality-boot-theme), following
     # its GRUB menu and Plymouth splash; installed below. Qt 6 theme, which
     # matches the default (Qt 6) SDDM.
     theme = "criticality";
