@@ -3,6 +3,10 @@
 
   # inputs is an attribute set
   inputs = {
+    # Copy git submodules into the flake too (pkgs/criticality-plymouth-theme).
+    # Nix leaves them out by default, so the theme would be an empty folder.
+    self.submodules = true;
+
     nixpkgs = {
       url = "github:nixos/nixpkgs/nixos-unstable";
     };

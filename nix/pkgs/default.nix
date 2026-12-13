@@ -9,4 +9,7 @@ final: prev: {
 
   qt-qml-docs = final.callPackage ./qt-qml-docs.nix { };
   qml-tools = final.callPackage ./qml-tools.nix { };
+
+  # Boot splash; its own repo, checked out here as a git submodule
+  criticality-plymouth-theme = final.callPackage ./criticality-plymouth-theme/plymouth-criticality { };
 }

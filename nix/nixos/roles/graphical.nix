@@ -33,11 +33,11 @@
   # boot loading screen
   boot.plymouth = {
     enable = true;
-    theme = "spin";
-    themePackages = with pkgs; [
-      (adi1090x-plymouth-themes.override {
-        selected_themes = [ "spin" ];
-      })
-    ];
+    # Criticality: our own theme (pkgs/criticality-plymouth-theme, a submodule)
+    theme = "criticality";
+    themePackages = [ pkgs.criticality-plymouth-theme ];
+    # for the LUKS prompt and boot messages; the theme's own text is baked
+    # into its PNGs
+    font = "${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMono-Regular.ttf";
   };
 }
