@@ -32,6 +32,6 @@
     STOP_CHARGE_THRESH_BAT0 = 1;
   };
 
-  # 2560x1600 panel: no GRUB theme at that size, so the 16:10 one below it
-  local.grubResolution = "1920x1200";
+  # the panel's native size: GRUB hands off to Plymouth in place
+  local.grubResolution = "2560x1600";
 }
