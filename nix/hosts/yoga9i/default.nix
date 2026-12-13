@@ -23,6 +23,13 @@
   boot.kernelParams = [
     "xe.enable_panel_replay=0"
     "xe.enable_psr=1"
+    # Plymouth ignores simpledrm (the framebuffer GRUB hands over) until its
+    # 8 s DeviceTimeout, waiting for xe instead; xe isn't in the initrd and
+    # only registers after Plymouth has quit, so the splash never showed.
+    # This draws it on GRUB's framebuffer at once, in place over GRUB's
+    # background. Black for a moment when xe takes over, then SDDM.
+    # (Alternative: boot.initrd.kernelModules = [ "xe" ], a mode switch first.)
+    "plymouth.use-simpledrm"
   ];
 
   hardware.enableAllFirmware = true;
