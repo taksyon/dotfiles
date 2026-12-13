@@ -17,7 +17,7 @@
         dpi-aware = "yes";
       };
       colors-dark = {
-        alpha = 0.9;
+        alpha = 0.85;
         background = "000000";
       };
       cursor = {

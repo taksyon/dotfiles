@@ -56,6 +56,11 @@ hl.config({
 
     misc = {
         middle_click_paste = false,
+        -- No random splash message ("message of the day") on the background
+        disable_splash_rendering = true,
+        -- Plain black behind the wallpaper instead of Caelestia's
+        -- scheme.surfaceContainer grey
+        background_color = "rgb(000000)",
         -- Hyprland plays the terminal bell (e.g. zsh's Tab-completion beep)
         -- itself, and its "default" ignores the sound theme, so it always
         -- played freedesktop's. Point it at Ocean's (home/dylan/sounds installs it
