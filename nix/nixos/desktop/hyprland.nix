@@ -67,7 +67,6 @@
 
   environment.systemPackages = with pkgs; [
     criticality-sddm-theme
-    sddm-astronaut
     sweet-cursors # system-wide so both SDDM and Hyprland can find it (pkgs/)
     foot
     hypridle

@@ -18,7 +18,6 @@
     dmidecode # https://www.nongnu.org/dmidecode/
 
     efibootmgr
-    elegant-sddm
 
     file
 
