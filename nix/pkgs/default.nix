@@ -16,6 +16,7 @@ final: prev: {
   criticality-grub-theme = final.callPackage ./criticality-boot-theme/criticality-boot/grub { };
   # and its SDDM half (nixos/desktop/hyprland.nix)
   criticality-sddm-theme = final.callPackage ./criticality-boot-theme/criticality-boot/sddm { };
-  # with its touchpad swipe module (QML plugin for the greeter)
-  criticality-sddm-gestures = final.callPackage ./criticality-boot-theme/criticality-boot/sddm/gestures { };
+  # with its input module (QML plugin for the greeter: touchpad swipes,
+  # Caps/Num Lock state under Wayland)
+  criticality-sddm-input = final.callPackage ./criticality-boot-theme/criticality-boot/sddm/input { };
 }

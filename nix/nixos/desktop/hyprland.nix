@@ -36,10 +36,11 @@
       CursorTheme = "Sweet-cursors";
       CursorSize = 24;
     };
-    # Criticality's three-finger swipe between the console and the plant
-    # overview (laptops). SDDM's KWin runs without global shortcuts, so it
-    # passes those swipes on to the greeter.
-    extraPackages = [ pkgs.criticality-sddm-gestures ];
+    # Criticality's input module: the three-finger swipe between the console
+    # and the plant overview (SDDM's KWin runs without global shortcuts, so it
+    # passes those swipes on to the greeter), and the Caps/Num Lock lamps,
+    # which SDDM only tracks under X11.
+    extraPackages = [ pkgs.criticality-sddm-input ];
   };
 
   qt = {
