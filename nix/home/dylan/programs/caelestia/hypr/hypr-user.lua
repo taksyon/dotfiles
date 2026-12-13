@@ -115,23 +115,8 @@ hl.animation({
     bezier = "emphasizedAccel"
 }) ]]
 
--- Scratchpad (special workspace): rise up from the bottom when opened, keep
--- going and leave through the top when closed. The "bottom" arg pins the
--- direction for both In and Out (Hyprland's WorkspaceAnimationController).
-hl.animation({
-    leaf    = "specialWorkspaceIn",
-    enabled = true,
-    speed   = 4,
-    bezier  = "emphasizedDecel",
-    style   = "slidevert bottom",
-})
-hl.animation({
-    leaf    = "specialWorkspaceOut",
-    enabled = true,
-    speed   = 3,
-    bezier  = "emphasizedAccel",
-    style   = "slidevert bottom",
-})
+-- Scratchpad (special workspace) animations live in gestures.lua
+-- (special_anim), since the special-workspace swipe flips their direction.
 
 local function is_minecraft(win)
     if not win then return false end

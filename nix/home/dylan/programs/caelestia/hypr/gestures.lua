@@ -32,6 +32,29 @@ end
 
 local function sh(cmd) hl.exec_cmd(cmd) end
 
+-- Scratchpad (special workspace) animations. With "bottom" (the default) a
+-- special workspace rises up from the bottom when opened and keeps going out
+-- through the top when closed; "top" flips both, so it drops in from the top
+-- and leaves through the bottom. The arg pins the direction for both In and
+-- Out (Hyprland's WorkspaceAnimationController).
+local function special_anim(from)
+    hl.animation({
+        leaf    = "specialWorkspaceIn",
+        enabled = true,
+        speed   = 4,
+        bezier  = "emphasizedDecel",
+        style   = "slidevert " .. from,
+    })
+    hl.animation({
+        leaf    = "specialWorkspaceOut",
+        enabled = true,
+        speed   = 3,
+        bezier  = "emphasizedAccel",
+        style   = "slidevert " .. from,
+    })
+end
+special_anim("bottom")
+
 ---------------------------------------------------------------------------
 -- Gesture tuning
 ---------------------------------------------------------------------------
@@ -95,7 +118,13 @@ local function cycle_special(step)
         if n == current then idx = i end
     end
     local target = names[(idx - 1 + step) % #names + 1]
+    -- Swipe left (next): flip the animation for this one switch, so the open
+    -- workspace drops out through the bottom and the next one comes in from
+    -- the top. Swipe right keeps the default: out the top, in from the bottom.
+    -- The style is read when the animation starts, so switch back right away.
+    if step > 0 then special_anim("top") end
     hl.dispatch(hl.dsp.workspace.toggle_special(target))
+    if step > 0 then special_anim("bottom") end
 end
 
 local special_swipe_mode = false
