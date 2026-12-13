@@ -14,4 +14,6 @@ final: prev: {
   criticality-plymouth-theme = final.callPackage ./criticality-plymouth-theme/plymouth-criticality { };
   # its GRUB half; .override { resolution = ...; } (see nixos/system/boot.nix)
   criticality-grub-theme = final.callPackage ./criticality-plymouth-theme/plymouth-criticality/grub { };
+  # and its SDDM half (nixos/desktop/hyprland.nix)
+  criticality-sddm-theme = final.callPackage ./criticality-plymouth-theme/plymouth-criticality/sddm { };
 }
