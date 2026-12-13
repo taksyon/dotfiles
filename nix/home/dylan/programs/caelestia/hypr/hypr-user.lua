@@ -58,7 +58,7 @@ hl.config({
         middle_click_paste = false,
         -- Hyprland plays the terminal bell (e.g. zsh's Tab-completion beep)
         -- itself, and its "default" ignores the sound theme, so it always
-        -- played freedesktop's. Point it at Ocean's (theme.nix installs it
+        -- played freedesktop's. Point it at Ocean's (home/dylan/sounds installs it
         -- on every host). "none" would mute it.
         bell_sound = "/etc/profiles/per-user/dylan/share/sounds/ocean/stereo/bell-window-system.oga",
     },
@@ -95,6 +95,20 @@ require("gestures")
 local ok, err = pcall(require, "cheatsheet")
 if not ok then hl.notification.create({ text = "cheatsheet.lua: " .. tostring(err), timeout = 5000, icon = 0 }) end
 hl.bind(vars.kbCheatsheet, hl.dsp.exec_cmd("qs kill -c cheatsheet || qs -c cheatsheet -n -d"))
+
+-- Volume keys: Caelestia's binds, plus the sound theme's volume tick after
+-- each step (event-sound comes from home/dylan/sounds). Rebound rather than
+-- adding a second bind, so the tick plays at the new volume. The touchpad
+-- twist in gestures.lua stays silent: it steps too often for a tick.
+local function volume_bind(key, change)
+    hl.unbind(key)
+    hl.bind(key, hl.dsp.exec_cmd(
+        "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l " .. (vars.volumeMax / 100) ..
+        " @DEFAULT_AUDIO_SINK@ " .. vars.volumeStep .. "%" .. change .. "; event-sound audio-volume-change"
+    ), { locked = true, repeating = true })
+end
+volume_bind("XF86AudioRaiseVolume", "+")
+volume_bind("XF86AudioLowerVolume", "-")
 
 
 -- animations for closing windows

@@ -35,6 +35,7 @@ in
     ./packages.nix
     ./shell.nix
     ./theme.nix
+    ./sounds
     ./night-light.nix
     ./keyring.nix
     ./programs/vscode.nix
