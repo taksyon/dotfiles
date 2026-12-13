@@ -36,6 +36,10 @@
       CursorTheme = "Sweet-cursors";
       CursorSize = 24;
     };
+    # Criticality's three-finger swipe between the console and the plant
+    # overview (laptops). SDDM's KWin runs without global shortcuts, so it
+    # passes those swipes on to the greeter.
+    extraPackages = [ pkgs.criticality-sddm-gestures ];
   };
 
   qt = {

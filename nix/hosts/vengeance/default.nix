@@ -21,6 +21,17 @@
   # the screens instead.
   home-manager.users.dylan.local.firefox.devPixelsPerPx = "1.6";
 
+  # SDDM's Criticality theme puts the login console on one screen and its aux
+  # board on the rest. Left to itself it picks SDDM's primary, which here is
+  # DP-2 (the right screen); put the console on DP-3, the main one.
+  nixpkgs.overlays = [
+    (final: prev: {
+      criticality-sddm-theme = prev.criticality-sddm-theme.override {
+        themeConfig.primaryOutput = "DP-3";
+      };
+    })
+  ];
+
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # For Star Citizen
