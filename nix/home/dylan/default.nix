@@ -46,6 +46,7 @@ in
     ./programs/tor-browser.nix
     ./programs/i2p-browser.nix
     ./programs/btop
+    ./programs/claude.nix
   ];
 
   programs.home-manager.enable = true;
