@@ -41,6 +41,7 @@ in
     ./programs/vscode.nix
     ./programs/neovim
     ./programs/caelestia
+    ./programs/criticality-shell
     ./programs/zathura.nix
     ./programs/firefox
     ./programs/tor-browser.nix

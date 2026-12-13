@@ -19,4 +19,8 @@ final: prev: {
   # with its input module (QML plugin for the greeter: touchpad swipes,
   # Caps/Num Lock state under Wayland)
   criticality-sddm-input = final.callPackage ./criticality-boot-theme/criticality-boot/sddm/input { };
+
+  # Status bar after Caelestia's, in the Criticality palette (Quickshell +
+  # a C++ QML plugin). Installed by home/dylan/programs/criticality-shell
+  criticality-shell = final.callPackage ./criticality-shell/nix/package.nix { };
 }
