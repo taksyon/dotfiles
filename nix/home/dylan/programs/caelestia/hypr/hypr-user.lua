@@ -97,6 +97,23 @@ hl.window_rule({
     scroll_touchpad = vars.touchpadWindowScrollFactor,
 })
 
+-- Don't go idle (lock, screens off, sleep: hypridle) while visual media is
+-- up. Caelestia's rules.lua already inhibits for Steam, Lutris and gamescope
+-- games, and Firefox/mpv inhibit on their own while video plays. Added here:
+-- any fullscreen window (fullscreen video, games launched some other way),
+-- and games that sometimes run windowed. All "always", so they can't clash
+-- with the game tag's. fullscreen_state_internal = 2 is real fullscreen only:
+-- `fullscreen = true` also matches maximized windows, so a maximized
+-- terminal would never lock.
+hl.window_rule({
+    match        = { fullscreen_state_internal = 2 },
+    idle_inhibit = "always",
+})
+hl.window_rule({
+    match        = { class = "(?i)(minecraft.*|starcitizen\\.exe)" },
+    idle_inhibit = "always",
+})
+
 -- Gestures (gestures.lua is linked next to this file in ~/.config/caelestia,
 -- which hyprland.lua adds to package.path)
 require("gestures")
