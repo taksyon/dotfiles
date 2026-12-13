@@ -40,4 +40,15 @@
     # into its PNGs
     font = "${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMono-Regular.ttf";
   };
+
+  # Quiet boot, so kernel/udev/initrd text isn't drawn over the splash
+  # (the initrd is systemd-based, which "quiet" also silences).
+  # Errors still show (log level 3 = errors and worse); to see a whole boot
+  # log, press Esc on the splash or remove "quiet" at the GRUB menu (e).
+  boot.consoleLogLevel = 3;
+  boot.kernelParams = [
+    "quiet"
+    "rd.udev.log_level=3"
+    "udev.log_priority=3"
+  ];
 }
