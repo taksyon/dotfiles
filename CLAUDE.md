@@ -33,7 +33,9 @@ encrypt/decrypt step.
   `git-crypt unlock ~/.config/git-crypt/dotfiles.key`.
 - Never commit the key or put it anywhere in the repo.
 - git can't merge encrypted files: commit memory on one machine before
-  changing it on another.
+  changing it on another, and pull before starting work on a machine. If
+  `git status -sb` shows this checkout behind origin, suggest pulling before
+  writing memory.
 
 ### Setting up a machine
 
