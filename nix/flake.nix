@@ -16,11 +16,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    qylock = {
-      url = "github:Darkkal44/qylock";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -91,7 +86,6 @@
             { networking.hostName = name; }
             home-manager.nixosModules.home-manager
             hmModule
-            inputs.qylock.nixosModules.default
           ];
         };
     in

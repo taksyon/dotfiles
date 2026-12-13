@@ -38,29 +38,6 @@
     };
   };
 
-  programs.qylock = {
-    enable = true;
-    # clockwork is a group of variants, not a theme: name one of
-    # clockwork/orbital, clockwork/tape or clockwork/neo-orbital.
-    theme = "clockwork/orbital";
-    # theme = "pixel-night-city"; # any directory name under themes/
-    # Not the login screen any more: SDDM uses Criticality (above). This
-    # only drops qylock's SDDM theme; its quickshell lock is unaffected.
-    sddm.enable = false;
-    # quickshell.enable = true;       # adds `qylock-lock` to PATH (default)
-
-    # Optional per-theme tweaks (replaces the interactive prompts):
-    themeOptions = {
-      terraria.backgroundMode = "time"; # time | random | static
-      Genshin.backgroundMode = "time";
-      clockwork.orbital = {
-        themeMode = "dark";
-        enableWindup = true;
-      };
-      osu.gameMode = "menu"; # menu | game
-    };
-  };
-
   qt = {
     enable = true;
     style = "adwaita-dark";
