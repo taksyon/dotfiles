@@ -50,7 +50,7 @@ return {
 
     -- Misc
     volumeStep                 = 5,
-    volumeMax                  = 100,
+    volumeMax                  = 150,
     cursorTheme                = "Sweet-cursors",
     cursorSize                 = 24,
     sleepGestureCmd            = "systemctl suspend-then-hibernate",
