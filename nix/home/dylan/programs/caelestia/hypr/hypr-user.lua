@@ -96,6 +96,12 @@ hl.window_rule({
     match           = { class = ".*" },
     scroll_touchpad = vars.touchpadWindowScrollFactor,
 })
+-- foot windows: their class is foot's app-id, set with -a for the yazi and
+-- btop special workspaces.
+hl.window_rule({
+    match           = { class = "^(foot|footclient|yazi|btop)$" },
+    scroll_touchpad = vars.touchpadTerminalScrollFactor,
+})
 
 -- Don't go idle (lock, screens off, sleep: hypridle) while visual media is
 -- up. Caelestia's rules.lua already inhibits for Steam, Lutris and gamescope

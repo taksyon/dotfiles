@@ -19,6 +19,11 @@ return {
     -- App windows get touchpadWindowScrollFactor instead (rule in hypr-user.lua).
     touchpadScrollFactor       = 1,
     touchpadWindowScrollFactor = 0.3,
+    -- foot windows (foot, and the yazi/btop ones it's launched as): foot turns
+    -- touchpad scroll into one wheel event per text line for TUI apps (yazi,
+    -- btop, nvim), so 0.3 made them move one item per swipe. foot scales its
+    -- own scrollback with scrollback.multiplier (shell.nix) instead.
+    touchpadTerminalScrollFactor = 1,
     gestureFingers             = 3,
     workspaceSwipeFingers      = 3,
     gestureFingersMore         = 4,
