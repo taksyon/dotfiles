@@ -107,6 +107,10 @@ in
             # Scratchpad on top of the bar's special workspace list, in the
             # same order as the special swipe ring in hypr/gestures.lua
             ./patches/special-workspaces-order.patch
+            # Volume sliders (bar popout, settings, per-app) span
+            # 0..services.maxVolume (1.5 in shell.json) instead of 0..1;
+            # the OSD and the shell's own clamp already use maxVolume
+            ./patches/volume-above-100.patch
           ];
         });
 

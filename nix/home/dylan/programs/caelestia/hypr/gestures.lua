@@ -3,6 +3,8 @@
 --
 -- External tools used: wpctl (WirePlumber), brightnessctl, playerctl, grim, slurp, wl-copy (wl-clipboard)
 
+local vars = require("hypr-vars")
+
 ---------------------------------------------------------------------------
 -- Helpers
 ---------------------------------------------------------------------------
@@ -231,7 +233,8 @@ hl.gesture({
 ---------------------------------------------------------------------------
 -- 3. Live Lua gestures (react continuously while your fingers move)
 ---------------------------------------------------------------------------
--- 3-finger spread + TWIST: volume knob. Clockwise = louder. Capped at 100%.
+-- 3-finger spread + TWIST: volume knob. Clockwise = louder. Capped at
+-- vars.volumeMax (150%), same as the volume keys and the shell's sliders.
 -- (fingers-apart only, so 3-finger fingers-together stays free for fullscreen;
 -- start the twist with a slight spread so it registers)
 hl.gesture({
@@ -240,7 +243,7 @@ hl.gesture({
     action = live_steps(
         function(e) return e.rotation end, 6, -- every 6° of twist = one step
         function(dir)
-            sh("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%" ..
+            sh("wpctl set-volume -l " .. (vars.volumeMax / 100) .. " @DEFAULT_AUDIO_SINK@ 2%" ..
                 (dir > 0 and "+" or "-"))
         end
     )

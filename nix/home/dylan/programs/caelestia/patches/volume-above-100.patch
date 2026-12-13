@@ -1,0 +1,69 @@
+diff -ru a/modules/bar/popouts/AudioPopout.qml b/modules/bar/popouts/AudioPopout.qml
+--- a/modules/bar/popouts/AudioPopout.qml
++++ b/modules/bar/popouts/AudioPopout.qml
+@@ -98,6 +98,7 @@
+                 implicitHeight: parent.implicitHeight
+ 
+                 value: Audio.volume
++                to: GlobalConfig.services.maxVolume
+                 onInteraction: value => Audio.setVolume(value)
+             }
+         }
+diff -ru a/modules/nexus/common/SliderRow.qml b/modules/nexus/common/SliderRow.qml
+--- a/modules/nexus/common/SliderRow.qml
++++ b/modules/nexus/common/SliderRow.qml
+@@ -15,6 +15,7 @@
+     property alias label: label.text
+     property alias valueLabel: valueLabel.text
+     property real value
++    property real to: 1
+ 
+     signal moved(value: real)
+ 
+@@ -64,7 +65,7 @@
+                 function onWheel(event: WheelEvent): void {
+                     const step = GlobalConfig.services.audioIncrement;
+                     if (event.angleDelta.y > 0)
+-                        root.moved(Math.min(1, root.value + step));
++                        root.moved(Math.min(root.to, root.value + step));
+                     else if (event.angleDelta.y < 0)
+                         root.moved(Math.max(0, root.value - step));
+                 }
+@@ -79,6 +80,7 @@
+                     implicitHeight: parent.implicitHeight
+ 
+                     radius: Tokens.rounding.small
++                    to: root.to
+                     value: root.value
+                     enabled: root.enabled
+                     onInteraction: v => root.moved(v)
+diff -ru a/modules/nexus/pages/audio/AppVolumes.qml b/modules/nexus/pages/audio/AppVolumes.qml
+--- a/modules/nexus/pages/audio/AppVolumes.qml
++++ b/modules/nexus/pages/audio/AppVolumes.qml
+@@ -63,6 +63,7 @@
+                 label: Audio.getStreamName(stream.modelData)
+                 valueLabel: Strings.percentOne(value)
+                 value: stream.modelData?.audio?.volume ?? 0
++                to: GlobalConfig.services.maxVolume
+                 enabled: !stream.modelData?.audio?.muted
+                 onMoved: v => Audio.setStreamVolume(stream.modelData, v)
+             }
+diff -ru a/modules/nexus/pages/AudioPage.qml b/modules/nexus/pages/AudioPage.qml
+--- a/modules/nexus/pages/AudioPage.qml
++++ b/modules/nexus/pages/AudioPage.qml
+@@ -26,6 +26,7 @@
+             label: Tr.trCtx("Output", "audio output")
+             valueLabel: Strings.percentOne(value)
+             value: Audio.volume
++            to: GlobalConfig.services.maxVolume
+             enabled: !Audio.muted
+             onMoved: v => Audio.setVolume(v)
+         }
+@@ -53,6 +54,7 @@
+             label: Tr.trCtx("Input", "audio input")
+             valueLabel: Strings.percentOne(value)
+             value: Audio.sourceVolume
++            to: GlobalConfig.services.maxVolume
+             enabled: !Audio.sourceMuted
+             onMoved: v => Audio.setSourceVolume(v)
+         }

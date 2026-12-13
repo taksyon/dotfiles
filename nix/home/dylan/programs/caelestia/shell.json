@@ -59,5 +59,8 @@
   },
   "paths": {
     "wallpaperDir": "~/Pictures/Wallpapers"
+  },
+  "services": {
+    "maxVolume": 1.5
   }
 }
