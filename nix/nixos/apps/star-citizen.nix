@@ -13,6 +13,11 @@
     trusted-public-keys = [ "nix-citizen.cachix.org-1:lPMkWc2X8XD4/7YPEEwXKKBg+SVbYTVrAaLA2wQTKCo=" ];
   };
 
+  # The module unconditionally loads snd-aloop, a virtual ALSA loopback card.
+  # It shows up as a dead "Loopback Analog Stereo" sink/source that WirePlumber
+  # falls back to when headphones disconnect; the game doesn't need it.
+  boot.blacklistedKernelModules = [ "snd_aloop" ];
+
   programs.rsi-launcher = {
     enable = true;
     # Take wine etc. from nix-citizen's own package set rather than overlaying them
