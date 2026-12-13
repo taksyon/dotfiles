@@ -32,3 +32,22 @@ encrypt/decrypt step.
   is locked: don't write memory; tell the user to run
   `git-crypt unlock ~/.config/git-crypt/dotfiles.key`.
 - Never commit the key or put it anywhere in the repo.
+- git can't merge encrypted files: commit memory on one machine before
+  changing it on another.
+
+### Setting up a machine
+
+Set up since 2026-12-13 (`.gitattributes`, `nix/home/dylan/programs/claude.nix`).
+A machine is done when
+`readlink -f ~/.claude/projects/-home-dylan--dotfiles/memory` prints
+`/home/dylan/.dotfiles/claude/memory`. If it doesn't, walk the user through:
+
+1. Key at `~/.config/git-crypt/dotfiles.key`, mode 600 (backed up in their
+   password manager). It's binary: check
+   `sha256sum ~/.config/git-crypt/dotfiles.key | cut -c1-16` is
+   `ba90791cb8e3372c`.
+2. `git pull`, then `git-crypt unlock ~/.config/git-crypt/dotfiles.key`
+   (needs a clean working tree).
+3. `sudo nixos-rebuild switch --flake ~/.dotfiles/nix#<host>`. Any
+   memory the machine already had is moved to `memory.backup` next to the
+   link: merge what's worth keeping into `claude/memory/`, then delete it.
