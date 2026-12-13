@@ -1,11 +1,33 @@
-{ ... }:
+{ config, ... }:
 
+let
+  docker = "${config.virtualisation.docker.package}/bin/docker";
+in
 {
   virtualisation.virtualbox.host = {
     enable = true;
     enableExtensionPack = true;
   };
   virtualisation.docker.enable = true;
+
+  # WinBoat creates its container with `restart: on-failure`, and stopping it
+  # exits 143 (SIGTERM), which dockerd counts as a failure: so dockerd boots
+  # the Windows VM on every boot, ignoring WinBoat's own autostart setting.
+  # Clear the policy at shutdown (this unit stops before docker.service, so
+  # dockerd is still up) and at boot, in case WinBoat recreated the container
+  # meanwhile. `-` because the container may not exist.
+  systemd.services.winboat-no-autostart = {
+    description = "Keep dockerd from starting the WinBoat container at boot";
+    after = [ "docker.service" ];
+    requires = [ "docker.service" ];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "-${docker} update --restart=no WinBoat";
+      ExecStop = "-${docker} update --restart=no WinBoat";
+    };
+  };
 
   users.users.dylan.extraGroups = [
     "docker"
