@@ -13,6 +13,14 @@
       core.editor = "nvim";
       init.defaultBranch = "main";
       pull.rebase = true;
+
+      # Send GitHub SSH remotes (git@github.com:..., ssh://git@github.com/...)
+      # over HTTPS, so every repo authenticates with the gh token from the
+      # keyring instead of asking for the SSH key's passphrase after each boot.
+      url."https://github.com/".insteadOf = [
+        "git@github.com:"
+        "ssh://git@github.com/"
+      ];
     };
   };
 
