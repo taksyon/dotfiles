@@ -128,4 +128,20 @@ in
   xdg.configFile."caelestia/cheatsheet.lua".source = live ./hypr/cheatsheet.lua;
   xdg.configFile."quickshell/cheatsheet".source = live ./cheatsheet;
   xdg.configFile."caelestia/shell.json".source = live ./shell.json;
+
+  # Lock before sleep, reliably. The shell locks on logind's PrepareForSleep
+  # (general.idle.lockBeforeSleep) but takes no delay inhibitor, so the
+  # machine can suspend (and systemd freezes user.slice) before the lock
+  # surface is up: the desktop shows for a moment on wake. hypridle holds a
+  # delay inhibitor, sends `loginctl lock-session` (the shell locks on
+  # logind's Lock signal), and with inhibit_sleep = 3 lets sleep go ahead
+  # only once Hyprland reports the session locked. Idle timeouts stay in
+  # shell.json; no listeners here.
+  services.hypridle = {
+    enable = true;
+    settings.general = {
+      before_sleep_cmd = "loginctl lock-session";
+      inhibit_sleep = 3;
+    };
+  };
 }

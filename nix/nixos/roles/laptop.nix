@@ -31,11 +31,27 @@
       Login = {
         HandlePowerKey = "ignore";
         HandlePowerKeyLongPress = "poweroff";
-        HandleLidSwitch = "suspend";
+        # Same action as the shell's idle timeout and the sleep gesture.
+        # On AC too (HandleLidSwitchExternalPower falls back to this).
+        HandleLidSwitch = "suspend-then-hibernate";
         HandleLidSwitchDocked = "ignore";
+        # After boot/resume logind ignores the lid for this long (default
+        # 30 s) so docks and external monitors can show up first. At 30 s,
+        # closing the lid right after unlocking did nothing: no sleep, no lock.
+        HoldoffTimeoutSec = "5s";
       };
     };
   };
+
+  # suspend-then-hibernate: hibernate after 10 min asleep, or sooner if the
+  # battery hits 5%. Short on purpose: a closed laptop thrown in a bag should
+  # end up fully off, not sitting in s2idle (where a stray wakeup can leave it
+  # running hot). A quick close/reopen still resumes from suspend. Unset,
+  # systemd waits for 5%, which on s2idle can take days. Resume needs no
+  # resume= parameter: systemd-sleep records the swap partition in the
+  # HibernateLocation EFI variable and the systemd initrd resumes from it.
+  # The swap partition must be at least as large as RAM.
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "10min";
 
   # Power management
   services.tlp.enable = true;
