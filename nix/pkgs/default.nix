@@ -12,4 +12,6 @@ final: prev: {
 
   # Boot splash; its own repo, checked out here as a git submodule
   criticality-plymouth-theme = final.callPackage ./criticality-plymouth-theme/plymouth-criticality { };
+  # its GRUB half; .override { resolution = ...; } (see nixos/system/boot.nix)
+  criticality-grub-theme = final.callPackage ./criticality-plymouth-theme/plymouth-criticality/grub { };
 }

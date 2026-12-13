@@ -27,6 +27,9 @@
 
   hardware.enableAllFirmware = true;
 
+  # the GRUB theme's native size: matches Plymouth pixel for pixel at handoff
+  local.grubResolution = "2880x1800";
+
   # LACT off: with no GPU config of its own, it "reapplies" stock clocks on every
   # DRM event (e.g. Hyprland starting), wiping TLP's INTEL_GPU_* settings below.
   services.lact.enable = false;

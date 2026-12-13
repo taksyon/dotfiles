@@ -31,4 +31,7 @@
     # 1 = hold the battery at ~80% while on AC, 0 = charge to 100%
     STOP_CHARGE_THRESH_BAT0 = 1;
   };
+
+  # 2560x1600 panel: no GRUB theme at that size, so the 16:10 one below it
+  local.grubResolution = "1920x1200";
 }
