@@ -14,7 +14,11 @@ return {
 
     -- Touchpad
     touchpadDisableTyping      = true,
-    touchpadScrollFactor       = 0.3,
+    -- Global factor: only Quickshell's layer surfaces (Caelestia shell,
+    -- cheatsheet) end up using it, since Qt scrolls 1:1 with what it gets.
+    -- App windows get touchpadWindowScrollFactor instead (rule in hypr-user.lua).
+    touchpadScrollFactor       = 1,
+    touchpadWindowScrollFactor = 0.3,
     gestureFingers             = 3,
     workspaceSwipeFingers      = 3,
     gestureFingersMore         = 4,

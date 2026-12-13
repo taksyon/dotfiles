@@ -1,15 +1,13 @@
 --- a/modules/dashboard/Content.qml
 +++ b/modules/dashboard/Content.qml
-@@ -181,7 +181,78 @@
+@@ -186,7 +186,76 @@
                  WeatherTab {}
              }
  
-+            // Touchpad swiping: Flickable moves 1:1 with pixelDelta, which is
-+            // very slow when the compositor scales touchpad scroll down
-+            // (Hyprland scroll_factor), and never snaps to a tab afterwards.
-+            // Follow the fingers with a multiplier, then snap on release like
-+            // onDragEnded does. Mouse wheels and vertical gestures fall through.
-+            property real touchpadScrollMultiplier: 3.0
++            // Touchpad swiping: Flickable follows pixelDelta but never snaps to
++            // a tab afterwards. Follow the fingers, then snap on release like
++            // onDragEnded does. Speed comes from Hyprland's global touchpad
++            // scroll_factor. Mouse wheels and vertical gestures fall through.
 +            property bool touchpadSwiping: false
 +            property string _touchpadAxis: "" // "", "x" or "y" for the current gesture
 +
@@ -69,7 +67,7 @@
 +                    view.cancelFlick();
 +                    view.touchpadSwiping = true;
 +                    const maxX = Math.max(0, view.contentWidth - view.width);
-+                    view.contentX = Math.max(0, Math.min(maxX, view.contentX - dx * view.touchpadScrollMultiplier));
++                    view.contentX = Math.max(0, Math.min(maxX, view.contentX - dx));
 +                }
 +            }
 +

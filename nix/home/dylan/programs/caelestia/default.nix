@@ -46,9 +46,11 @@ in
   programs.caelestia = {
     enable = true;
 
-    # Touchpad fixes: faster launcher scrolling and dashboard tab swiping
-    # (Hyprland's 0.3 touchpad scroll_factor makes Qt's 1:1 Flickable
-    # scrolling crawl), and one workspace per swipe on the bar.
+    # Touchpad fixes: coasting after a launcher scroll, snapping to a tab
+    # after a dashboard swipe, and one workspace per swipe on the bar.
+    # Scroll speed isn't patched: the shell's layer surfaces use Hyprland's
+    # global touchpad scroll_factor, and app windows get their own via a
+    # window rule (hypr/hypr-user.lua).
     # QML-only patches, so the C++ plugin isn't rebuilt.
     package =
       # The shell calls its own bundled CLI (launcher scheme picker), so

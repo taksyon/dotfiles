@@ -84,6 +84,14 @@ hl.config({
     },
 })
 
+-- Touchpad scroll speed for every app window. Window rules don't apply to
+-- layer surfaces (Caelestia's shell, the cheatsheet), so those keep the global
+-- input:touchpad:scroll_factor (vars.touchpadScrollFactor).
+hl.window_rule({
+    match           = { class = ".*" },
+    scroll_touchpad = vars.touchpadWindowScrollFactor,
+})
+
 -- Gestures (gestures.lua is linked next to this file in ~/.config/caelestia,
 -- which hyprland.lua adds to package.path)
 require("gestures")

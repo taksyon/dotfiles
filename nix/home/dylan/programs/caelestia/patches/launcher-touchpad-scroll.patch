@@ -4,11 +4,11 @@
          }
      }
  
-+    // Touchpad scrolling: Flickable moves 1:1 with pixelDelta, which feels very
-+    // slow when the compositor scales touchpad scroll down (Hyprland
-+    // scroll_factor). Scale it back up here, and fake kinetic scrolling on
-+    // release. Mouse wheels (no pixelDelta) fall through to the default handling.
-+    property real touchpadScrollMultiplier: 3.0
++    // Touchpad scrolling: Flickable follows pixelDelta but stops dead when the
++    // fingers lift (Wayland sends no kinetic scrolling). Follow the fingers,
++    // then fake the coast on release. Speed comes from Hyprland's global
++    // touchpad scroll_factor. Mouse wheels (no pixelDelta) fall through to the
++    // default handling.
 +    property real _touchpadVelocity: 0
 +    property double _lastTouchpadTime: 0
 +
@@ -36,7 +36,7 @@
 +
 +            root.cancelFlick();
 +
-+            const delta = dy * root.touchpadScrollMultiplier;
++            const delta = dy;
 +            const maxY = root.originY + Math.max(0, root.contentHeight - root.height);
 +            root.contentY = Math.max(root.originY, Math.min(maxY, root.contentY - delta));
 +
