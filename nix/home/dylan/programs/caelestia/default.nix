@@ -68,6 +68,9 @@ in
             ./patches/launcher-touchpad-scroll.patch
             ./patches/dashboard-touchpad-swipe.patch
             ./patches/workspaces-touchpad-swipe.patch
+            # Scratchpad on top of the bar's special workspace list, in the
+            # same order as the special swipe ring in hypr/gestures.lua
+            ./patches/special-workspaces-order.patch
           ];
         });
 

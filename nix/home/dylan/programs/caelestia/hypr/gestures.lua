@@ -91,10 +91,20 @@ hl.gesture({
 -- through the other special workspaces instead of the normal ones underneath.
 -- Caelestia binds 3-finger horizontal to the live "workspace" swipe, and a
 -- built-in gesture can't be conditional, so swap the binding whenever a
--- special workspace opens or closes. Swipe left = next, right = previous
--- (same feel as the normal "natural" workspace swipe).
+-- special workspace opens or closes. Swipe left = next (down the bar's
+-- list), right = previous (up).
 -- Cycles through special workspaces that exist and have windows (plus the
--- one open now), with the "special" scratchpad first, then by name.
+-- one open now), in special_order, then any others by name. The bar's
+-- special workspace list is sorted the same way (top to bottom) by
+-- patches/special-workspaces-order.patch: keep the two lists in sync.
+local special_order = { "special", "sysmon", "explorer" }
+local function special_rank(name)
+    for i, n in ipairs(special_order) do
+        if n == name then return i end
+    end
+    return #special_order + 1
+end
+
 local function special_ring()
     local active = hl.get_active_special_workspace()
     local names = {}
@@ -104,7 +114,8 @@ local function special_ring()
         end
     end
     table.sort(names, function(a, b)
-        if a == "special" or b == "special" then return a == "special" and b ~= "special" end
+        local ra, rb = special_rank(a), special_rank(b)
+        if ra ~= rb then return ra < rb end
         return a < b
     end)
     return names, active and (active.name:gsub("^special:", ""))
@@ -118,13 +129,14 @@ local function cycle_special(step)
         if n == current then idx = i end
     end
     local target = names[(idx - 1 + step) % #names + 1]
-    -- Swipe left (next): flip the animation for this one switch, so the open
-    -- workspace drops out through the bottom and the next one comes in from
-    -- the top. Swipe right keeps the default: out the top, in from the bottom.
-    -- The style is read when the animation starts, so switch back right away.
-    if step > 0 then special_anim("top") end
+    -- Swipe left (next, one down the bar's list) keeps the default: the open
+    -- workspace leaves through the top and the next one rises from the
+    -- bottom. Swipe right (previous, one up) flips it for this one switch:
+    -- out through the bottom, in from the top. The style is read when the
+    -- animation starts, so switch back right away.
+    if step < 0 then special_anim("top") end
     hl.dispatch(hl.dsp.workspace.toggle_special(target))
-    if step > 0 then special_anim("bottom") end
+    if step < 0 then special_anim("bottom") end
 end
 
 local special_swipe_mode = false
@@ -156,7 +168,7 @@ set_special_swipe(hl.get_active_special_workspace() ~= nil)
 -- 3-finger pinch, fingers together: toggle fullscreen
 hl.gesture({ fingers = 3, direction = "zoomout", action = "fullscreen" })
 
--- 4-finger spread, fingers apart: close the window
+-- 4-finger pinch, fingers together: close the window
 hl.gesture({ fingers = 4, direction = "zoomout", action = "close" })
 
 -- SUPER + 3-finger swipe: drag the active window around, no clicking
@@ -324,3 +336,7 @@ hl.gesture({
 --             e.delta.x, e.delta.y, e.scale or 0, e.rotation or 0), timeout = 800, icon = 1 })
 --     end,
 -- } })
+
+-- For cheatsheet.lua (require("gestures") returns this): the special
+-- workspace cycle order, so the cheatsheet shows it without its own copy.
+return { special_order = special_order }

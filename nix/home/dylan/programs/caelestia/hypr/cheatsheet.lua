@@ -100,7 +100,7 @@ local keybinds = {
         { "kbColorPicker",                           "Pick colour to clipboard" },
     } },
     { "Media & hardware", {
-        { { vars.kbMediaToggle, "XF86AudioPlay" },   "Play / pause" },
+        { { vars.kbMediaToggle, "XF86AudioPlay", "XF86AudioPause" }, "Play / pause" },
         { { vars.kbMediaNext, "XF86AudioNext" },     "Next track" },
         { { vars.kbMediaPrev, "XF86AudioPrev" },     "Previous track" },
         { { vars.kbMediaStop, "XF86AudioStop" },     "Stop" },
@@ -112,17 +112,28 @@ local keybinds = {
 }
 
 -- Mirrors gestures.lua (plus Caelestia's workspace swipe it keeps).
+-- The special workspace cycle order comes from gestures.lua itself
+-- (hypr-user.lua requires it first, so this just gets the loaded module).
+local ok_g, g = pcall(require, "gestures")
+local special_order = ok_g and type(g) == "table" and g.special_order or {}
+local special_labels = {}
+for i, n in ipairs(special_order) do
+    special_labels[i] = n == "special" and "scratchpad" or n
+end
+local special_cycle = #special_labels > 0
+    and " (" .. table.concat(special_labels, " → ") .. ")" or ""
+
 local gestures = {
     { "Touchpad", {
         { "",          3, "swipe ← →",       "Switch workspace (follows your fingers)" },
-        { "",          3, "swipe ← →",       "…with a special workspace open: cycle special workspaces" },
+        { "",          3, "swipe ← →",       "…with a special workspace open: ← next / → previous special workspace" .. special_cycle },
         { "",          3, "swipe ↑",         "Toggle scratchpad / close open special workspace" },
         { "",          3, "swipe ↓",         "Screenshot region to clipboard" },
         { "",          3, "pinch",           "Toggle fullscreen" },
         { "",          3, "spread + twist",  "Volume knob (clockwise = louder)" },
         { "",          4, "swipe ← →",       "Carry window to next / previous workspace" },
         { "",          4, "slide ↑ ↓",       "Screen brightness" },
-        { "",          4, "spread",          "Close window" },
+        { "",          4, "pinch",           "Close window" },
     } },
     { "Touchpad + modifiers", {
         { "SUPER",     3, "swipe",           "Move window" },
