@@ -1,1 +1,381 @@
-{"background":{"mode":"Curated","values":{"cacheExpiry":1,"brightnessDark":100,"brightnessLight":80,"blur":0,"color":"#000000","gradientType":"Radial","gradientColors":[{"color":"#000000","stop":80},{"id":"f5add20d-5bbf-4527-afa2-7d5928b53557","stop":30,"color":"#3f0303"},{"color":"#ff0000","stop":100}],"image":{"key":"image-ed9d7b77-e137-4a81-a0cf-1d79369fae2e"}}},"background_votes":{"unsplash:IHKBF23A_iw":true},"grid_settings":{"fullPage":true,"columns":30,"spacing":15},"locked":false,"review_request":{"dismissed":true,"installDate":{"__type__":"date","value":"2024-02-26T12:11:04.750Z"}},"theme":{"fontFamily":"FreeSans","panelBorderRadius":300,"baseBorderRadius":300},"widgets":[{"id":21,"type":"Button","position":{"__type__":"vec2","x":0,"y":0},"size":{"__type__":"vec2","x":5,"y":1},"props":{"url":"about:config","icon":"","text":"Settings","useWebsiteIcons":false},"theme":{"showPanelBG":true,"listBoxStyle":0,"color":"#000000","showText":true,"fontScaling":100,"opacity":40}},{"id":22,"type":"Button","position":{"__type__":"vec2","x":5,"y":0},"size":{"__type__":"vec2","x":5,"y":1},"props":{"url":"https://files.jameskr.dev/dylan/","icon":"","text":"JAMES' SERVER /home/dylan/","useWebsiteIcons":true},"theme":{"showPanelBG":true,"listBoxStyle":0,"color":"#007DB8","showText":true,"fontScaling":100,"opacity":40}},{"id":20,"type":"Currencies","position":{"__type__":"vec2","x":13,"y":0},"size":{"__type__":"vec2","x":4,"y":1},"props":{"rates":[{"from":"BTC","to":"USD"}]},"theme":{"showPanelBG":false,"listBoxStyle":0,"showText":true,"fontScaling":100}},{"id":15,"type":"Feed","position":{"__type__":"vec2","x":20,"y":0},"size":{"__type__":"vec2","x":2,"y":1},"props":{"sources":[{"id":"d73eb86c-9270-4152-b042-0fd1512efc47","title":"Ars Technica","url":"https://feeds.arstechnica.com/arstechnica/index","htmlUrl":"https://www.bbc.co.uk/news"},{"id":"7b38528d-3b54-4e4b-a569-4507d98f2130","title":"HN","url":"https://hnrss.org/best","htmlUrl":"https://news.ycombinator.com/"}],"combineSources":false,"filters":[],"openInNewTab":false,"useWebsiteIcons":true,"showImages":true},"theme":{"showPanelBG":true,"listBoxStyle":0,"showText":true,"fontScaling":100}},{"id":16,"type":"Links","position":{"__type__":"vec2","x":24,"y":0},"size":{"__type__":"vec2","x":5,"y":10},"props":{"links":[{"id":"90a08c51-9188-4814-98d5-1820f62130f6","title":"","url":"https://outlook.com/owa/bhccbos.onmicrosoft.com"},{"id":"29181fc5-19d7-4eae-8c87-37d03300b08a","title":"","url":"https://teams.microsoft.com/v2/?lm=deeplink&lmsrc=homePageWeb&cmpid=WebSignIn&culture=en-us&country=us"},{"id":"3a29170c-e117-4b37-b063-8a899deac481","title":"","icon":"","url":"https://selfservice.bhcc.edu/student/Account/Login?ReturnUrl=%2Fstudent%2F"},{"id":"60f5d8c0-4f61-48bb-a5c7-cfea4e41a4ce","title":"","icon":"","url":"https://online.bhcc.edu/my/"},{"id":"146673c3-f0a2-4b46-a7c4-ef7fb25fbcc7","title":"","url":"https://console.pearson.com/console/home"},{"id":"e973e70e-fb1f-4402-a7f0-d108dbd4852e","title":"","url":"https://plus.pearson.com/home"},{"id":"fb5f1bc0-754b-4343-ab49-9868c6489ad9","title":"","url":"https://www.cengage.com/dashboard/home"},{"id":"d733d915-14b3-4528-bba6-fc83669e578a","title":"","icon":"","url":"https://bhcc.digication.com/cit120all_master_delta/Tutoring_for_this_course/"},{"id":"1077b4dc-028c-4b78-baee-f0355ae45404","title":"","icon":"","url":"https://bhcc.digication.com/Delta-cit1237_master/Welcome"},{"id":"add460d7-3b6e-4cff-93c9-5bf230cd0827","title":"","url":"https://bhcc.digication.com/cscmentors_delta/Welcome/published"},{"id":"67e46fb3-a6ce-4ea4-bee6-3105efa3fa9a","title":"","url":"https://bhcc.digication.com/csc_120_ace_mentor_collaboration_page/Welcome/"},{"id":"7881693a-407b-4097-977c-97c1e3cb3a89","title":"","url":"https://bhcc.hosted.panopto.com/Panopto/Pages/Home.aspx"},{"id":"07f41e83-d875-4ab9-9a03-89c5c0429c5e","title":"","url":"https://www.mass.gov/employee-self-service"},{"id":"57d60294-f3fa-4d0a-b6e9-3bae985c8d3c","title":"","url":"https://web.whatsapp.com/"},{"id":"95a3e2ad-0c39-4761-819e-3f0dc75796c8","title":"","url":""}],"useWebsiteIcons":true},"theme":{"showPanelBG":true,"listBoxStyle":0,"showText":true,"fontScaling":100}},{"id":17,"type":"Links","position":{"__type__":"vec2","x":0,"y":1},"size":{"__type__":"vec2","x":2,"y":11},"props":{"links":[{"id":"1091235e-98e5-43a5-a51d-1486b77ffbf8","title":"","url":"https://gmail.com"},{"id":"052d80c3-6eb3-4266-9aad-c0956a4cb15e","title":"","icon":"","url":"https://chat.openai.com"},{"id":"1a69fb78-ce50-425c-9e52-de88bc8040dc","title":"","url":"https://chat.deepseek.com"},{"id":"69dac905-c773-4489-9b8f-02e3febf70d4","title":"","icon":"","url":"https://github.com"},{"id":"e449caef-d567-408d-bf41-fde0a4d97ceb","title":"","icon":"","url":"https://keepersecurity.com/vault/#"},{"id":"bc85a792-7a81-4d91-936f-6817e66d31f4","title":"","url":"https://www.icloud.com/"},{"id":"945abbe1-ee57-490d-bd39-6efa1da3c9f0","title":"","url":"https://www.desmos.com/calculator"},{"id":"42814bed-5d38-4c8f-a857-c26ac7157071","title":"","icon":"","url":"https://www.youtube.com/"},{"id":"f2dd1faf-6c7d-4d44-94c3-d25634e2911a","title":"","url":"https://patorjk.com/software/taag/?p=display&f=miniwi&t=&x=cppComment"},{"id":"96dee0fb-01bf-4332-afe3-14ec32d4ccfe","title":"","icon":"","url":"https://patorjk.com/software/taag/#p=display&f=Tmplr&t=Type+Something&x=cppComment&v=4&h=4&w=80&we=false"},{"id":"a39b9d30-52a1-43a0-84c3-03ae90e43398","title":"","icon":"","url":"https://patorjk.com/software/taag/#p=display&f=RubiFont&t=Type+Something+&x=cppComment&v=4&h=4&w=80&we=false"},{"id":"8db69724-f9e5-4b7d-a864-8434cd04a0b4","title":"","icon":"","url":"https://wiki.hypr.land/"},{"id":"f0db580a-8c01-4e0a-b357-3f499c5328ac","title":"","url":"https://hackmyvm.eu/"},{"id":"97c9dff7-812d-4318-9337-53652c249760","title":"","url":"https://johnnydecimal.com/10-19-concepts/11-core/11.01-introduction/"},{"id":"598de8ba-4a0c-40f9-9f40-0554753c5b50","title":"","url":"https://music.apple.com/us/new"},{"id":"b48f119e-60d0-4b6d-a407-a778fb540c0d","title":"","url":"https://itch.io/"},{"id":"933818d2-6baa-489d-a20d-1c1239ce4dc4","title":"","url":"https://www.codewars.com/"},{"id":"a2e33225-f5c8-4207-882c-eac2bbc5f8bf","title":"","url":"https://www.amazon.com/"},{"id":"09728323-494c-4d07-91cb-fe3f2ff5f85e","title":"","url":"https://terminaltyper.com/"},{"id":"1022532d-b385-45dd-8dbc-1ef760e767e4","title":"","url":"https://annas-archive.org"},{"id":"a8557052-55a7-4220-8ea0-c70b4cf778b5","title":"","url":"https://milconnect.dmdc.osd.mil/milconnect/"},{"id":"d63fac83-1d12-44f5-b5cb-1f10857fdaf1","title":"","icon":"","url":"https://searchfox.org/"},{"id":"156c195a-6fc9-4d7e-9aa1-fdf9444c47a5","title":"","icon":"","url":"https://searchfox.org/firefox-main/source/modules/libpref/init/StaticPrefList.yaml"}],"enableCustomIcons":true,"useWebsiteIcons":true},"theme":{"showPanelBG":true,"listBoxStyle":0,"showText":true,"fontScaling":100}},{"id":23,"type":"Links","position":{"__type__":"vec2","x":2,"y":1},"size":{"__type__":"vec2","x":5,"y":5},"props":{"links":[{"id":"7994fbba-1100-4d84-8376-f5cd4157ea90","title":"Renewed Tab","icon":"","url":""},{"id":"199b15c1-d622-47eb-8d50-e7927b29bc1b","title":"Help and Support","icon":"","url":"https://renewedtab.com/help/"},{"id":"6a54879a-a1cc-4835-b709-b309a671c44c","title":"Popular","icon":"","url":""},{"id":"c461ec4b-efa4-47e3-9cb9-b9ea8c58050c","title":"YouTube","icon":"","url":"https://www.youtube.com/"},{"id":"5106a368-4ee8-4d84-b8e3-2cc842260e0d","title":"Wikipedia","icon":"","url":"https://en.wikipedia.org/"}]},"theme":{"showPanelBG":true,"listBoxStyle":0,"showText":true,"fontScaling":100}},{"id":1,"type":"Clock","position":{"__type__":"vec2","x":10,"y":1},"size":{"__type__":"vec2","x":10,"y":3},"props":{"showSeconds":false,"hour12":false,"dateStyle":"Full"},"theme":{"showPanelBG":false,"listBoxStyle":0,"textColor":"#ffffff","showText":true,"fontScaling":100}},{"id":19,"type":"TodoList","position":{"__type__":"vec2","x":20,"y":1},"size":{"__type__":"vec2","x":4,"y":5},"props":{"list":[{"id":"45197b30-e0ce-464b-bc67-54a8d937dbc2","text":"Checkout Bazzite for Win4","completed":false},{"id":"148efd6e-cecd-4728-8928-8c05ed853a64","text":"write reviews for college","completed":false},{"id":"54b71a24-7abc-478c-8f52-1988cb218eea","text":"⭐️universal formatter ","completed":false},{"id":"8de1f4f4-195c-494a-94f1-16f96a0f7b16","text":"⭐️ fuzzel launcher in Rust","completed":false},{"id":"6fbcf0b3-a92d-4cad-ad96-fdb19ec93d4f","text":"Homekey - fingerprint reader!!!","completed":false}]},"theme":{"showPanelBG":true,"listBoxStyle":0,"showText":true,"fontScaling":100}},{"id":24,"type":"HTML","position":{"__type__":"vec2","x":7,"y":4},"size":{"__type__":"vec2","x":5,"y":4},"props":{"html":"Hello <b>World</b>"},"theme":{"showPanelBG":true,"listBoxStyle":0,"showText":true,"fontScaling":100}},{"id":18,"type":"Age","position":{"__type__":"vec2","x":13,"y":4},"size":{"__type__":"vec2","x":5,"y":1},"props":{"birthDate":{"__type__":"date","value":"1996-10-07T00:00:00.000Z"}},"theme":{"showPanelBG":false,"listBoxStyle":0,"showText":true,"fontScaling":100}}]}
+{
+  "analytics_consent_banner": "v3-oss",
+  "background": {
+    "mode": "Curated",
+    "values": {
+      "cacheExpiry": 1,
+      "brightnessDark": 100,
+      "brightnessLight": 80,
+      "blur": 0,
+      "color": "#000000",
+      "gradientType": "Radial",
+      "gradientColors": [
+        {
+          "color": "#000000",
+          "stop": 80
+        },
+        {
+          "id": "f5add20d-5bbf-4527-afa2-7d5928b53557",
+          "stop": 30,
+          "color": "#3f0303"
+        },
+        {
+          "color": "#ff0000",
+          "stop": 100
+        }
+      ],
+      "image": {
+        "key": "image-ed9d7b77-e137-4a81-a0cf-1d79369fae2e"
+      }
+    }
+  },
+  "background_votes": {
+    "unsplash:IHKBF23A_iw": true
+  },
+  "fetchWebsiteIconsLocally": false,
+  "grid_settings": {
+    "fullPage": true,
+    "columns": 30,
+    "spacing": 15
+  },
+  "host_permission_explained": true,
+  "install_date": {
+    "__type__": "date",
+    "value": "2026-12-12T18:51:08.721Z"
+  },
+  "large-icon-54de5ac6-01c7-413f-a275-4424a699c71b": {
+    "filename": "columns-settings.png",
+    "data": "data:image/png;base64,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"
+  },
+  "large-icon-94fed25a-9654-442f-ba5c-b2b0f0810fd4": {
+    "filename": "settings-2.png",
+    "data": "data:image/png;base64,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"
+  },
+  "large-icon-9e2273ac-ff6b-48af-80c9-2efc3cdfff2c": {
+    "filename": "settings.png",
+    "data": "data:image/png;base64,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"
+  },
+  "locked": false,
+  "onboarding_completed": true,
+  "review_request": {
+    "dismissed": true,
+    "installDate": {
+      "__type__": "date",
+      "value": "2024-02-26T12:11:04.750Z"
+    }
+  },
+  "theme": {
+    "fontFamily": "FreeSans",
+    "panelBorderRadius": 300,
+    "baseBorderRadius": 300
+  },
+  "timeFormat": "24",
+  "widget-state-1": {
+    "showSeconds": false,
+    "dateStyle": "Full"
+  },
+  "widget-state-15": {
+    "sources": [
+      {
+        "id": "d73eb86c-9270-4152-b042-0fd1512efc47",
+        "title": "Ars Technica",
+        "url": "https://feeds.arstechnica.com/arstechnica/index",
+        "htmlUrl": "https://www.bbc.co.uk/news"
+      },
+      {
+        "id": "7b38528d-3b54-4e4b-a569-4507d98f2130",
+        "title": "HN",
+        "url": "https://hnrss.org/best",
+        "htmlUrl": "https://news.ycombinator.com/"
+      }
+    ],
+    "combineSources": false,
+    "filters": [],
+    "openInNewTab": false,
+    "useWebsiteIcons": true,
+    "style": 1
+  },
+  "widget-state-16": {
+    "title": "",
+    "showAddButton": false,
+    "useWebsiteIcons": true,
+    "links": [
+      {
+        "id": "90a08c51-9188-4814-98d5-1820f62130f6",
+        "title": "",
+        "url": "https://outlook.com/owa/bhccbos.onmicrosoft.com"
+      },
+      {
+        "id": "29181fc5-19d7-4eae-8c87-37d03300b08a",
+        "title": "",
+        "url": "https://teams.microsoft.com/v2/?lm=deeplink&lmsrc=homePageWeb&cmpid=WebSignIn&culture=en-us&country=us"
+      },
+      {
+        "id": "3a29170c-e117-4b37-b063-8a899deac481",
+        "title": "",
+        "icon": "",
+        "url": "https://selfservice.bhcc.edu/student/Account/Login?ReturnUrl=%2Fstudent%2F"
+      },
+      {
+        "id": "146673c3-f0a2-4b46-a7c4-ef7fb25fbcc7",
+        "title": "",
+        "url": "https://console.pearson.com/console/home"
+      },
+      {
+        "id": "fb5f1bc0-754b-4343-ab49-9868c6489ad9",
+        "title": "",
+        "url": "https://www.cengage.com/dashboard/home"
+      },
+      {
+        "id": "7881693a-407b-4097-977c-97c1e3cb3a89",
+        "title": "",
+        "url": "https://bhcc.hosted.panopto.com/Panopto/Pages/Home.aspx"
+      },
+      {
+        "id": "07f41e83-d875-4ab9-9a03-89c5c0429c5e",
+        "title": "",
+        "url": "https://www.mass.gov/employee-self-service"
+      },
+      {
+        "id": "95a3e2ad-0c39-4761-819e-3f0dc75796c8",
+        "title": "",
+        "url": "https://bhcc.instructure.com/"
+      }
+    ]
+  },
+  "widget-state-17": {
+    "title": "",
+    "showAddButton": false,
+    "useWebsiteIcons": true,
+    "links": [
+      {
+        "id": "1091235e-98e5-43a5-a51d-1486b77ffbf8",
+        "title": "",
+        "url": "https://gmail.com"
+      },
+      {
+        "id": "052d80c3-6eb3-4266-9aad-c0956a4cb15e",
+        "title": "",
+        "icon": "",
+        "url": "https://claude.ai"
+      },
+      {
+        "id": "69dac905-c773-4489-9b8f-02e3febf70d4",
+        "title": "",
+        "icon": "",
+        "url": "https://github.com"
+      },
+      {
+        "id": "e449caef-d567-408d-bf41-fde0a4d97ceb",
+        "title": "",
+        "icon": "",
+        "url": "https://keepersecurity.com/vault/#"
+      },
+      {
+        "id": "bc85a792-7a81-4d91-936f-6817e66d31f4",
+        "title": "",
+        "url": "https://www.icloud.com/"
+      },
+      {
+        "id": "42814bed-5d38-4c8f-a857-c26ac7157071",
+        "title": "",
+        "icon": "",
+        "url": "https://www.youtube.com/"
+      },
+      {
+        "id": "f2dd1faf-6c7d-4d44-94c3-d25634e2911a",
+        "title": "",
+        "url": "https://patorjk.com/software/taag/?p=display&f=miniwi&t=&x=cppComment"
+      },
+      {
+        "id": "598de8ba-4a0c-40f9-9f40-0554753c5b50",
+        "title": "",
+        "url": "https://music.apple.com/us/new"
+      },
+      {
+        "id": "b48f119e-60d0-4b6d-a407-a778fb540c0d",
+        "title": "",
+        "url": "https://itch.io/"
+      },
+      {
+        "id": "933818d2-6baa-489d-a20d-1c1239ce4dc4",
+        "title": "",
+        "url": "https://www.codewars.com/"
+      },
+      {
+        "id": "a2e33225-f5c8-4207-882c-eac2bbc5f8bf",
+        "title": "",
+        "url": "https://www.amazon.com/"
+      },
+      {
+        "id": "09728323-494c-4d07-91cb-fe3f2ff5f85e",
+        "title": "",
+        "url": "https://terminaltyper.com/"
+      },
+      {
+        "id": "a8557052-55a7-4220-8ea0-c70b4cf778b5",
+        "title": "",
+        "url": "https://milconnect.dmdc.osd.mil/milconnect/"
+      },
+      {
+        "id": "156c195a-6fc9-4d7e-9aa1-fdf9444c47a5",
+        "title": "",
+        "icon": "",
+        "url": "https://searchfox.org/firefox-main/source/modules/libpref/init/StaticPrefList.yaml"
+      },
+      {
+        "id": "65dd3446-af66-43e3-b1f9-1b08c7f72752",
+        "title": "",
+        "url": "https://files.jameskr.dev/dylan/"
+      },
+      {
+        "id": "178d5b4c-ff67-475d-8a92-badbaf9512ec",
+        "title": "",
+        "url": "https://lucide.dev/"
+      }
+    ]
+  },
+  "widget-state-18": {
+    "birthDate": {
+      "__type__": "date",
+      "value": "1996-10-07T00:00:00.000Z"
+    },
+    "birthTime": "00:00",
+    "display": 0,
+    "label": 0
+  },
+  "widget-state-19": {
+    "list": []
+  },
+  "widget-state-20": {
+    "rates": [
+      {
+        "from": "BTC",
+        "to": "USD"
+      }
+    ]
+  },
+  "widgets": [
+    {
+      "type": "Currencies",
+      "theme": {
+        "showPanelBG": false,
+        "listBoxStyle": 0,
+        "showText": true,
+        "fontScaling": 100
+      },
+      "id": 20,
+      "position": {
+        "__type__": "vec2",
+        "x": 13,
+        "y": 0
+      },
+      "size": {
+        "__type__": "vec2",
+        "x": 4,
+        "y": 1
+      }
+    },
+    {
+      "type": "Feed",
+      "theme": {
+        "showPanelBG": true,
+        "listBoxStyle": 0,
+        "showText": true,
+        "fontScaling": 100
+      },
+      "id": 15,
+      "position": {
+        "__type__": "vec2",
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "__type__": "vec2",
+        "x": 8,
+        "y": 9
+      }
+    },
+    {
+      "type": "Links",
+      "theme": {
+        "showPanelBG": false,
+        "listBoxStyle": "Icons",
+        "showText": true,
+        "fontScaling": 100
+      },
+      "id": 16,
+      "position": {
+        "__type__": "vec2",
+        "x": 18,
+        "y": 7
+      },
+      "size": {
+        "__type__": "vec2",
+        "x": 12,
+        "y": 3
+      }
+    },
+    {
+      "type": "Links",
+      "theme": {
+        "showPanelBG": false,
+        "listBoxStyle": "Icons",
+        "showText": true,
+        "fontScaling": 100
+      },
+      "id": 17,
+      "position": {
+        "__type__": "vec2",
+        "x": 20,
+        "y": 0
+      },
+      "size": {
+        "__type__": "vec2",
+        "x": 10,
+        "y": 7
+      }
+    },
+    {
+      "type": "Clock",
+      "theme": {
+        "showPanelBG": false,
+        "listBoxStyle": 0,
+        "textColor": "#ffffff",
+        "showText": true,
+        "fontScaling": 100
+      },
+      "id": 1,
+      "position": {
+        "__type__": "vec2",
+        "x": 10,
+        "y": 1
+      },
+      "size": {
+        "__type__": "vec2",
+        "x": 10,
+        "y": 3
+      }
+    },
+    {
+      "type": "Age",
+      "theme": {
+        "showPanelBG": false,
+        "listBoxStyle": 0,
+        "showText": true,
+        "fontScaling": 100
+      },
+      "id": 18,
+      "position": {
+        "__type__": "vec2",
+        "x": 13,
+        "y": 4
+      },
+      "size": {
+        "__type__": "vec2",
+        "x": 5,
+        "y": 1
+      }
+    }
+  ]
+}

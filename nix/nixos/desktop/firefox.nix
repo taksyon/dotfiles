@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  imports = [ ./renewedtab-sync ];
+
   # Default browser. The per-user side (userChrome.css, autoscale) is in
   # home/dylan/programs/firefox.
   programs.firefox = {
