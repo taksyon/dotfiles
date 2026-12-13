@@ -11,6 +11,11 @@
     ];
   };
 
+  # Archive manager that thunar-archive-plugin hands off to, for the
+  # "Extract Here" / "Extract To..." / "Create Archive" context-menu items.
+  # Uses libarchive, so it opens zip, tar.*, 7z, rar (read) and more.
+  environment.systemPackages = [ pkgs.file-roller ];
+
   programs.xfconf.enable = true; # settings for thunar?
   services.gvfs.enable = true; # Mount, trash, and other functionalities
   services.tumbler.enable = true; # Thumbnail support for images

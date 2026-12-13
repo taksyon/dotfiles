@@ -14,7 +14,21 @@
       "image/jpeg" = "qimgv.desktop";
       "image/webp" = "qimgv.desktop";
       "application/pdf" = "firefox.desktop";
-    };
+    }
+    # Double-clicking an archive opens it in File Roller (installed in
+    # nixos/desktop/thunar.nix, where thunar-archive-plugin also uses it).
+    // pkgs.lib.genAttrs [
+      "application/zip"
+      "application/x-tar"
+      "application/x-compressed-tar" # .tar.gz
+      "application/x-bzip-compressed-tar" # .tar.bz2
+      "application/x-xz-compressed-tar" # .tar.xz
+      "application/x-zstd-compressed-tar" # .tar.zst
+      "application/gzip"
+      "application/x-7z-compressed"
+      "application/vnd.rar"
+      "application/x-rar"
+    ] (_: "org.gnome.FileRoller.desktop");
   };
   # Per-user apps, CLI and dev tools.
   # Hardware, audio and system administration tools live in nixos/system/packages.nix.
