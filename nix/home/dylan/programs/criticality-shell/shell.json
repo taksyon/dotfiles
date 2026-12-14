@@ -8,7 +8,8 @@
         "animationSpeed": 1,
         "animateCore": true,
         "ambientFps": 20,
-        "transparency": 0
+        "transparency": 0,
+        "blur": true
     },
     "border": {
         "thickness": 8,
@@ -105,7 +106,8 @@
         "handle": true,
         "shown": 7,
         "terminal": ["foot"],
-        "prefix": []
+        "prefix": [],
+        "vimKeys": true
     },
     "lock": {
         "enabled": true,
