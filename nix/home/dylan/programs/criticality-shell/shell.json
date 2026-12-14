@@ -94,7 +94,7 @@
     "osd": {
         "enabled": true,
         "showOnHover": true,
-        "hideDelay": 1600,
+        "hideDelay": 900,
         "brightness": true,
         "backlight": ""
     },
