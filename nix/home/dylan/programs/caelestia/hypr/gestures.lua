@@ -95,12 +95,11 @@ hl.gesture({
 -- built-in gesture can't be conditional, so swap the binding whenever a
 -- special workspace opens or closes. Swipe left = next (down the bar's
 -- list), right = previous (up).
--- The ring: every special workspace created this session, kept as it was
--- created, even after Hyprland drops it for being empty (switching to it
--- makes it again). Only one empty one is kept, the extra: the open one if
--- it's empty, else the one open most recently; other empty ones are
--- forgotten. With no empty one, a spare joins instead: the first free name of
--- s1, s2, ..., so swiping onto it opens a new special workspace.
+-- The ring: the special workspaces with windows, and one empty extra. The
+-- extra is the open special workspace while it's empty; leave it empty and
+-- it's forgotten. With no empty one open, a spare joins instead: the first
+-- free name of s1, s2, ..., so swiping onto it opens a new special
+-- workspace (the bar draws the spare as a grey +).
 -- Order: special_order, then other names alphabetically, then s1, s2, ...
 -- The ring is written to ring_file (a name and its last-open stamp per line,
 -- the spare as +name): criticality-shell's bar draws its special cells from
@@ -150,16 +149,10 @@ local function special_ring()
     end
     if current then known[current] = known[current] or 0 end
 
-    -- the one empty workspace kept
+    -- the one empty workspace kept: the open one, only while it's open
     local keep
     if current and not busy[current] then
         keep = current
-    else
-        for name, st in pairs(known) do
-            if not busy[name] and (not keep or st > known[keep] or (st == known[keep] and name < keep)) then
-                keep = name
-            end
-        end
     end
     for name in pairs(known) do
         if not busy[name] and name ~= keep then known[name] = nil end

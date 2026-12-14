@@ -35,7 +35,8 @@
             "windowPips": true,
             "specials": true,
             "spareSpecial": true,
-            "specialOrder": ["special", "sysmon", "explorer"]
+            "specialOrder": ["special", "sysmon", "explorer"],
+            "specialSign": true
         },
         "activeWindow": {
             "maxLength": 180
