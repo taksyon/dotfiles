@@ -1,3 +1,6 @@
 [submodule "nix/pkgs/criticality-boot-theme"]
 	path = nix/pkgs/criticality-boot-theme
 	url = https://github.com/taksyon/criticality-boot-theme.git
+[submodule "nix/pkgs/criticality-shell"]
+	path = nix/pkgs/criticality-shell
+	url = https://github.com/taksyon/criticality-shell.git

@@ -54,7 +54,7 @@ From top to bottom:
 ```nix
 # flake.nix
 inputs.criticality-shell = {
-  url = "github:<you>/criticality-shell";
+  url = "github:taksyon/criticality-shell";
   inputs.nixpkgs.follows = "nixpkgs";
 };
 
