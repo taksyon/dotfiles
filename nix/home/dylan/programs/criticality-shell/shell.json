@@ -22,7 +22,10 @@
       "shown": 6,
       "showEmpty": true,
       "perMonitor": false,
-      "windowPips": true
+      "windowPips": true,
+      "specials": true,
+      "spareSpecial": true,
+      "specialOrder": ["special", "sysmon", "explorer"]
     },
     "activeWindow": {
       "maxLength": 180

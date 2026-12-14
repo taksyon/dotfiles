@@ -95,33 +95,127 @@ hl.gesture({
 -- built-in gesture can't be conditional, so swap the binding whenever a
 -- special workspace opens or closes. Swipe left = next (down the bar's
 -- list), right = previous (up).
--- Cycles through special workspaces that exist and have windows (plus the
--- one open now), in special_order, then any others by name. The bar's
--- special workspace list is sorted the same way (top to bottom) by
--- patches/special-workspaces-order.patch: keep the two lists in sync.
+-- The ring: every special workspace created this session, kept as it was
+-- created, even after Hyprland drops it for being empty (switching to it
+-- makes it again). Only one empty one is kept, the extra: the open one if
+-- it's empty, else the one open most recently; other empty ones are
+-- forgotten. With no empty one, a spare joins instead: the first free name of
+-- s1, s2, ..., so swiping onto it opens a new special workspace.
+-- Order: special_order, then other names alphabetically, then s1, s2, ...
+-- The ring is written to ring_file (a name and its last-open stamp per line,
+-- the spare as +name): criticality-shell's bar draws its special cells from
+-- it, and a config reload reads it back so nothing's forgotten.
 local special_order = { "special", "sysmon", "explorer" }
+local ring_file = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/criticality-special-ring"
+
 local function special_rank(name)
     for i, n in ipairs(special_order) do
-        if n == name then return i end
+        if n == name then return i - 1 end
     end
-    return #special_order + 1
+    local n = name:match("^s(%d+)$")
+    return n and 1000 + tonumber(n) or 500
+end
+
+local function strip_special(name)
+    return (name:gsub("^special:", ""))
+end
+
+-- name -> stamp of when it was last open (0: not since it was remembered)
+local known, stamp = {}, 0
+do
+    local f = io.open(ring_file, "r")
+    if f then
+        for line in f:lines() do
+            local name, st = line:match("^([^%s+][^%s]*)%s*(%d*)")
+            if name then
+                known[name] = tonumber(st) or 0
+                stamp = math.max(stamp, known[name])
+            end
+        end
+        f:close()
+    end
 end
 
 local function special_ring()
     local active = hl.get_active_special_workspace()
-    local names = {}
+    local current = active and strip_special(active.name)
+    local busy, exists = {}, {}
     for _, ws in ipairs(hl.get_workspaces() or {}) do
-        if ws.special and ((ws.windows or 0) > 0 or (active and ws.name == active.name)) then
-            names[#names + 1] = (ws.name:gsub("^special:", ""))
+        if ws.special then
+            local name = strip_special(ws.name)
+            exists[name] = true
+            known[name] = known[name] or 0
+            if (ws.windows or 0) > 0 then busy[name] = true end
         end
+    end
+    if current then known[current] = known[current] or 0 end
+
+    -- the one empty workspace kept
+    local keep
+    if current and not busy[current] then
+        keep = current
+    else
+        for name, st in pairs(known) do
+            if not busy[name] and (not keep or st > known[keep] or (st == known[keep] and name < keep)) then
+                keep = name
+            end
+        end
+    end
+    for name in pairs(known) do
+        if not busy[name] and name ~= keep then known[name] = nil end
+    end
+
+    local names, spare = {}, nil
+    for name in pairs(known) do names[#names + 1] = name end
+    if not keep then
+        local n = 1
+        while known["s" .. n] or exists["s" .. n] do n = n + 1 end
+        spare = "s" .. n
+        names[#names + 1] = spare
     end
     table.sort(names, function(a, b)
         local ra, rb = special_rank(a), special_rank(b)
         if ra ~= rb then return ra < rb end
         return a < b
     end)
-    return names, active and (active.name:gsub("^special:", ""))
+    return names, current, spare
 end
+
+local last_published
+local function publish_ring()
+    local names, _, spare = special_ring()
+    local lines = {}
+    for _, n in ipairs(names) do
+        lines[#lines + 1] = n == spare and ("+" .. n) or (n .. " " .. known[n])
+    end
+    local text = table.concat(lines, "\n") .. "\n"
+    if text == last_published then return end
+    local f = io.open(ring_file, "w")
+    if not f then return end
+    f:write(text)
+    f:close()
+    last_published = text
+end
+
+-- after the event has settled (a closing window still counts during
+-- window.close), and once for a burst of events
+local publish_pending = false
+local function schedule_publish()
+    if publish_pending then return end
+    publish_pending = true
+    hl.timer(function()
+        publish_pending = false
+        publish_ring()
+    end, { timeout = 60, type = "oneshot" })
+end
+for _, event in ipairs({ "workspace.created", "workspace.removed", "window.open", "window.close",
+    "window.destroy", "window.move_to_workspace" }) do
+    hl.on(event, schedule_publish)
+end
+
+-- Closing a special workspace's last window leaves it open (empty) instead
+-- of closing it, so you can open something else there.
+hl.config({ ["misc.close_special_on_empty"] = false })
 
 local function cycle_special(step)
     local names, current = special_ring()
@@ -158,9 +252,15 @@ end
 
 hl.on("workspace.special_active", function(ws)
     set_special_swipe(ws ~= nil and ws.special == true)
+    if ws ~= nil and ws.special == true then
+        stamp = stamp + 1
+        known[strip_special(ws.name)] = stamp
+    end
+    schedule_publish()
 end)
 -- A config reload re-registers Caelestia's gestures; re-apply if one is open.
 set_special_swipe(hl.get_active_special_workspace() ~= nil)
+publish_ring()
 
 -- Pinch directions: Hyprland names them after *zooming*, not finger motion:
 --   fingers together → "pinchout" (alias "zoomout")
