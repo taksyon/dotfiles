@@ -81,6 +81,7 @@ local keybinds = {
         { "kbClipboardDel",                          "Delete from clipboard history" },
         { "kbClipboardPasteLatest",                  "Type out latest clipboard entry" },
         { "kbEmoji",                                 "Emoji picker" },
+        { "SUPER + SHIFT + Period",                  "Symbol picker" },
         { "CTRL + SUPER + SHIFT + R",                "Kill shell" },
         { "CTRL + SUPER + ALT + R",                  "Restart shell" },
     } },

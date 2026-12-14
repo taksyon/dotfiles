@@ -196,6 +196,8 @@ rebind(vars.kbRecordRegion, hl.dsp.global("criticality:recordRegion"))
 -- criticality-shell's own panels on Caelestia's keys: the emoji picker
 -- (Caelestia ran fuzzel), and the notification log, to whichever shell is up.
 rebind(vars.kbEmoji, hl.dsp.global("criticality:emoji"))
+-- the same picker, opened on the Unicode symbols
+rebind("SUPER + SHIFT + Period", hl.dsp.global("criticality:symbols"))
 rebind(vars.kbShowSidebar, either_shell("sidebar"))
 rebind(vars.kbClearNotifs, either_shell("clearNotifs"), { locked = true })
 -- Kill / restart / restore-lock for criticality-shell as well. Its instance
