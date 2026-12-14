@@ -6,7 +6,8 @@
     "fontScale": 1,
     "iconFont": "Material Symbols Rounded",
     "animationSpeed": 1,
-    "animateCore": true
+    "animateCore": true,
+    "ambientFps": 20
   },
   "border": {
     "thickness": 8,
