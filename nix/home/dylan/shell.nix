@@ -92,6 +92,15 @@
       };
       directory.truncation_length = 4;
       cmd_duration.min_time = 2000; # show runtime for commands over 2s
+      # right prompt: when each prompt was drawn, in light blue (hex, so it
+      # doesn't follow the terminal palette's "blue")
+      right_format = "$time";
+      time = {
+        disabled = false;
+        time_format = "%H:%M:%S";
+        format = "[$time]($style)";
+        style = "#87cefa";
+      };
     };
   };
 }
