@@ -17,6 +17,7 @@
         # mkDefault so a host can override it (vengeance does).
         font = lib.mkDefault "Hack Nerd Font Mono:size=10";
         dpi-aware = "yes";
+        pad = "10x10";
       };
       colors-dark = {
         alpha = 0.85;
