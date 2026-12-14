@@ -1,6 +1,6 @@
 {
     "appearance": {
-        "scheme": "",
+        "scheme": "dark",
         "font": "Hack Nerd Font Mono",
         "sansFont": "DejaVu Sans",
         "fontScale": 1,
@@ -144,5 +144,9 @@
     "emoji": {
         "type": true,
         "font": ""
+    },
+    "wallpaper": {
+        "enabled": true,
+        "directory": "/home/dylan/Pictures/Wallpapers/"
     }
 }
