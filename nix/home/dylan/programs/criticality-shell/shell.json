@@ -1,5 +1,8 @@
 {
   "dashboard": {
     "weather": { "fahrenheit": true }
+  },
+  "launcher": {
+    "terminal": ["foot"]
   }
 }

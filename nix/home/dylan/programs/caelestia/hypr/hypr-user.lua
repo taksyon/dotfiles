@@ -146,6 +146,25 @@ end
 volume_bind("XF86AudioRaiseVolume", "+")
 volume_bind("XF86AudioLowerVolume", "-")
 
+-- The launcher and brightness keys go to whichever shell is running:
+-- Caelestia's and criticality-shell (pkgs/criticality-shell) each answer only
+-- their own global shortcuts, so each key sends both and the one that's up
+-- answers. criticality-shell's level gauges show the brightness change.
+local function either_shell(name)
+    return function()
+        hl.dispatch(hl.dsp.global("caelestia:" .. name))
+        hl.dispatch(hl.dsp.global("criticality:" .. name))
+    end
+end
+-- a tap of Super fires on release, as in Caelestia's keybinds.lua
+local super_tap = vars.kbLauncher:gsub("%s+", ""):lower() == "super+super_l"
+hl.unbind(vars.kbLauncher)
+hl.bind(vars.kbLauncher, either_shell("launcher"), super_tap and { release = true } or nil)
+for key, name in pairs({ XF86MonBrightnessUp = "brightnessUp", XF86MonBrightnessDown = "brightnessDown" }) do
+    hl.unbind(key)
+    hl.bind(key, either_shell(name), { locked = true, repeating = true })
+end
+
 
 -- animations for closing windows
 --[[ hl.animation({
