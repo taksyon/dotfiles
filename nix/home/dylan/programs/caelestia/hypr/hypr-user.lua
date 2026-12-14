@@ -172,6 +172,52 @@ for key, name in pairs({ XF86MonBrightnessUp = "brightnessUp", XF86MonBrightness
     hl.unbind(key)
     hl.bind(key, either_shell(name), { locked = true, repeating = true })
 end
+-- The rest of Caelestia's shell binds, to both shells as well: both define
+-- these names (criticality-shell: services/ShellState.qml, modules/lock).
+local function rebind(keys, action, flags)
+    for _, key in ipairs(type(keys) == "table" and keys or { keys }) do
+        hl.unbind(key)
+        hl.bind(key, action, flags)
+    end
+end
+rebind(vars.kbLock, either_shell("lock"))
+rebind(vars.kbSession, either_shell("session"))
+rebind(vars.kbScreenshotRegion, either_shell("screenshot"))
+rebind({ vars.kbMediaToggle, "XF86AudioPlay", "XF86AudioPause" }, either_shell("mediaToggle"), { locked = true })
+rebind({ vars.kbMediaNext, "XF86AudioNext" }, either_shell("mediaNext"), { locked = true })
+rebind({ vars.kbMediaPrev, "XF86AudioPrev" }, either_shell("mediaPrev"), { locked = true })
+rebind({ vars.kbMediaStop, "XF86AudioStop" }, either_shell("mediaStop"), { locked = true })
+-- Recording: Caelestia's binds run `caelestia record`, which needs
+-- gpu-screen-recorder (not installed); criticality-shell records with
+-- wf-recorder (its control panel, or these). Pressing again stops it.
+rebind(vars.kbRecord, hl.dsp.global("criticality:record"))
+rebind(vars.kbRecordSound, hl.dsp.global("criticality:recordSound"))
+rebind(vars.kbRecordRegion, hl.dsp.global("criticality:recordRegion"))
+-- criticality-shell's own panels on Caelestia's keys: the emoji picker
+-- (Caelestia ran fuzzel), and the notification log, to whichever shell is up.
+rebind(vars.kbEmoji, hl.dsp.global("criticality:emoji"))
+rebind(vars.kbShowSidebar, either_shell("sidebar"))
+rebind(vars.kbClearNotifs, either_shell("clearNotifs"), { locked = true })
+-- Kill / restart / restore-lock for criticality-shell as well. Its instance
+-- is found by process, not `crit-shell kill`: Quickshell matches instances by
+-- the config's path, which a rebuild moves. ([q] keeps the pattern from
+-- matching the sh running it.) Restart restarts whichever shell is up, and
+-- starts criticality-shell if neither is.
+local crit_running = "pgrep -f '[q]uickshell.*/share/criticality-shell' >/dev/null"
+local crit_stop = "pkill -f '[q]uickshell.*/share/criticality-shell'; "
+    .. "for i in $(seq 30); do " .. crit_running .. " || break; sleep 0.1; done"
+local release = { release = true }
+rebind("CTRL + SUPER + SHIFT + R", hl.dsp.exec_cmd("sh -c \"" .. crit_stop .. "; caelestia shell -k\""), release)
+rebind("CTRL + SUPER + ALT + R", hl.dsp.exec_cmd("sh -c \"if " .. crit_running .. "; then " .. crit_stop
+    .. "; crit-shell -d; elif pgrep -f '[q]uickshell.*caelestia' >/dev/null; then caelestia shell -r -d; else crit-shell -d; fi\""), release)
+rebind(vars.kbRestoreLock, function()
+    -- Caelestia's lock, if it's up (its own bind started it too, which
+    -- would now run two shells)
+    hl.dispatch(hl.dsp.global("caelestia:lock"))
+    -- criticality-shell's: start it if it's gone, then lock once it's up
+    hl.dispatch(hl.dsp.exec_cmd("sh -c \"if " .. crit_running .. "; then exit; fi; crit-shell -d; sleep 2; crit-shell ipc call lock lock\""))
+    hl.dispatch(hl.dsp.global("criticality:lock"))
+end, { locked = true })
 -- Print freezes the screen for a screenshot: Caelestia's screenshotFreeze or
 -- criticality-shell's shutter, whichever shell is up. criticality-shell opens
 -- the shot in its preview (copy / save / edit); nothing is saved on its own.

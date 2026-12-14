@@ -1,106 +1,146 @@
 {
-  "appearance": {
-    "scheme": "",
-    "font": "Hack Nerd Font Mono",
-    "sansFont": "DejaVu Sans",
-    "fontScale": 1,
-    "iconFont": "Material Symbols Sharp",
-    "animationSpeed": 1,
-    "animateCore": true,
-    "ambientFps": 20
-  },
-  "border": {
-    "thickness": 8,
-    "rounding": 14,
-    "brackets": true
-  },
-  "bar": {
-    "persistent": true,
-    "width": 52,
-    "entries": ["logo", "workspaces", "activeWindow", "spacer", "tray", "status", "clock", "power"],
-    "excludedScreens": [],
-    "workspaces": {
-      "shown": 6,
-      "showEmpty": true,
-      "perMonitor": false,
-      "windowPips": true,
-      "specials": true,
-      "spareSpecial": true,
-      "specialOrder": ["special", "sysmon", "explorer"]
+    "appearance": {
+        "scheme": "",
+        "font": "Hack Nerd Font Mono",
+        "sansFont": "DejaVu Sans",
+        "fontScale": 1,
+        "iconFont": "Material Symbols Sharp",
+        "animationSpeed": 1,
+        "animateCore": true,
+        "ambientFps": 20
     },
-    "activeWindow": {
-      "maxLength": 180
+    "border": {
+        "thickness": 8,
+        "rounding": 14,
+        "brackets": true
     },
-    "status": {
-      "lockKeys": true,
-      "audio": true,
-      "microphone": true,
-      "kbLayout": false,
-      "network": true,
-      "bluetooth": true,
-      "battery": true
+    "bar": {
+        "persistent": true,
+        "width": 52,
+        "entries": [
+            "logo",
+            "workspaces",
+            "activeWindow",
+            "spacer",
+            "tray",
+            "status",
+            "clock",
+            "power"
+        ],
+        "excludedScreens": [],
+        "workspaces": {
+            "shown": 5,
+            "showEmpty": true,
+            "perMonitor": false,
+            "windowPips": true,
+            "specials": true,
+            "spareSpecial": true,
+            "specialOrder": ["special", "sysmon", "explorer"]
+        },
+        "activeWindow": {
+            "maxLength": 180
+        },
+        "status": {
+            "lockKeys": true,
+            "audio": true,
+            "microphone": true,
+            "kbLayout": false,
+            "network": true,
+            "bluetooth": true,
+            "battery": true,
+            "notifications": true
+        },
+        "clock": {
+            "twentyFourHour": true,
+            "showSeconds": true,
+            "showDate": true
+        },
+        "scroll": {
+            "workspaces": true,
+            "volume": true
+        }
     },
-    "clock": {
-      "twentyFourHour": true,
-      "showSeconds": true,
-      "showDate": true
+    "plant": {
+        "interval": 2000,
+        "sensor": "",
+        "tempWarn": 85,
+        "tempMax": 105,
+        "loadWarn": 0.85,
+        "unitName": "UNIT 01"
     },
-    "scroll": {
-      "workspaces": true,
-      "volume": true
+    "session": {
+        "lock": ["loginctl", "lock-session"],
+        "logout": [
+            "sh",
+            "-c",
+            "loginctl terminate-session \"$XDG_SESSION_ID\""
+        ],
+        "suspend": ["systemctl", "suspend"],
+        "hibernate": ["systemctl", "hibernate"],
+        "reboot": ["systemctl", "reboot"],
+        "shutdown": ["systemctl", "poweroff"],
+        "holdMs": 900
+    },
+    "dashboard": {
+        "enabled": true,
+        "showOnHover": true,
+        "swipeDistance": 45,
+        "weather": {
+            "location": "",
+            "fahrenheit": true,
+            "refreshMinutes": 20
+        }
+    },
+    "osd": {
+        "enabled": true,
+        "showOnHover": true,
+        "hideDelay": 1600,
+        "brightness": true,
+        "backlight": ""
+    },
+    "launcher": {
+        "enabled": true,
+        "handle": true,
+        "shown": 7,
+        "terminal": ["foot"],
+        "prefix": []
+    },
+    "lock": {
+        "enabled": true,
+        "beforeSleep": true,
+        "pamService": "",
+        "avatar": "",
+        "consoleScreen": ""
+    },
+    "screenshot": {
+        "directory": "",
+        "autoSave": false,
+        "editor": [
+            "satty",
+            "--filename",
+            "{file}",
+            "--output-filename",
+            "{dir}/Screenshot_%Y-%m-%d_%H-%M-%S.png",
+            "--copy-command",
+            "wl-copy"
+        ]
+    },
+    "controls": {
+        "enabled": true,
+        "showOnHover": true
+    },
+    "recording": {
+        "directory": "",
+        "hardware": true
+    },
+    "notifications": {
+        "enabled": true,
+        "timeout": 6000,
+        "maxPopups": 4,
+        "history": 100
+    },
+    "emoji": {
+        "type": true,
+        "font": ""
     }
-  },
-  "plant": {
-    "interval": 2000,
-    "sensor": "",
-    "tempWarn": 85,
-    "tempMax": 105,
-    "loadWarn": 0.85,
-    "unitName": "UNIT 01"
-  },
-  "session": {
-    "lock": ["loginctl", "lock-session"],
-    "logout": ["sh", "-c", "loginctl terminate-session \"$XDG_SESSION_ID\""],
-    "suspend": ["systemctl", "suspend"],
-    "hibernate": ["systemctl", "hibernate"],
-    "reboot": ["systemctl", "reboot"],
-    "shutdown": ["systemctl", "poweroff"],
-    "holdMs": 900
-  },
-  "dashboard": {
-    "enabled": true,
-    "showOnHover": true,
-    "swipeDistance": 45,
-    "weather": {
-      "location": "",
-      "fahrenheit": true,
-      "refreshMinutes": 20
-    }
-  },
-  "osd": {
-    "enabled": true,
-    "showOnHover": true,
-    "hideDelay": 1600,
-    "brightness": true,
-    "backlight": ""
-  },
-  "launcher": {
-    "enabled": true,
-    "handle": true,
-    "shown": 7,
-    "terminal": ["foot"],
-    "prefix": []
-  },
-  "lock": {
-    "enabled": true,
-    "beforeSleep": true,
-    "pamService": "",
-    "avatar": "",
-    "consoleScreen": ""
-  },
-  "screenshot": {
-    "directory": "",
-    "autoSave": false,
-    "editor": ["satty", "--filename", "{file}", "--output-filename", "{dir}/Screenshot_%Y-%m-%d_%H-%M-%S.png", "--copy-command", "wl-copy"]
-  }
 }
