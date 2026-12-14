@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="96" viewBox="0 0 200 96">
+  <!-- Watermark at the right end of the toolbar, behind the menu buttons
+       (the address bar covers the middle): a faint Cherenkov-red glow around
+       a radiation trefoil (ISO 361 proportions). -->
+  <defs>
+    <radialGradient id="glow" cx="150" cy="22" r="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff474c" stop-opacity="0.26"/>
+      <stop offset="0.45" stop-color="#ff474c" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#ff474c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="96" fill="url(#glow)"/>
+  <g fill="#ff474c" fill-opacity="0.32">
+    <circle cx="150" cy="22" r="5.6"/>
+    <path d="M154.20,29.27 L164.00,46.25 A28.0,28.0 0 0 1 136.00,46.25 L145.80,29.27 A8.399999999999999,8.399999999999999 0 0 0 154.20,29.27Z M141.60,22.00 L122.00,22.00 A28.0,28.0 0 0 1 136.00,-2.25 L145.80,14.73 A8.399999999999999,8.399999999999999 0 0 0 141.60,22.00Z M154.20,14.73 L164.00,-2.25 A28.0,28.0 0 0 1 178.00,22.00 L158.40,22.00 A8.399999999999999,8.399999999999999 0 0 0 154.20,14.73Z"/>
+  </g>
+</svg>

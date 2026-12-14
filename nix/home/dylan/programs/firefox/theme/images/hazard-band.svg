@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="3" viewBox="0 0 16 3">
+  <!-- Hazard tape along the bottom edge of the toolbar, tiled horizontally. -->
+  <rect width="16" height="3" fill="#000000"/>
+  <path d="M0,3 L3,0 L8,0 L5,3Z M8,3 L11,0 L16,0 L13,3Z" fill="#ffb547" fill-opacity="0.85"/>
+</svg>

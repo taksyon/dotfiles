@@ -1,0 +1,71 @@
+{
+  "manifest_version": 2,
+  "name": "Criticality",
+  "version": "1.0.0",
+  "description": "Dark reactor control-room theme: SCRAM red, hazard amber, coolant teal.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "criticality-theme@taksyon"
+    }
+  },
+  "theme": {
+    "images": {
+      "additional_backgrounds": [
+        "images/hazard-band.svg",
+        "images/trefoil.svg"
+      ]
+    },
+    "properties": {
+      "additional_backgrounds_alignment": ["left bottom", "right top"],
+      "additional_backgrounds_tiling": ["repeat-x", "no-repeat"],
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "#000000",
+      "frame_inactive": "#000000",
+      "tab_background_text": "#8b949e",
+      "tab_background_separator": "#30363d",
+      "tab_selected": "#141414",
+      "tab_text": "#f9f9f7",
+      "tab_line": "#ff474c",
+      "tab_loading": "#ff474c",
+
+      "toolbar": "rgba(7, 7, 7, 0.5)",
+      "toolbar_text": "#c9d1d9",
+      "toolbar_top_separator": "#21262d",
+      "toolbar_bottom_separator": "#21262d",
+      "toolbar_vertical_separator": "#30363d",
+      "icons": "#c9d1d9",
+      "icons_attention": "#ffb547",
+      "button_background_hover": "rgba(249, 249, 247, 0.08)",
+      "button_background_active": "rgba(255, 71, 76, 0.25)",
+      "bookmark_text": "#c9d1d9",
+
+      "toolbar_field": "#000000",
+      "toolbar_field_text": "#c9d1d9",
+      "toolbar_field_border": "#30363d",
+      "toolbar_field_focus": "#000000",
+      "toolbar_field_text_focus": "#f9f9f7",
+      "toolbar_field_border_focus": "#ff474c",
+      "toolbar_field_highlight": "rgba(255, 71, 76, 0.38)",
+      "toolbar_field_highlight_text": "#f9f9f7",
+
+      "popup": "#070707",
+      "popup_text": "#c9d1d9",
+      "popup_border": "#30363d",
+      "popup_highlight": "rgba(255, 71, 76, 0.19)",
+      "popup_highlight_text": "#f9f9f7",
+
+      "sidebar": "#070707",
+      "sidebar_text": "#c9d1d9",
+      "sidebar_border": "#21262d",
+      "sidebar_highlight": "rgba(255, 71, 76, 0.19)",
+      "sidebar_highlight_text": "#f9f9f7",
+
+      "ntp_background": "#000000",
+      "ntp_card_background": "#070707",
+      "ntp_text": "#c9d1d9"
+    }
+  }
+}
