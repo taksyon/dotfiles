@@ -1,4 +1,7 @@
 {
+  "appearance": {
+    "font": "Hack Nerd Font Mono"
+  },
   "dashboard": {
     "weather": { "fahrenheit": true }
   },

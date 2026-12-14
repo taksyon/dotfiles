@@ -21,6 +21,10 @@
   # the screens instead.
   home-manager.users.dylan.local.firefox.devPixelsPerPx = "1.6";
 
+  # foot is dpi-aware, so size 12 comes out physically the same on these
+  # ~140 DPI screens as on the laptops, but they sit further away.
+  home-manager.users.dylan.programs.foot.settings.main.font = "Hack Nerd Font Mono:size=14";
+
   # SDDM's Criticality theme puts the login console on one screen and its aux
   # board on the rest. Left to itself it picks SDDM's primary, which here is
   # DP-2 (the right screen); put the console on DP-3, the main one.

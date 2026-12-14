@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   livePath,
   ...
@@ -13,7 +14,8 @@
 
     settings = {
       main = {
-        font = "Hack Nerd Font Mono:size=12";
+        # mkDefault so a host can override it (vengeance does).
+        font = lib.mkDefault "Hack Nerd Font Mono:size=10";
         dpi-aware = "yes";
       };
       colors-dark = {

@@ -18,9 +18,9 @@ in
     })
   ];
 
-  # Installed (`criticality-shell` on PATH) but not started: Caelestia's
+  # Installed (`crit-shell` on PATH) but not started: Caelestia's
   # shell is still the one Hyprland launches (`caelestia shell -d`). To try
-  # it, run `criticality-shell` by hand; README in pkgs/criticality-shell.
+  # it, run `crit-shell` by hand; README in pkgs/criticality-shell.
   programs.criticality-shell = {
     enable = true;
     package = pkgs.criticality-shell;
