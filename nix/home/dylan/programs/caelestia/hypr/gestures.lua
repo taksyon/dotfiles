@@ -321,12 +321,13 @@ hl.gesture({
 
 -- unset 3 down
 hl.gesture({ fingers = 3, direction = "down", action = "unset" })
--- 3-finger swipe down: region screenshot straight to the clipboard
+-- 3-finger swipe down: region screenshot straight to the clipboard, nothing
+-- saved. criticality-shell's frozen shutter when it's running, else grim+slurp.
 hl.gesture({
     fingers = 3,
     direction = "down",
     action = function()
-        sh([[grim -g "$(slurp)" - | wl-copy]])
+        sh([[crit-shell ipc call screenshot clip || grim -g "$(slurp)" - | wl-copy]])
     end
 })
 

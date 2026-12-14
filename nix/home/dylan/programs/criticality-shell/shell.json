@@ -99,7 +99,7 @@
   },
   "screenshot": {
     "directory": "",
-    "clipboard": true,
+    "autoSave": false,
     "editor": []
   }
 }

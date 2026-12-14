@@ -29,7 +29,6 @@ local keybinds = {
         { "kbMoveWinToWsPrev",                       "Move window to previous workspace" },
     } },
     { "Special workspaces", {
-        { "kbSpecialWs",                             "Toggle scratchpad" },
         { "kbMoveWinToWsSpecial",                    "Move window to scratchpad" },
         { "kbMoveWinFromWsSpecial",                  "Move window out of scratchpad" },
         { "kbSystemMonitorWs",                       "Toggle system monitor (btop)" },
@@ -91,7 +90,9 @@ local keybinds = {
         { "kbSession",                               "Session menu (log out, power)" },
     } },
     { "Screenshots & recording", {
-        { "kbScreenshotFreeze",                      "Screenshot region (frozen screen)" },
+        { "kbScreenshotFreeze",                      "Screenshot region or window (frozen) to preview" },
+        { "kbScreenshotScreen",                      "Screenshot screen to preview" },
+        { "kbScreenshotWindow",                      "Screenshot active window to preview" },
         { "kbScreenshotRegion",                      "Screenshot region" },
         { "kbScreenshot",                            "Screenshot full screen" },
         { "kbRecord",                                "Record screen" },

@@ -134,6 +134,9 @@ return {
     -- Utilities
     kbScreenshot               = "SUPER + SHIFT + S",
     kbScreenshotFreeze         = "Print",
+    -- criticality-shell only: straight into its screenshot preview
+    kbScreenshotScreen         = "SUPER + Print",
+    kbScreenshotWindow         = "SUPER + S", -- was Caelestia's scratchpad toggle (3-finger swipe up still is)
     kbScreenshotRegion         = "SUPER + SHIFT + ALT + S",
     kbRecord                   = "CTRL + ALT + R",
     kbRecordSound              = "SUPER + ALT + R",

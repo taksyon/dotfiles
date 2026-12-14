@@ -165,12 +165,19 @@ for key, name in pairs({ XF86MonBrightnessUp = "brightnessUp", XF86MonBrightness
     hl.bind(key, either_shell(name), { locked = true, repeating = true })
 end
 -- Print freezes the screen for a screenshot: Caelestia's screenshotFreeze or
--- criticality-shell's shutter, whichever shell is up
+-- criticality-shell's shutter, whichever shell is up. criticality-shell opens
+-- the shot in its preview (copy / save / edit); nothing is saved on its own.
 hl.unbind(vars.kbScreenshotFreeze)
 hl.bind(vars.kbScreenshotFreeze, function()
     hl.dispatch(hl.dsp.global("caelestia:screenshotFreeze"))
     hl.dispatch(hl.dsp.global("criticality:screenshot"))
 end)
+-- the whole focused screen / the active window, straight into the preview
+-- (criticality-shell only). Super+S replaces Caelestia's scratchpad toggle.
+hl.unbind(vars.kbScreenshotScreen)
+hl.bind(vars.kbScreenshotScreen, hl.dsp.global("criticality:screenshotScreen"))
+hl.unbind(vars.kbScreenshotWindow)
+hl.bind(vars.kbScreenshotWindow, hl.dsp.global("criticality:screenshotWindow"))
 
 
 -- animations for closing windows
