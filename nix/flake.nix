@@ -4,8 +4,8 @@
   # inputs is an attribute set
   inputs = {
     # Copy git submodules into the flake too (pkgs/criticality-boot-theme,
-    # pkgs/criticality-shell). Nix leaves them out by default, so they'd be
-    # empty folders.
+    # pkgs/criticality-shell, home/dylan/programs/firefox/theme). Nix leaves
+    # them out by default, so they'd be empty folders.
     self.submodules = true;
 
     nixpkgs = {

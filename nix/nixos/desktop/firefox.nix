@@ -84,6 +84,15 @@
           install_url = "https://addons.mozilla.org/firefox/downloads/file/4638146/darkreader-4.9.118.xpi";
           installation_mode = "normal_installed";
         };
+        /*
+          # Criticality theme (home/dylan/programs/firefox/theme, a submodule of
+          # taksyon/criticality-firefox-theme). Release Firefox only installs
+          # signed add-ons: enable this once the theme is live on AMO.
+          "criticality-theme@taksyon" = {
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/criticality-theme@taksyon/latest.xpi";
+            installation_mode = "force_installed";
+          };
+        */
       };
     };
 

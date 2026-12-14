@@ -4,3 +4,6 @@
 [submodule "nix/pkgs/criticality-shell"]
 	path = nix/pkgs/criticality-shell
 	url = https://github.com/taksyon/criticality-shell.git
+[submodule "nix/home/dylan/programs/firefox/theme"]
+	path = nix/home/dylan/programs/firefox/theme
+	url = https://github.com/taksyon/criticality-firefox-theme.git
