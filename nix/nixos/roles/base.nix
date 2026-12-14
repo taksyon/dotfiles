@@ -2,6 +2,7 @@
   config,
   pkgs,
   options,
+  settings,
   ...
 }:
 
@@ -22,22 +23,24 @@
     ../hardware/fwupd.nix
   ];
 
-  time.timeZone = "America/New_York";
+  # time zone, locales, console keymap: settings.json
+  time.timeZone = settings.timeZone;
 
-  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.defaultLocale = settings.locale;
   i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "C.UTF-8"; # 24-hour clock (keeps month-first dates, unlike en_GB)
+    LC_ADDRESS = settings.locale;
+    LC_IDENTIFICATION = settings.locale;
+    LC_MEASUREMENT = settings.locale;
+    LC_MONETARY = settings.locale;
+    LC_NAME = settings.locale;
+    LC_NUMERIC = settings.locale;
+    LC_PAPER = settings.locale;
+    LC_TELEPHONE = settings.locale;
+    # C.UTF-8 here: a 24-hour clock (keeps month-first dates, unlike en_GB)
+    LC_TIME = settings.timeLocale;
   };
 
-  console.keyMap = "us";
+  console.keyMap = settings.consoleKeyMap;
 
   services.openssh = {
     enable = true;
@@ -45,7 +48,7 @@
     settings = {
       PermitRootLogin = "no";
       # TODO: set to false once each machine's key is in
-      # users.users.dylan.openssh.authorizedKeys.keys
+      # users.users.<you>.openssh.authorizedKeys.keys
       PasswordAuthentication = true;
       KbdInteractiveAuthentication = false;
     };

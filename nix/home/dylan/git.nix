@@ -1,4 +1,4 @@
-{ ... }:
+{ settings, ... }:
 
 {
   programs.git = {
@@ -6,10 +6,8 @@
     lfs.enable = true;
 
     settings = {
-      user = {
-        name = "dylan";
-        email = "dylanmyers316@gmail.com";
-      };
+      # settings.json
+      user = { inherit (settings.git) name email; };
       core.editor = "nvim";
       init.defaultBranch = "main";
       pull.rebase = true;

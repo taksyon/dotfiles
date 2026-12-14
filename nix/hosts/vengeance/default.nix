@@ -2,6 +2,7 @@
   config,
   pkgs,
   inputs,
+  settings,
   ...
 }:
 {
@@ -16,14 +17,16 @@
     trusted-public-keys = [ "nix-citizen.cachix.org-1:lPMkWc2X8XD4/7YPEEwXKKBg+SVbYTVrAaLA2wQTKCo=" ];
   };
 
-  # Two 32" 4K screens at Hyprland scale 1.6 (caelestia/hypr/monitors/vengeance.lua).
-  # Firefox's autoscale estimate for them (1.45) came out too small, so match
-  # the screens instead.
-  home-manager.users.dylan.local.firefox.devPixelsPerPx = "1.6";
+  home-manager.users.${settings.user.name} = {
+    # Two 32" 4K screens at Hyprland scale 1.6 (caelestia/hypr/monitors/vengeance.lua).
+    # Firefox's autoscale estimate for them (1.45) came out too small, so match
+    # the screens instead.
+    local.firefox.devPixelsPerPx = "1.6";
 
-  # foot is dpi-aware, so size 12 comes out physically the same on these
-  # ~140 DPI screens as on the laptops, but they sit further away.
-  home-manager.users.dylan.programs.foot.settings.main.font = "Hack Nerd Font Mono:size=14";
+    # foot is dpi-aware, so size 12 comes out physically the same on these
+    # ~140 DPI screens as on the laptops, but they sit further away.
+    programs.foot.settings.main.font = "Hack Nerd Font Mono:size=14";
+  };
 
   # SDDM's Criticality theme puts the login console on one screen and its aux
   # board on the rest. Left to itself it picks SDDM's primary, which here is
@@ -75,7 +78,7 @@
     };
   */
 
-  users.users.dylan = {
+  users.users.${settings.user.name} = {
     packages = with pkgs; [
       # tricks override to fix audio
       # see https://github.com/fufexan/nix-gaming/issues/165#issuecomment-2002038453

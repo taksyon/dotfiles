@@ -25,11 +25,51 @@ nix fmt                                                      # format (nixfmt)
 
 Nix only sees files git knows about: `git add` new files before rebuilding.
 
+## settings.json
+
+The values that are mine rather than the machine's live in
+[`settings.json`](settings.json), so you can make the flake yours without
+going through the modules. Every NixOS and home-manager module gets them as
+the `settings` argument.
+
+| Key | Example | What it sets |
+| --- | --- | --- |
+| `user.name` | `"dylan"` | Your login name: the user account, its home (`/home/<name>`) and the home-manager user. |
+| `user.description` | `"Dylan"` | The account's full name, shown on the login screen. |
+| `git.name`, `git.email` | `"dylan"` | Your git identity (`programs.git`). |
+| `dotfiles` | `".dotfiles"` | Where this repo is cloned, relative to your home. Live configs are symlinked into it, and the flake must be at `<dotfiles>/nix`. |
+| `timeZone` | `"America/New_York"` | `time.timeZone`; `timedatectl list-timezones` lists them. |
+| `locale` | `"en_US.UTF-8"` | The system language and every `LC_*` except time. |
+| `timeLocale` | `"C.UTF-8"` | `LC_TIME`. `C.UTF-8` gives a 24-hour clock; use your `locale` for its own. |
+| `consoleKeyMap` | `"us"` | The keyboard layout on the text console (`console.keyMap`). Hyprland's is in `programs/caelestia/hypr/hypr-vars.lua`. |
+
+(`_help` is only a pointer to this table; JSON has no comments.)
+
+### Using this flake yourself
+
+1. Clone the repo to `~/.dotfiles` (or anywhere, and set `dotfiles`), with
+   its submodules: `git clone --recurse-submodules`.
+2. Fill in `settings.json`.
+3. Add your machine: copy a folder in `hosts/` to `hosts/<hostname>/`, put
+   your own `hardware-configuration.nix` in it
+   (`nixos-generate-config --show-hardware-config`), and trim `default.nix`
+   and `hardware.nix` to your hardware. Every folder in `hosts/` becomes a
+   configuration of that name; no list to edit. Delete the ones you don't
+   use.
+4. `sudo nixos-rebuild switch --flake ~/.dotfiles/nix#<hostname>`.
+
+The desktop's own settings are files of their own: the shell's in
+`home/dylan/programs/criticality-shell/shell.json` (every key listed, with
+`config.md` beside it), Hyprland's binds and variables in
+`home/dylan/programs/caelestia/hypr/`. The `home/dylan` folder keeps its
+name whoever the user is.
+
 ## Layout
 
 ```
 nix/
-├── flake.nix            inputs, and mkHost: one nixosConfiguration per host
+├── flake.nix            inputs, and mkHost: one nixosConfiguration per hosts/ folder
+├── settings.json        your user, git identity, time zone, locale (see above)
 ├── hosts/<name>/        one folder per machine, named after its hostname
 │   ├── default.nix      picks a role, plus host-only settings
 │   ├── hardware.nix     GPU, firmware, kernel bits for this machine
@@ -60,15 +100,16 @@ nix/
   its hostname. Each host imports one of `laptop.nix` or `desktop.nix`;
   both pull in `graphical.nix`, which brings in the desktop modules.
 - **Adding a host.** Create `hosts/<name>/` with `default.nix` and
-  `hardware-configuration.nix`, then add the name to the list in
-  `flake.nix`.
+  `hardware-configuration.nix`. `flake.nix` builds one configuration per
+  folder there.
 - **Live configs.** Some files are symlinked into the checkout rather than
   copied into the Nix store, so edits apply without a rebuild: the
   Caelestia/Hyprland Lua, `shell.json`, the cheatsheet widget and the
   Neovim config. Modules do this with
   `config.lib.file.mkOutOfStoreSymlink (livePath ./file)`; `livePath`
   fails the build if the file doesn't exist. It assumes the flake is at
-  `~/.dotfiles/nix` (`flakeDir` in `home/dylan/default.nix`).
+  `~/<dotfiles>/nix`, from `settings.json` (`flakeDir` in
+  `home/dylan/default.nix`).
 - **Per-host Hyprland monitors.** `programs/caelestia/hypr/monitors/<host>.lua`,
   falling back to `default.lua`.
 - **Own options** live under `local.*` (`local.netmon`, `local.dashy`,

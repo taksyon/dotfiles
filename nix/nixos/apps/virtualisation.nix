@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, settings, ... }:
 
 let
   docker = "${config.virtualisation.docker.package}/bin/docker";
@@ -29,7 +29,7 @@ in
     };
   };
 
-  users.users.dylan.extraGroups = [
+  users.users.${settings.user.name}.extraGroups = [
     "docker"
     "vboxusers"
   ];

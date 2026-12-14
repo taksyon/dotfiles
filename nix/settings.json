@@ -1,0 +1,16 @@
+{
+  "_help": "Your values for this flake. Every key is explained in nix/README.md, under settings.json.",
+  "user": {
+    "name": "dylan",
+    "description": "dylan"
+  },
+  "git": {
+    "name": "dylan",
+    "email": "dylanmyers316@gmail.com"
+  },
+  "dotfiles": ".dotfiles",
+  "timeZone": "America/New_York",
+  "locale": "en_US.UTF-8",
+  "timeLocale": "C.UTF-8",
+  "consoleKeyMap": "us"
+}

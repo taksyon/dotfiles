@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, settings, ... }:
 
 {
   # CUPS. Most network printers from the last ~10 years speak IPP Everywhere /
@@ -25,6 +25,6 @@
   # GUI for adding/managing printers (no GNOME/KDE settings app on Hyprland)
   programs.system-config-printer.enable = true;
 
-  # lets dylan add/modify printers without sudo
-  users.users.dylan.extraGroups = [ "lpadmin" ];
+  # lets you add/modify printers without sudo
+  users.users.${settings.user.name}.extraGroups = [ "lpadmin" ];
 }

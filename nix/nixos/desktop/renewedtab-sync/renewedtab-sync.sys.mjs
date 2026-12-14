@@ -36,7 +36,10 @@ ChromeUtils.defineESModuleGetters(lazy, {
 });
 
 const ADDON_ID = "{166411f2-402a-4bca-a3da-38b795ec8007}";
-const REPO_FILE = [".dotfiles", "backups", "renewedtab", "renewedtab.json"];
+// relative to home; the flake sets the pref from settings.json ("dotfiles")
+const REPO_FILE = Services.prefs
+  .getStringPref("renewedtab-sync.file", ".dotfiles/backups/renewedtab/renewedtab.json")
+  .split("/");
 // Per profile: the file contents as of the last sync, to tell whether the
 // file has changed since.
 const STATE_FILE = "renewedtab-sync-last.json";

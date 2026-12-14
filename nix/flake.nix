@@ -56,6 +56,11 @@
       system = "x86_64-linux";
       lib = nixpkgs.lib;
 
+      # The values someone else would change (user, git identity, where the
+      # checkout lives, time zone, locale): see settings.json and the README.
+      # Every NixOS and home-manager module gets them as `settings`.
+      settings = builtins.fromJSON (builtins.readFile ./settings.json);
+
       hmModule =
         { host, ... }:
         {
@@ -64,12 +69,12 @@
           home-manager.backupFileExtension = "backup";
 
           home-manager.extraSpecialArgs = {
-            inherit host inputs;
+            inherit host inputs settings;
           };
-          home-manager.users.dylan = import ./home/dylan;
+          home-manager.users.${settings.user.name} = import ./home/dylan;
         };
 
-      # Each host is hosts/<name>, built as nixosConfigurations.<name> with
+      # Each folder hosts/<name> is built as nixosConfigurations.<name> with
       # that hostname. Every host gets the base role; hosts pick the others.
       mkHost =
         name:
@@ -77,7 +82,7 @@
           inherit system;
 
           specialArgs = {
-            inherit inputs;
+            inherit inputs settings;
             host = name;
           };
 
@@ -93,10 +98,9 @@
     {
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
 
-      nixosConfigurations = lib.genAttrs [
-        "yoga9i"
-        "vengeance"
-        "legion7a"
-      ] mkHost;
+      # one per folder in hosts/
+      nixosConfigurations = lib.genAttrs (lib.attrNames (
+        lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts)
+      )) mkHost;
     };
 }

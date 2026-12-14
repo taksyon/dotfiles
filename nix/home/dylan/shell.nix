@@ -3,6 +3,7 @@
   lib,
   pkgs,
   livePath,
+  dotfilesDir,
   ...
 }:
 
@@ -74,7 +75,7 @@
 
       ll = "ls -l";
       la = "ls -la";
-      dots = "nvim ~/.dotfiles/";
+      dots = "nvim ${dotfilesDir}/";
       windows = "sudo strings /sys/firmware/acpi/tables/MSDM";
       #━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     };

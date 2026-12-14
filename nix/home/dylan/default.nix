@@ -3,17 +3,24 @@
   pkgs,
   lib,
   inputs,
+  settings,
   ...
 }:
 
 let
-  # Where this flake is checked out. Configs that should apply without a
-  # rebuild are symlinked into this checkout instead of copied to the store.
-  flakeDir = "${config.home.homeDirectory}/.dotfiles/nix";
+  # Where the dotfiles repo is checked out (settings.json's "dotfiles",
+  # relative to home), and this flake in it. Configs that should apply
+  # without a rebuild are symlinked into this checkout instead of copied to
+  # the store.
+  dotfilesDir = "${config.home.homeDirectory}/${settings.dotfiles}";
+  flakeDir = "${dotfilesDir}/nix";
 in
 {
-  home.username = "dylan";
-  home.homeDirectory = "/home/dylan";
+  home.username = settings.user.name;
+  home.homeDirectory = "/home/${settings.user.name}";
+
+  # the checkout, for modules that point into it outside the flake
+  _module.args.dotfilesDir = dotfilesDir;
 
   # livePath ./some/file: the same file in the checkout above, for
   # config.lib.file.mkOutOfStoreSymlink. It takes a real path, so a moved or

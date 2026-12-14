@@ -1,9 +1,14 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  settings,
+  ...
+}:
 
 {
-  users.users.dylan = {
+  users.users.${settings.user.name} = {
     isNormalUser = true;
-    description = "dylan";
+    inherit (settings.user) description;
     extraGroups = [
       "audio"
       "i2c"
@@ -18,7 +23,7 @@
   # Home Manager's dconf step runs at boot before the user session exists. Without this,
   # GIO starts gvfsd, which mounts a crashing FUSE fs at ~/.gvfs (no XDG_RUNTIME_DIR yet)
   # and Thunar keeps landing in it.
-  systemd.services.home-manager-dylan.environment = {
+  systemd.services."home-manager-${settings.user.name}".environment = {
     GIO_USE_VFS = "local";
     GVFS_DISABLE_FUSE = "1";
   };
