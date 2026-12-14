@@ -137,7 +137,8 @@
         "enabled": true,
         "timeout": 6000,
         "maxPopups": 4,
-        "history": 100
+        "history": 100,
+        "handle": true
     },
     "emoji": {
         "type": true,

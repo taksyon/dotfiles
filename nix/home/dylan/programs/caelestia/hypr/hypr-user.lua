@@ -203,21 +203,23 @@ rebind(vars.kbClearNotifs, either_shell("clearNotifs"), { locked = true })
 -- Kill / restart / restore-lock for criticality-shell as well. Its instance
 -- is found by process, not `crit-shell kill`: Quickshell matches instances by
 -- the config's path, which a rebuild moves. ([q] keeps the pattern from
--- matching the sh running it.) Restart restarts whichever shell is up, and
--- starts criticality-shell if neither is.
+-- matching the shell running it.) Restart restarts whichever shell is up, and
+-- starts criticality-shell if neither is. exec_cmd already runs its string
+-- with /bin/sh -c: don't wrap these in another sh -c, whose quoting let the
+-- outer shell expand $(seq 30) into newlines and broke the script.
 local crit_running = "pgrep -f '[q]uickshell.*/share/criticality-shell' >/dev/null"
 local crit_stop = "pkill -f '[q]uickshell.*/share/criticality-shell'; "
-    .. "for i in $(seq 30); do " .. crit_running .. " || break; sleep 0.1; done"
+    .. "i=0; while " .. crit_running .. " && [ $i -lt 30 ]; do sleep 0.1; i=$((i+1)); done"
 local release = { release = true }
-rebind("CTRL + SUPER + SHIFT + R", hl.dsp.exec_cmd("sh -c \"" .. crit_stop .. "; caelestia shell -k\""), release)
-rebind("CTRL + SUPER + ALT + R", hl.dsp.exec_cmd("sh -c \"if " .. crit_running .. "; then " .. crit_stop
-    .. "; crit-shell -d; elif pgrep -f '[q]uickshell.*caelestia' >/dev/null; then caelestia shell -r -d; else crit-shell -d; fi\""), release)
+rebind("CTRL + SUPER + SHIFT + R", hl.dsp.exec_cmd(crit_stop .. "; caelestia shell -k"), release)
+rebind("CTRL + SUPER + ALT + R", hl.dsp.exec_cmd("if " .. crit_running .. "; then " .. crit_stop
+    .. "; crit-shell -d; elif pgrep -f '[q]uickshell.*caelestia' >/dev/null; then caelestia shell -r -d; else crit-shell -d; fi"), release)
 rebind(vars.kbRestoreLock, function()
     -- Caelestia's lock, if it's up (its own bind started it too, which
     -- would now run two shells)
     hl.dispatch(hl.dsp.global("caelestia:lock"))
     -- criticality-shell's: start it if it's gone, then lock once it's up
-    hl.dispatch(hl.dsp.exec_cmd("sh -c \"if " .. crit_running .. "; then exit; fi; crit-shell -d; sleep 2; crit-shell ipc call lock lock\""))
+    hl.dispatch(hl.dsp.exec_cmd("if ! " .. crit_running .. "; then crit-shell -d; sleep 2; crit-shell ipc call lock lock; fi"))
     hl.dispatch(hl.dsp.global("criticality:lock"))
 end, { locked = true })
 -- Print freezes the screen for a screenshot: Caelestia's screenshotFreeze or
