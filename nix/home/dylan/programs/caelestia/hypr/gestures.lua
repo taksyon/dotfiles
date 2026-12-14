@@ -141,26 +141,61 @@ local function cycle_special(step)
     if step < 0 then special_anim("bottom") end
 end
 
-local special_swipe_mode = false
-local function set_special_swipe(on)
-    if on == special_swipe_mode then return end
-    special_swipe_mode = on
-    if on then
+-- 3-finger swipe left/right *while criticality-shell's dashboard is down*:
+-- turn its pages (left = next, like paging forward). The shell maps an empty
+-- layer named "criticality-dashboard" for as long as the dashboard is open,
+-- and the swipe calls its global shortcuts. This wins over the special
+-- workspace cycling above when both apply.
+local DASHBOARD_LAYER = "criticality-dashboard"
+local function step_dashboard(step)
+    hl.dispatch(hl.dsp.global(step > 0 and "criticality:dashboardNext" or "criticality:dashboardPrev"))
+end
+
+-- What 3-finger horizontal does right now: "workspace" (Caelestia's live
+-- swipe, the binding a reload leaves in place), "special" or "dashboard".
+local swipe_mode = "workspace"
+local special_open = false
+local dashboard_layers = 0
+
+local function update_swipe()
+    local mode = dashboard_layers > 0 and "dashboard" or special_open and "special" or "workspace"
+    if mode == swipe_mode then return end
+    if swipe_mode == "workspace" then
         hl.gesture({ fingers = 3, direction = "horizontal", action = "unset" })
-        hl.gesture({ fingers = 3, direction = "left", action = function() cycle_special(1) end })
-        hl.gesture({ fingers = 3, direction = "right", action = function() cycle_special(-1) end })
     else
         hl.gesture({ fingers = 3, direction = "left", action = "unset" })
         hl.gesture({ fingers = 3, direction = "right", action = "unset" })
+    end
+    swipe_mode = mode
+    if mode == "workspace" then
         hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+    else
+        local step = mode == "dashboard" and step_dashboard or cycle_special
+        hl.gesture({ fingers = 3, direction = "left", action = function() step(1) end })
+        hl.gesture({ fingers = 3, direction = "right", action = function() step(-1) end })
     end
 end
 
 hl.on("workspace.special_active", function(ws)
-    set_special_swipe(ws ~= nil and ws.special == true)
+    special_open = ws ~= nil and ws.special == true
+    update_swipe()
 end)
--- A config reload re-registers Caelestia's gestures; re-apply if one is open.
-set_special_swipe(hl.get_active_special_workspace() ~= nil)
+hl.on("layer.opened", function(layer)
+    if layer and layer.namespace == DASHBOARD_LAYER then
+        dashboard_layers = dashboard_layers + 1
+        update_swipe()
+    end
+end)
+hl.on("layer.closed", function(layer)
+    if layer and layer.namespace == DASHBOARD_LAYER then
+        dashboard_layers = math.max(0, dashboard_layers - 1)
+        update_swipe()
+    end
+end)
+-- A config reload re-registers Caelestia's gestures; re-apply whatever is open.
+special_open = hl.get_active_special_workspace() ~= nil
+dashboard_layers = #(hl.get_layers({ namespace = DASHBOARD_LAYER }) or {})
+update_swipe()
 
 -- Pinch directions: Hyprland names them after *zooming*, not finger motion:
 --   fingers together → "pinchout" (alias "zoomout")
