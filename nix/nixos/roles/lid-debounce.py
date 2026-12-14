@@ -1,0 +1,127 @@
+"""Suspend when the lid closes, but only if it stays closed.
+
+logind acts on the first "lid closed" event. On legion7a the lid sensor
+blips closed for 90-220 ms when the laptop is nudged with the charger in,
+and each blip suspended it. logind has no debounce, so it is told to
+ignore the lid (laptop.nix) and this watches the switch instead: the lid
+must read closed for LID_DEBOUNCE seconds before the machine sleeps.
+
+Like logind, it does nothing while docked (an external display or dock)
+or while a program holds a handle-lid-switch block inhibitor, and if the
+machine wakes with the lid still closed it sleeps again after
+LID_HOLDOFF seconds.
+
+    LID_ACTION    systemctl verb (default suspend-then-hibernate)
+    LID_DEBOUNCE  seconds the lid must stay closed (default 1.5)
+    LID_HOLDOFF   seconds after waking before sleeping again (default 10)
+    LID_DRY_RUN   set to log instead of sleeping
+"""
+
+import fcntl
+import glob
+import json
+import os
+import select
+import struct
+import subprocess
+import sys
+import time
+
+ACTION = os.environ.get("LID_ACTION", "suspend-then-hibernate")
+DEBOUNCE = float(os.environ.get("LID_DEBOUNCE", "1.5"))
+HOLDOFF = float(os.environ.get("LID_HOLDOFF", "10"))
+DRY_RUN = bool(os.environ.get("LID_DRY_RUN"))
+
+EV_SW, SW_LID = 0x05, 0x00
+EVENT = struct.Struct("llHHi")  # struct input_event: timeval, type, code, value
+SW_BYTES = 8
+
+
+def eviocgsw(length):
+    # _IOC(_IOC_READ, 'E', 0x1b, length)
+    return (2 << 30) | (length << 16) | (ord("E") << 8) | 0x1B
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def find_lid():
+    for d in sorted(glob.glob("/sys/class/input/event*")):
+        try:
+            with open(d + "/device/name") as f:
+                name = f.read().strip()
+        except OSError:
+            continue
+        if name == "Lid Switch":
+            return "/dev/input/" + os.path.basename(d)
+    sys.exit("lid-debounce: no 'Lid Switch' input device")
+
+
+def lid_closed(fd):
+    buf = bytearray(SW_BYTES)
+    fcntl.ioctl(fd, eviocgsw(SW_BYTES), buf)
+    return bool(buf[0] & (1 << SW_LID))
+
+
+def login1(*args):
+    cmd = ["busctl", "--json=short", *args[:1], "org.freedesktop.login1",
+           "/org/freedesktop/login1", "org.freedesktop.login1.Manager", *args[1:]]
+    out = subprocess.run(cmd, capture_output=True, text=True)
+    return json.loads(out.stdout) if out.returncode == 0 and out.stdout else None
+
+
+def docked():
+    reply = login1("get-property", "Docked")
+    return bool(reply and reply.get("data"))
+
+
+def inhibited():
+    reply = login1("call", "ListInhibitors")
+    for what, who, why, mode, _uid, _pid in (reply or {}).get("data", [[]])[0]:
+        if mode == "block" and "handle-lid-switch" in what.split(":"):
+            log(f"lid closed, but {who} blocks it ({why})")
+            return True
+    return False
+
+
+def main():
+    path = find_lid()
+    fd = os.open(path, os.O_RDONLY)
+    log(f"watching {path}: {ACTION} after {DEBOUNCE}s closed"
+        + (" (dry run)" if DRY_RUN else ""))
+
+    # when to act, on the monotonic clock (which stops while asleep, so a
+    # holdoff counts awake time only); None while the lid is open
+    deadline = time.monotonic() + HOLDOFF if lid_closed(fd) else None
+    while True:
+        timeout = None if deadline is None else max(0.0, deadline - time.monotonic())
+        ready, _, _ = select.select([fd], [], [], timeout)
+        if ready:
+            data = os.read(fd, EVENT.size * 64)
+            for i in range(0, len(data) - EVENT.size + 1, EVENT.size):
+                _s, _us, etype, code, value = EVENT.unpack_from(data, i)
+                if etype == EV_SW and code == SW_LID:
+                    if value:
+                        deadline = time.monotonic() + DEBOUNCE
+                    else:
+                        if deadline is not None:
+                            log("lid opened")
+                        deadline = None
+            continue
+
+        # the lid has read closed for the whole debounce (or holdoff)
+        deadline = None
+        if not lid_closed(fd) or docked() or inhibited():
+            continue
+        if DRY_RUN:
+            log(f"lid stayed closed: would run systemctl {ACTION}")
+        else:
+            log(f"lid stayed closed: systemctl {ACTION}")
+            subprocess.run(["systemctl", ACTION])
+        # still closed once awake again (woken by a key, a timer...): again
+        deadline = time.monotonic() + HOLDOFF
+
+
+if __name__ == "__main__":
+    main()

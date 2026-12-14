@@ -132,13 +132,13 @@ hl.window_rule({
 -- which hyprland.lua adds to package.path)
 require("gestures")
 
--- Keybind & gesture cheatsheet: cheatsheet.lua writes the list for the
--- quickshell "cheatsheet" widget; the bind toggles it (kill it if it's open,
--- otherwise start it). Escape or a click outside also closes it.
+-- Keybind & gesture cheatsheet: cheatsheet.lua writes the list
+-- ($XDG_RUNTIME_DIR/hypr-cheatsheet.json) on every reload; criticality-shell's
+-- OPERATING PROCEDURES card shows it, or under Caelestia the quickshell
+-- "cheatsheet" widget (the bind is further down, with criticality-shell's).
 -- (pcall: a missing or broken cheatsheet.lua must not stop the rest of this file)
 local ok, err = pcall(require, "cheatsheet")
 if not ok then hl.notification.create({ text = "cheatsheet.lua: " .. tostring(err), timeout = 5000, icon = 0 }) end
-hl.bind(vars.kbCheatsheet, hl.dsp.exec_cmd("qs kill -c cheatsheet || qs -c cheatsheet -n -d"))
 
 -- Volume keys: Caelestia's binds, plus the sound theme's volume tick after
 -- each step (event-sound comes from home/dylan/sounds). Rebound rather than
@@ -222,6 +222,14 @@ rebind(vars.kbRestoreLock, function()
     hl.dispatch(hl.dsp.exec_cmd("if ! " .. crit_running .. "; then crit-shell -d; sleep 2; crit-shell ipc call lock lock; fi"))
     hl.dispatch(hl.dsp.global("criticality:lock"))
 end, { locked = true })
+-- The cheatsheet: criticality-shell's card when it's up (its global shortcut
+-- reaches it even from an older build, which `crit-shell ipc` misses);
+-- otherwise toggle the standalone widget (kill it if it's open, else start it).
+-- Escape or a click outside closes either.
+rebind(vars.kbCheatsheet, function()
+    hl.dispatch(hl.dsp.global("criticality:cheatsheet"))
+    hl.dispatch(hl.dsp.exec_cmd("if ! " .. crit_running .. "; then qs kill -c cheatsheet || qs -c cheatsheet -n -d; fi"))
+end)
 -- Print freezes the screen for a screenshot: Caelestia's screenshotFreeze or
 -- criticality-shell's shutter, whichever shell is up. criticality-shell opens
 -- the shot in its preview (copy / save / edit); nothing is saved on its own.

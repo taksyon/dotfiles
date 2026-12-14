@@ -7,7 +7,8 @@
         "iconFont": "Material Symbols Sharp",
         "animationSpeed": 1,
         "animateCore": true,
-        "ambientFps": 20
+        "ambientFps": 20,
+        "transparency": 0
     },
     "border": {
         "thickness": 8,

@@ -40,16 +40,36 @@
       Login = {
         HandlePowerKey = "ignore";
         HandlePowerKeyLongPress = "poweroff";
-        # Same action as the idle timeout (hypridle, caelestia/default.nix)
-        # and the sleep gesture.
+        # The lid is handled by lid-debounce below, not by logind: logind
+        # sleeps on the first "lid closed" event, and legion7a's lid sensor
+        # blips closed for ~0.1-0.2 s when nudged with the charger in.
         # On AC too (HandleLidSwitchExternalPower falls back to this).
-        HandleLidSwitch = "suspend-then-hibernate";
+        HandleLidSwitch = "ignore";
         HandleLidSwitchDocked = "ignore";
         # After boot/resume logind ignores the lid for this long (default
         # 30 s) so docks and external monitors can show up first. At 30 s,
         # closing the lid right after unlocking did nothing: no sleep, no lock.
         HoldoffTimeoutSec = "5s";
       };
+    };
+  };
+
+  # Lid: suspend-then-hibernate (the idle timeout's action, hypridle in
+  # caelestia/default.nix, and the sleep gesture's) once the lid has stayed
+  # closed for 1.5 s, so a sensor blip doesn't put the laptop to sleep.
+  # Skipped while docked or while a handle-lid-switch inhibitor blocks, as
+  # logind would. See lid-debounce.py; `journalctl -u lid-debounce` logs
+  # each decision.
+  systemd.services.lid-debounce = {
+    description = "Suspend when the lid stays closed";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-logind.service" ];
+    path = [ pkgs.systemd ];
+    environment.LID_DEBOUNCE = "1.5";
+    serviceConfig = {
+      ExecStart = "${pkgs.python3}/bin/python3 -I ${./lid-debounce.py}";
+      Restart = "always";
+      RestartSec = 2;
     };
   };
 
