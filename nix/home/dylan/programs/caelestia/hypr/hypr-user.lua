@@ -164,6 +164,13 @@ for key, name in pairs({ XF86MonBrightnessUp = "brightnessUp", XF86MonBrightness
     hl.unbind(key)
     hl.bind(key, either_shell(name), { locked = true, repeating = true })
 end
+-- Print freezes the screen for a screenshot: Caelestia's screenshotFreeze or
+-- criticality-shell's shutter, whichever shell is up
+hl.unbind(vars.kbScreenshotFreeze)
+hl.bind(vars.kbScreenshotFreeze, function()
+    hl.dispatch(hl.dsp.global("caelestia:screenshotFreeze"))
+    hl.dispatch(hl.dsp.global("criticality:screenshot"))
+end)
 
 
 -- animations for closing windows
