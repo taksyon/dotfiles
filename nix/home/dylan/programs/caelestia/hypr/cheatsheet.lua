@@ -132,6 +132,7 @@ local gestures = {
         { "",          3, "swipe ↓",         "Screenshot region to clipboard" },
         { "",          3, "pinch",           "Toggle fullscreen" },
         { "",          3, "spread + twist",  "Volume knob (clockwise = louder)" },
+        { "",          3, "spread + slide",  "Next track (right) / previous (left)" },
         { "",          4, "swipe ← →",       "Carry window to next / previous workspace" },
         { "",          4, "slide ↑ ↓",       "Screen brightness" },
         { "",          4, "pinch",           "Close window" },

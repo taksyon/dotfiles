@@ -334,20 +334,47 @@ hl.gesture({
 ---------------------------------------------------------------------------
 -- 3. Live Lua gestures (react continuously while your fingers move)
 ---------------------------------------------------------------------------
--- 3-finger spread + TWIST: volume knob. Clockwise = louder. Capped at
--- vars.volumeMax (150%), same as the volume keys and the shell's sliders.
+-- 3-finger spread, then either:
+--   TWIST: volume knob. Clockwise = louder. Capped at vars.volumeMax (150%),
+--          same as the volume keys and the shell's sliders.
+--   SLIDE: skip the track. Right = next, left = previous; once per gesture.
 -- (fingers-apart only, so 3-finger fingers-together stays free for fullscreen;
--- start the twist with a slight spread so it registers)
+-- start with a slight spread so it registers, then twist or slide.)
+-- Whichever moves first claims the gesture: a twist step locks out the skip,
+-- and once the fingers are sliding, twist is ignored, so neither sets off
+-- the other. A pinch event's delta is the fingers' centre moving (libinput,
+-- not affected by natural scrolling), its rotation the twist since the last.
+local knob_step, slide_lock, slide_skip = 6, 60, 160 -- degrees, px, px
+local knob_rot, slide_x, spread_mode = 0, 0, nil      -- mode: nil, "knob", "done"
+local function spread_feed(e)
+    if spread_mode == "done" then return end
+    slide_x = slide_x + ((e.delta and e.delta.x) or 0)
+    if spread_mode ~= "knob" and math.abs(slide_x) >= slide_lock then
+        knob_rot = 0 -- sliding: a twist now is just the hand turning
+        if math.abs(slide_x) >= slide_skip then
+            sh("playerctl " .. (slide_x > 0 and "next" or "previous"))
+            spread_mode = "done"
+        end
+        return
+    end
+    knob_rot = knob_rot + (e.rotation or 0)
+    while math.abs(knob_rot) >= knob_step do
+        local dir = knob_rot > 0 and 1 or -1
+        spread_mode = "knob"
+        sh("wpctl set-volume -l " .. (vars.volumeMax / 100) .. " @DEFAULT_AUDIO_SINK@ 2%" ..
+            (dir > 0 and "+" or "-"))
+        knob_rot = knob_rot - dir * knob_step
+    end
+end
 hl.gesture({
     fingers = 3,
     direction = "zoomin",
-    action = live_steps(
-        function(e) return e.rotation end, 6, -- every 6° of twist = one step
-        function(dir)
-            sh("wpctl set-volume -l " .. (vars.volumeMax / 100) .. " @DEFAULT_AUDIO_SINK@ 2%" ..
-                (dir > 0 and "+" or "-"))
-        end
-    )
+    action = {
+        -- start gets the same event as the first update, so only reset here
+        start  = function() knob_rot, slide_x, spread_mode = 0, 0, nil end,
+        update = spread_feed,
+        finish = function() spread_mode = nil end,
+    }
 })
 
 hl.gesture({ fingers = 4, direction = "down", action = "unset" })
