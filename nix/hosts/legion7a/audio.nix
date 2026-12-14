@@ -1,7 +1,33 @@
 { pkgs, ... }:
 
 # Internal speakers: ALC287 codec (tweeters) + two CS35L41 amps (woofers).
+let
+  # Internal microphone. The BIOS declares a PDM digital mic on the AMD ACP,
+  # so the kernel creates an "acp-pdm-mach" card, but nothing is wired to it:
+  # it captures a constant -32768. The real mic is the ALC287's fixed
+  # internal digital mic (pin 0x12), which the codec auto-switches with the
+  # headset jack. alsa-ucm-conf's HDA config sees the ACP card, offers it as
+  # "Digital Microphone" (Mic1) and demotes the codec's capture to a
+  # jack-only "Stereo Microphone" (Mic2). With the jack empty, Mic2 reads
+  # "not available", and WirePlumber never makes an unavailable source the
+  # default, so every app got the dead ACP mic. Give WirePlumber a copy of
+  # the UCM tree without the ACP device and without Mic2's jack gate.
+  # perl dies when a pattern stops matching, so an alsa-ucm-conf update that
+  # moves these lines fails the build instead of silently undoing this.
+  legionUcm2 = pkgs.runCommand "alsa-ucm2-legion7a" { nativeBuildInputs = [ pkgs.perl ]; } ''
+    cp -r ${pkgs.alsa-ucm-conf}/share/alsa/ucm2 $out
+    chmod -R u+w $out
+    echo '# legion7a: the ACP DMIC is not wired; see nix/hosts/legion7a/audio.nix' > $out/HDA/HiFi-acp.conf
+    perl -0pi -e '
+      s/(DeviceMicComment )"Stereo Microphone"(\s+)DeviceMicJack "\$\{var:MicJackControl\}"(\s+DeviceMicPriority 200)/$1"Microphone"$2DeviceMicJack ""$3/
+        or die "HiFi-mic.conf: jack-gated Mic definition not found\n"
+    ' $out/HDA/HiFi-mic.conf
+  '';
+in
 {
+  # WirePlumber opens the ALSA cards (and reads UCM) in its own process.
+  systemd.user.services.wireplumber.environment.ALSA_CONFIG_UCM2 = "${legionUcm2}";
+
   # Speaker volume: the ALC287's "Speaker" control only drives the tweeters;
   # the woofers hang off the two CS35L41 amps, which tap the signal before
   # that control. With hardware volume, PipeWire moved only "Speaker", so
@@ -87,9 +113,11 @@
   # ("Master", then "Speaker"/"Headphone" per UCM) at 0 dB and unmuted once
   # the card is up. Speaker/headphone switching is left to the kernel's
   # Auto-Mute Mode. The card is found by its codec, since its index/id depends
-  # on probe order.
+  # on probe order. The same goes for capture: "Capture" comes up switched
+  # off at -17 dB, which silences the internal mic, so switch it on at 0 dB
+  # and leave the level to PipeWire's software volume.
   systemd.services.legion-speaker-0db = {
-    description = "Pin the ALC287 output controls at 0 dB";
+    description = "Pin the ALC287 output and capture controls at 0 dB";
     wantedBy = [ "sound.target" ];
     after = [ "sound.target" ];
     serviceConfig.Type = "oneshot";
@@ -100,6 +128,7 @@
           for ctl in Master Speaker Headphone; do
             amixer -q -c "''${c##*card}" sset "$ctl" 100% unmute
           done
+          amixer -q -c "''${c##*card}" sset Capture 0dB cap
         fi
       done
     '';
