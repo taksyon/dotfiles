@@ -100,6 +100,6 @@
   "screenshot": {
     "directory": "",
     "autoSave": false,
-    "editor": []
+    "editor": ["satty", "--filename", "{file}", "--output-filename", "{dir}/Screenshot_%Y-%m-%d_%H-%M-%S.png", "--copy-command", "wl-copy"]
   }
 }

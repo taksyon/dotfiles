@@ -173,7 +173,7 @@ hl.bind(vars.kbScreenshotFreeze, function()
     hl.dispatch(hl.dsp.global("criticality:screenshot"))
 end)
 -- the whole focused screen / the active window, straight into the preview
--- (criticality-shell only). Super+S replaces Caelestia's scratchpad toggle.
+-- (criticality-shell only). Super+Shift+S was Caelestia's full-screen shot.
 hl.unbind(vars.kbScreenshotScreen)
 hl.bind(vars.kbScreenshotScreen, hl.dsp.global("criticality:screenshotScreen"))
 hl.unbind(vars.kbScreenshotWindow)
