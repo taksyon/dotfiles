@@ -24,6 +24,15 @@
   # 8 kHz polling; lower its report rate in Solaar.
   powerManagement.powertop.enable = false;
   services.power-profiles-daemon.enable = false; # conflicts with TLP
+  # TLP's own stand-in for it: the power-profiles D-Bus API
+  # (org.freedesktop.UPower.PowerProfiles), so profile switches in the shell's
+  # battery panel reach TLP. Its profiles map onto TLP's settings:
+  # performance = *_AC, balanced = *_BAT, power-saver = *_SAV (TLP's
+  # defaults: energy policy "power", platform profile "low-power", Intel
+  # GPU "power_saving"; anything without a _SAV falls back to _BAT). TLP
+  # still picks performance on AC and balanced on battery when the power
+  # source changes.
+  services.tlp.pd.enable = true;
 
   # logind
   services.logind = {

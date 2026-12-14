@@ -4,7 +4,7 @@
     "font": "Hack Nerd Font Mono",
     "sansFont": "DejaVu Sans",
     "fontScale": 1,
-    "iconFont": "Material Symbols Rounded",
+    "iconFont": "Material Symbols Sharp",
     "animationSpeed": 1,
     "animateCore": true,
     "ambientFps": 20
