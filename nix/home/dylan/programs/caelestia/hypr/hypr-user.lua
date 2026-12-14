@@ -103,6 +103,14 @@ hl.window_rule({
     scroll_touchpad = vars.touchpadTerminalScrollFactor,
 })
 
+-- satty (criticality-shell's screenshot editor, from the preview's EDIT key):
+-- float it, centred (Caelestia centres floats) and big enough to draw on
+hl.window_rule({
+    match = { class = "^(com\\.gabm\\.satty)$" },
+    float = true,
+    size  = "(monitor_w*0.7) (monitor_h*0.75)",
+})
+
 -- Don't go idle (lock, screens off, sleep: hypridle) while visual media is
 -- up. Caelestia's rules.lua already inhibits for Steam, Lutris and gamescope
 -- games, and Firefox/mpv inhibit on their own while video plays. Added here:
