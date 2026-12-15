@@ -69,6 +69,8 @@ require("criticality").setup({
         clearNotifs      = keys(vars.kbClearNotifs),
         dashboard        = keys(vars.kbShowPanels),
         cheatsheet       = keys(vars.kbCheatsheet),
+        tools            = keys(vars.kbTools),
+        clipboard        = keys(vars.kbClipboard),
         emoji            = keys(vars.kbEmoji),
         symbols          = keys(vars.kbSymbols),
         screenshot       = keys(vars.kbScreenshotFreeze, vars.kbScreenshotRegion),
@@ -188,10 +190,8 @@ create_bind(vars.kbAudioSettings, hl.dsp.exec_cmd(vars.audioSettings))
 
 create_bind(vars.kbColorPicker, hl.dsp.exec_cmd("hyprpicker -a"))
 
--- Clipboard history (the Caelestia CLI's fuzzel picker; conf/autostart.lua
--- records it)
-create_bind(vars.kbClipboard, hl.dsp.exec_cmd("pkill fuzzel || caelestia clipboard"))
-create_bind(vars.kbClipboardDel, hl.dsp.exec_cmd("pkill fuzzel || caelestia clipboard -d"))
+-- The clipboard history itself is the shell's (kbClipboard, above);
+-- conf/autostart.lua records it with cliphist
 create_bind(
     vars.kbClipboardPasteLatest,
     hl.dsp.exec_cmd('sleep 0.5s && ydotool type -d 1 "$(cliphist list | head -1 | cliphist decode)"'),

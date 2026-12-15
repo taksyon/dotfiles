@@ -34,8 +34,7 @@ in
 # The Caelestia CLI, for theming outside the shell: `caelestia scheme set`
 # writes matching colours for GTK (~/.config/gtk-{3,4}.0/gtk.css), Qt
 # (qtengine), terminals, Discord and Hyprland's borders
-# (~/.config/hypr/scheme/current.lua, read by conf/colours.lua). Also the
-# clipboard picker (`caelestia clipboard`, programs/hyprland's kbClipboard).
+# (~/.config/hypr/scheme/current.lua, read by conf/colours.lua).
 # criticality-shell is the desktop shell; Caelestia's own shell is gone.
 {
   home.packages = [

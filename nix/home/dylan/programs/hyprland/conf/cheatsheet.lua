@@ -77,8 +77,8 @@ local keybinds = {
         { "kbShowSidebar",                           "Notification log" },
         { "kbShowPanels",                            "Dashboard" },
         { "kbClearNotifs",                           "Clear notifications" },
-        { "kbClipboard",                             "Clipboard history" },
-        { "kbClipboardDel",                          "Delete from clipboard history" },
+        { "kbTools",                                 "Tool rack: screenshot, text grab, colour, emoji, clipboard, cheatsheet" },
+        { "kbClipboard",                             "Clipboard history (⇧Del erases an entry)" },
         { "kbClipboardPasteLatest",                  "Type out latest clipboard entry" },
         { "kbEmoji",                                 "Emoji picker" },
         { "kbSymbols",                               "Symbol picker" },
@@ -137,6 +137,7 @@ local gestures = {
         { "",          4, "swipe ← →",       "Carry window to next / previous workspace" },
         { "",          4, "slide ↑ ↓",       "Screen brightness" },
         { "",          4, "pinch",           "Close window" },
+        { "",          4, "spread",          "Tool rack" },
     } },
     { "Touchpad + modifiers", {
         { "SUPER",     3, "swipe",           "Move window" },

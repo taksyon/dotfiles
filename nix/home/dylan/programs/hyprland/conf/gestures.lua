@@ -271,6 +271,16 @@ hl.gesture({ fingers = 3, direction = "zoomout", action = "fullscreen" })
 -- 4-finger pinch, fingers together: close the window
 hl.gesture({ fingers = 4, direction = "zoomout", action = "close" })
 
+-- 4-finger spread, fingers apart: criticality-shell's tool rack (screenshot,
+-- text grab, colour pick, emoji, clipboard, cheatsheet); again to put it away
+hl.gesture({
+    fingers = 4,
+    direction = "zoomin",
+    action = function()
+        sh("crit-shell ipc call tools toggle")
+    end
+})
+
 -- SUPER + 3-finger swipe: drag the active window around, no clicking
 hl.gesture({ fingers = 3, direction = "swipe", mods = "SUPER", action = "move" })
 

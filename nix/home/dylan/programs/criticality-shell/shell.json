@@ -129,7 +129,8 @@
             "{dir}/Screenshot_%Y-%m-%d_%H-%M-%S.png",
             "--copy-command",
             "wl-copy"
-        ]
+        ],
+        "textLanguages": "eng"
     },
     "controls": {
         "enabled": true,
@@ -162,6 +163,10 @@
     "emoji": {
         "type": true,
         "font": ""
+    },
+    "tools": {
+        "enabled": true,
+        "paste": true
     },
     "wallpaper": {
         "enabled": true,

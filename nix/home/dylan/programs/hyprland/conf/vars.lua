@@ -159,13 +159,13 @@ return {
     kbClearNotifs              = "CTRL + ALT + C",
     kbShowPanels               = "SUPER + K",     -- the dashboard
     kbCheatsheet               = "SUPER + Slash", -- keybind/gesture cheatsheet
+    kbTools                    = "SUPER + G",     -- the tool rack (and 4-finger spread)
     kbLock                     = "SUPER + L",
     kbRestoreLock              = "SUPER + ALT + L",
     kbSleep                    = "SUPER + SHIFT + L",
 
-    -- Clipboard and emoji picker
+    -- Clipboard (the shell's history; Shift+Delete there erases) and emoji picker
     kbClipboard                = "SUPER + V",
-    kbClipboardDel             = "SUPER + ALT + V",
     kbClipboardPasteLatest     = "CTRL + SHIFT + ALT + V",
     kbEmoji                    = "SUPER + Period",
     kbSymbols                  = "SUPER + SHIFT + Period",
