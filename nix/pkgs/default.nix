@@ -10,6 +10,14 @@ final: prev: {
   qt-qml-docs = final.callPackage ./qt-qml-docs.nix { };
   qml-tools = final.callPackage ./qml-tools.nix { };
 
+  # Hyprland, patched: during a focus grab (the shell's launcher, panels) a
+  # pointer over an XWayland window reached the shell in that window's X11
+  # pixels (x scale), so the shell saw it far from where it was. Drop once
+  # upstream has it.
+  hyprland = prev.hyprland.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./hyprland-grab-x11-coords.patch ];
+  });
+
   # Proton VPN: opening it while the tray copy runs shows the window, the
   # hand-over no longer segfaults, and the tray icon survives shell restarts
   proton-vpn = import ./proton-vpn.nix { inherit (prev) proton-vpn; };
