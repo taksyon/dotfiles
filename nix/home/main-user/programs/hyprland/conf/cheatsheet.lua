@@ -148,6 +148,7 @@ local gestures = {
         { "",          4, "slide ↑ ↓",       "Screen brightness" },
         { "",          4, "pinch",           "Close window" },
         { "",          4, "spread",          "Tool rack" },
+        { "",          2, "swipe on the OSK", "Move the on-screen keyboard (pointer over it)" },
     } },
     { "Touchpad + modifiers", {
         { "SUPER",     3, "swipe",           "Move window" },
