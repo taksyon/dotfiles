@@ -37,6 +37,7 @@
             "windowPips": true,
             "specials": true,
             "spareSpecial": true,
+            "tuckSpecials": true,
             "specialOrder": ["special", "sysmon", "explorer"],
             "specialSign": true
         },
@@ -143,6 +144,19 @@
         "maxPopups": 4,
         "history": 100,
         "handle": true
+    },
+    "toasts": {
+        "enabled": true,
+        "timeout": 5000,
+        "charger": true,
+        "audioDevice": true,
+        "silence": true,
+        "keepAwake": true
+    },
+    "battery": {
+        "warnLevels": [20, 10, 5],
+        "criticalLevel": 3,
+        "criticalAction": "hibernate"
     },
     "emoji": {
         "type": true,
