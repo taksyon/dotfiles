@@ -11,6 +11,7 @@
     ../desktop/audio.nix
     ../desktop/keyring.nix
     ../hardware/logitech.nix
+    ../hardware/copilot-key.nix
   ];
 
   # enable graphics
