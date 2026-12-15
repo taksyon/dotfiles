@@ -71,7 +71,7 @@
     "plant": {
         "interval": 2000,
         "sensor": "",
-        "tempWarn": 85,
+        "tempWarn": 0,
         "tempMax": 105,
         "loadWarn": 0.85,
         "unitName": "UNIT 01",
