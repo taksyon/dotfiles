@@ -8,7 +8,7 @@
         "animationSpeed": 1,
         "animateCore": true,
         "ambientFps": 20,
-        "transparency": 0,
+        "transparency": 0.9,
         "blur": true
     },
     "border": {
@@ -90,7 +90,7 @@
         "showOnHover": true,
         "swipeDistance": 45,
         "weather": {
-            "location": "",
+            "location": "boston",
             "fahrenheit": true,
             "refreshMinutes": 20
         }
