@@ -13,5 +13,44 @@
   "timeZone": "America/New_York",
   "locale": "en_US.UTF-8",
   "timeLocale": "C.UTF-8",
-  "consoleKeyMap": "us"
+  "consoleKeyMap": "us",
+  "monitors": {
+    "vengeance": [
+      {
+        "output": "DP-3",
+        "mode": "3840x2160@240",
+        "position": "0x0",
+        "scale": 1.6,
+        "vrr": 0,
+        "primary": true
+      },
+      {
+        "output": "DP-2",
+        "mode": "3840x2160@240",
+        "position": "2400x0",
+        "scale": 1.6,
+        "vrr": 0
+      }
+    ],
+    "legion7a": [
+      {
+        "output": "eDP-1",
+        "mode": "2560x1600@240",
+        "position": "auto",
+        "scale": 1.6,
+        "vrr": 0,
+        "cm": "srgb"
+      }
+    ],
+    "yoga9i": [
+      {
+        "output": "eDP-1",
+        "mode": "2880x1800@120",
+        "position": "auto",
+        "scale": 1.6,
+        "vrr": 0,
+        "cm": "srgb"
+      }
+    ]
+  }
 }

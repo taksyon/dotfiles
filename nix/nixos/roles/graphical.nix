@@ -4,6 +4,7 @@
 {
   imports = [
     ../desktop/hyprland.nix
+    ../desktop/greeter-monitors.nix
     ../desktop/thunar.nix
     ../desktop/openrgb.nix
     ../desktop/firefox.nix

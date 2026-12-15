@@ -14,19 +14,20 @@
 --   conf/gestures.lua    touchpad gestures
 --   conf/keybinds.lua    keybinds (criticality-shell's go through criticality.lua)
 --   conf/cheatsheet.lua  the list the shell's cheatsheet card shows
---   monitors.lua         this machine's screens (monitors/<host>.lua)
+--   screens.lua          this machine's screens (settings.json's monitors.<host>)
+--   monitors.lua         the rest of its monitor config (monitors/<host>.lua)
 --   criticality.lua      the shell's part, from its package
 --
 -- ~/.config/hypr/scheme/ is the Caelestia CLI's (it writes current.lua there).
 
 -- Hyprland looks for modules next to the real hyprland.lua, which is the
 -- dotfiles checkout (this file is a symlink): look in ~/.config/hypr first,
--- where monitors.lua, criticality.lua and scheme/ are.
+-- where screens.lua, monitors.lua, criticality.lua and scheme/ are.
 local hypr = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr"
 package.path = hypr .. "/?.lua;" .. hypr .. "/?/init.lua;" .. package.path
 
 -- Any screen without a rule of its own: its preferred mode, placed
--- automatically, unscaled. monitors.lua sets this machine's.
+-- automatically, unscaled. screens.lua sets this machine's.
 hl.monitor({
     output   = "",
     mode     = "preferred",
@@ -34,10 +35,44 @@ hl.monitor({
     scale    = 1,
 })
 
--- This host's screens first: its workspace rules come before the shared
--- ones in conf/rules.lua. (pcall: a broken monitors file shouldn't stop
--- the rest of the config.)
-local ok, err = pcall(require, "monitors")
+-- This machine's screens, from settings.json's `monitors.<host>` (home-manager
+-- writes them to screens.lua): each entry is an hl.monitor table, plus
+-- `primary`, which only the login screen uses. With more than one screen,
+-- each gets its own group of 10 workspaces in the order listed (1-10, 11-20,
+-- ...; Super+1..0 stay within the focused group), persistent like 1-10 in
+-- conf/rules.lua and before its rules, so these keep their screen.
+local ok, screens = pcall(require, "screens")
+if not ok or type(screens) ~= "table" then
+    if not ok then
+        hl.notification.create({ text = "screens.lua: " .. tostring(screens), timeout = 5000, icon = 0 })
+    end
+    screens = {}
+end
+for _, screen in ipairs(screens) do
+    local rule = {}
+    for k, v in pairs(screen) do
+        if k ~= "primary" then rule[k] = v end
+    end
+    hl.monitor(rule)
+end
+if #screens > 1 then
+    for group, screen in ipairs(screens) do
+        for i = 1, 10 do
+            local ws = (group - 1) * 10 + i
+            hl.workspace_rule({
+                workspace  = tostring(ws),
+                monitor    = screen.output,
+                default    = i == 1,
+                persistent = true,
+            })
+        end
+    end
+end
+
+-- The rest of this host's monitor config (monitors/<host>.lua). (pcall: a
+-- broken monitors file shouldn't stop the rest of the config.)
+local err
+ok, err = pcall(require, "monitors")
 if not ok then
     hl.notification.create({ text = "monitors.lua: " .. tostring(err), timeout = 5000, icon = 0 })
 end

@@ -2,16 +2,10 @@
 -- Linked to ~/.config/hypr/monitors.lua on this host only (programs/hyprland).
 -- Don't force the Yoga's 2880x1800 here: it isn't a mode this panel has, so it
 -- gets rescaled (blurry + everything ~10% smaller).
-hl.monitor({
-    output   = "eDP-1",
-    mode     = "2560x1600@240",
-    position = "auto",
-    -- 1.6 divides 2560x1600 evenly (1600x1000 logical); Hyprland rejects/rounds
-    -- scales that don't, e.g. 1.5 here would give 1706.67px
-    scale    = 1.6,
-    vrr      = 0, -- VRR on OLED flickers at low frame rates
-    cm       = "srgb",
-})
+-- The screen itself (mode, scale, VRR, colour management) is in settings.json
+-- (monitors.legion7a), applied by hyprland.lua. 1.6 divides 2560x1600 evenly
+-- (1600x1000 logical); Hyprland rejects/rounds scales that don't, e.g. 1.5
+-- would give 1706.67px. VRR stays off: on OLED it flickers at low frame rates.
 
 -- Hardware cursors on. Hyprland turns them off by default whenever an NVIDIA
 -- GPU is present, but this panel is driven by the AMD iGPU, where they work.

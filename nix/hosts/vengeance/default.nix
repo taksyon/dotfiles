@@ -28,16 +28,8 @@
     programs.foot.settings.main.font = "Hack Nerd Font Mono:size=14";
   };
 
-  # SDDM's Criticality theme puts the login console on one screen and its aux
-  # board on the rest. Left to itself it picks SDDM's primary, which here is
-  # DP-2 (the right screen); put the console on DP-3, the main one.
-  nixpkgs.overlays = [
-    (final: prev: {
-      criticality-boot-theme = prev.criticality-boot-theme.override {
-        sddmThemeConfig.primaryOutput = "DP-3";
-      };
-    })
-  ];
+  # The screens (Hyprland's and the login screen's) are in settings.json,
+  # monitors.vengeance: DP-3 primary on the left, DP-2 on the right.
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 

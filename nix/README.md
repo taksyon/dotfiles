@@ -43,6 +43,7 @@ the `settings` argument.
 | `locale` | `"en_US.UTF-8"` | The system language and every `LC_*` except time. |
 | `timeLocale` | `"C.UTF-8"` | `LC_TIME`. `C.UTF-8` gives a 24-hour clock; use your `locale` for its own. |
 | `consoleKeyMap` | `"us"` | The keyboard layout on the text console (`console.keyMap`). Hyprland's is in `programs/hyprland/conf/input.lua`. |
+| `monitors` | `{ "<host>": [ { "output": "DP-3", ... } ] }` | Each machine's screens, for Hyprland and the login screen: see [Monitors](#monitors). |
 
 (`_help` is only a pointer to this table; JSON has no comments.)
 
@@ -76,6 +77,39 @@ Claude's memory. For anything of a person's own, copy
 The repo sets no passwords: after the rebuild that adds someone, give them
 one with `sudo passwd <name>`.
 
+### Monitors
+
+`monitors` lists each machine's screens under its host name. An entry is
+Hyprland's `hl.monitor` table as is (`output`, `mode`, `position`, `scale`,
+`vrr`, `cm`, `transform`, ...), plus `"primary": true` on the screen in front
+of you:
+
+```json
+"monitors": {
+  "vengeance": [
+    { "output": "DP-3", "mode": "3840x2160@240", "position": "0x0", "scale": 1.6, "vrr": 0, "primary": true },
+    { "output": "DP-2", "mode": "3840x2160@240", "position": "2400x0", "scale": 1.6, "vrr": 0 }
+  ]
+}
+```
+
+Output names are the connectors (`hyprctl monitors`). Positions are in
+scaled pixels: a 3840-wide screen at scale 1.6 is 2400 wide.
+
+- **Hyprland** gets them as `~/.config/hypr/screens.lua`. With more than one
+  screen, each gets its own group of 10 workspaces in the order listed
+  (1-10, 11-20, ...). The rest of a host's monitor config (XWayland DPI,
+  quirks) stays in `programs/hyprland/monitors/<host>.lua`.
+- **The login screen** (SDDM in KWin) gets the same layout: before it
+  starts, `nixos/desktop/greeter-monitors.nix` writes KWin's
+  `/var/lib/sddm/.config/kwinoutputconfig.json` from them, so KWin can't
+  keep a stale layout of its own. The Criticality theme puts the login
+  console on the primary screen (the first one if none is marked) and the
+  plant board on the others.
+
+A host without an entry gets Hyprland's catch-all (preferred mode, placed
+automatically, scale 1) and KWin's own layout at login.
+
 ### Using this flake yourself
 
 1. Clone the repo to `~/.dotfiles` (or anywhere, and set `dotfiles`), with
@@ -100,7 +134,7 @@ is the home-manager config for whoever `user.name` is; it needn't be renamed.
 ```
 nix/
 ├── flake.nix            inputs, and mkHost: one nixosConfiguration per hosts/ folder
-├── settings.json        your user, git identity, time zone, locale (see above)
+├── settings.json        your user, git identity, time zone, locale, screens (see above)
 ├── hosts/<name>/        one folder per machine, named after its hostname
 │   ├── default.nix      picks a role, plus host-only settings
 │   ├── hardware.nix     GPU, firmware, kernel bits for this machine
@@ -145,7 +179,9 @@ nix/
   `home/main-user/default.nix`). Only the owner's are live: the same
   modules use `liveSource ./file`, which is that link for the owner and a
   copy in the store for [other users](#other-users).
-- **Per-host Hyprland monitors.** `programs/hyprland/monitors/<host>.lua`,
+- **Per-host monitors.** The screens are in `settings.json`
+  ([Monitors](#monitors)), for Hyprland and the login screen alike; the
+  rest of a host's monitor config is `programs/hyprland/monitors/<host>.lua`,
   falling back to `default.lua`.
 - **Hyprland and the shell.** The Hyprland config is ours, so it's edited
   in place: no override files. The shell's part (its keybinds, layer

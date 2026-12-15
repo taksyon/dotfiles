@@ -1,13 +1,6 @@
--- Lenovo Yoga 9 (Intel): 14" OLED, 2880x1800@120.
+-- Lenovo Yoga 9 (Intel): 14" OLED, 2880x1800@120. The screen itself is in
+-- settings.json (monitors.yoga9i), applied by hyprland.lua.
 -- Linked to ~/.config/hypr/monitors.lua on this host only (programs/hyprland).
-hl.monitor({
-    output   = "eDP-1",
-    mode     = "2880x1800@120",
-    position = "auto",
-    scale    = 1.6,
-    vrr      = 0,
-    cm       = "srgb",
-})
 
 -- Returned values are read by conf/autostart.lua
 return {
