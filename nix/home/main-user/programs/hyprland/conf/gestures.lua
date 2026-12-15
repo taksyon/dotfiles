@@ -263,8 +263,30 @@ publish_ring()
 --   fingers apart    → "pinchin"  (alias "zoomin")
 -- so this file uses the zoom aliases to keep that readable.
 
--- 3-finger pinch, fingers together: toggle fullscreen
-hl.gesture({ fingers = 3, direction = "zoomout", action = "fullscreen" })
+-- 3-finger pinch, fingers together: toggle fullscreen.
+-- Not Hyprland's own "fullscreen" action: that one switches the window over
+-- the moment the fingers land (the app redraws at its new size at once) and
+-- then drags the border after the fingers, so the content jumps long before
+-- its frame arrives. Here nothing moves until the pinch is clearly meant
+-- (fingers 15% closer); then it toggles once and the ordinary animation
+-- carries content and border together.
+local fs_s0, fs_done
+hl.gesture({
+    fingers = 3,
+    direction = "zoomout",
+    action = {
+        start = function(e)
+            fs_s0, fs_done = e and e.scale or 1, false
+        end,
+        update = function(e)
+            if fs_done or not e or not e.scale then return end
+            if e.scale <= (fs_s0 or 1) * 0.85 then
+                fs_done = true
+                hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+            end
+        end,
+    }
+})
 
 -- 4-finger pinch, fingers together: close the window
 hl.gesture({ fingers = 4, direction = "zoomout", action = "close" })

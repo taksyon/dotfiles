@@ -13,6 +13,10 @@ merge step.
 - Commit only when asked, never unprompted, even when a change is finished
   and verified. After a change evaluates/builds successfully, offer to commit
   and push it to main.
+- Exception: criticality-shell. The flake builds it from the submodule's
+  committed tree, so commit and push shell changes (and the pointer bump
+  here, with whatever dotfiles changes go with it) once they build and
+  check out, without waiting to be asked.
 - If a change deserves a branch (large or experimental, e.g. a kernel/driver
   swap, a big Hyprland rework, something to trial on one host first), say so
   and recommend one before starting, rather than silently branching or
