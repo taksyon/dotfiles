@@ -115,6 +115,8 @@
         "enabled": true,
         "beforeSleep": true,
         "pamService": "",
+    "fingerprint": true,
+    "fingerprintPamService": "criticality-fingerprint",
         "avatar": "",
         "consoleScreen": ""
     },
