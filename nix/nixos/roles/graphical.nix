@@ -35,10 +35,10 @@
     enable = true;
     # Criticality: our own theme (pkgs/criticality-boot-theme, a submodule)
     theme = "criticality";
-    themePackages = [ pkgs.criticality-plymouth-theme ];
+    themePackages = [ pkgs.criticality-boot-theme.plymouth ];
     # for the LUKS prompt and boot messages; the theme's own text is baked
     # into its PNGs
-    font = "${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMono-Regular.ttf";
+    font = "${pkgs.hack-font}/share/fonts/truetype/Hack-Regular.ttf";
   };
 
   # Quiet boot, so kernel/udev/initrd text isn't drawn over the splash

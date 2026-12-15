@@ -40,7 +40,7 @@
     # and the plant overview (SDDM's KWin runs without global shortcuts, so it
     # passes those swipes on to the greeter), and the Caps/Num Lock lamps,
     # which SDDM only tracks under X11.
-    extraPackages = [ pkgs.criticality-sddm-input ];
+    extraPackages = [ pkgs.criticality-boot-theme.sddm ];
   };
 
   qt = {
@@ -71,7 +71,7 @@
   };
 
   environment.systemPackages = with pkgs; [
-    criticality-sddm-theme
+    criticality-boot-theme.sddm
     sweet-cursors # system-wide so both SDDM and Hyprland can find it (pkgs/)
     foot
     hypridle

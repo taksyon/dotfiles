@@ -33,8 +33,8 @@
   # DP-2 (the right screen); put the console on DP-3, the main one.
   nixpkgs.overlays = [
     (final: prev: {
-      criticality-sddm-theme = prev.criticality-sddm-theme.override {
-        themeConfig.primaryOutput = "DP-3";
+      criticality-boot-theme = prev.criticality-boot-theme.override {
+        sddmThemeConfig.primaryOutput = "DP-3";
       };
     })
   ];

@@ -1,9 +1,10 @@
 { config, lib, pkgs, ... }:
 
 let
-  grubTheme = pkgs.criticality-grub-theme.override {
-    resolution = config.local.grubResolution;
-  };
+  grubTheme =
+    (pkgs.criticality-boot-theme.override {
+      grubResolution = config.local.grubResolution;
+    }).grub;
 in
 {
   # GRUB's Criticality theme uses absolute pixel positions, so it comes
