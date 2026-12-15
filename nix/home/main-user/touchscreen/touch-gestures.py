@@ -12,17 +12,19 @@ gesture fires, so they hold with the screen rotated. Nothing is sent while
 the session is locked. The touches still reach the window under the
 fingers (only the compositor could withhold them).
 
-The on-screen keyboard (squeekboard) opens by itself for a focused text
-field, unless it is told there is a hardware keyboard: the inverse of the
-GNOME setting screen-keyboard-enabled. So that it opens for a touched field
-and stays away while typing, a tap on the screen (or the pen touching it)
-switches the setting on and a key on a hardware keyboard switches it off.
-The keyboards are only opened, and read, while it is on.
+The on-screen keyboard (criticality-shell's) opens by itself for a focused
+text field when the touchscreen was the last thing used. That is written to
+a file the shell watches: "touch" with a tap on the screen (or the pen
+touching it), "keys" with a key on a hardware keyboard. So it opens for a
+touched field and stays away while typing. The keyboards are only opened,
+and read, while the last thing used was the screen.
 
     TOUCH_OUTPUT    output the touchscreen is on (default: the first one)
     TOUCH_SWIPE_MM  how far the fingers travel for a swipe (default 15)
     TOUCH_EDGE_MM   how close to the edge an edge swipe starts (default 5)
-    TOUCH_OSK       0 to leave the keyboard setting alone
+    TOUCH_OSK       0 to leave the keyboard's cue alone
+    TOUCH_INPUT_FILE  where the cue goes (default:
+                    $XDG_RUNTIME_DIR/criticality-input, the shell's osk.inputFile)
     TOUCH_DRY_RUN   set to log what would be done instead of doing it
 
     --probe         list the devices it would use and exit
@@ -48,7 +50,9 @@ EDGE_MM = float(os.environ.get("TOUCH_EDGE_MM", "5"))
 OSK = os.environ.get("TOUCH_OSK", "1") != "0"
 DRY_RUN = bool(os.environ.get("TOUCH_DRY_RUN"))
 
-OSK_KEY = "/org/gnome/desktop/a11y/applications/screen-keyboard-enabled"
+INPUT_FILE = os.environ.get("TOUCH_INPUT_FILE") or os.path.join(
+    os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "criticality-input"
+)
 
 # linux/input-event-codes.h
 EV_SYN, EV_KEY, EV_ABS = 0x00, 0x01, 0x03
@@ -409,7 +413,7 @@ def send(gesture):
 
 
 class Keyboard:
-    """Whether the on-screen keyboard may open: on by touch, off by a hardware key."""
+    """Whether the on-screen keyboard may open: yes after a touch, no after a hardware key."""
 
     def __init__(self, poller):
         self.poller = poller
@@ -418,10 +422,16 @@ class Keyboard:
         self.write(False)
 
     def write(self, on):
+        word = "touch" if on else "keys"
         if DRY_RUN:
-            log(f"would set screen-keyboard-enabled {on}")
+            log(f"would write {word} to {INPUT_FILE}")
         elif OSK:
-            run(["dconf", "write", OSK_KEY, "true" if on else "false"])
+            # in place, not renamed over: the shell watches this file
+            try:
+                with open(INPUT_FILE, "w") as f:
+                    f.write(word + "\n")
+            except OSError as e:
+                log(f"can't write {INPUT_FILE}: {e}")
 
     def rescan(self):
         if not self.armed:

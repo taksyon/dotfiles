@@ -136,11 +136,15 @@ Marking a screen `"touch": true` in `monitors` switches on, for that host
   Directions follow the screen's rotation. One and two fingers are left to
   the apps. The touches of a gesture still reach the window under them:
   only the compositor could hold them back.
-- **An on-screen keyboard** (squeekboard) that opens when a text field takes
-  focus after a tap on the screen, and stays away once a hardware key is
-  pressed. Apps have to ask for it (the Wayland text-input protocol: GTK,
-  Qt 6, Firefox, foot); for those that don't (XWayland, some Electron apps)
-  swipe up from the bottom edge, or run `osk`.
+- **The on-screen keyboard's cue.** criticality-shell's keyboard (`osk` in
+  its `shell.json`) floats over the windows and opens when a text field
+  takes focus after a tap on the screen; it stays away once a hardware key
+  is pressed. `touch-gestures` tells it which was used last, through
+  `$XDG_RUNTIME_DIR/criticality-input`. Apps have to ask for it (the Wayland
+  text-input protocol: GTK, Qt 6, Firefox, foot); for those that don't
+  (XWayland, some Electron apps) swipe up from the bottom edge, or run
+  `crit-shell ipc call osk toggle`. Drag its header, or two fingers on the
+  keys, to move it.
 
 `touch-gestures --probe` lists the devices it uses, and
 `journalctl --user -u touch-gestures` what it found at start. Distances are

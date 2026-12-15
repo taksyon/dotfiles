@@ -455,7 +455,7 @@ hl.gesture({
 -- 4. Touchscreen
 ---------------------------------------------------------------------------
 -- Hyprland has no gestures for touchscreens beyond a one-finger workspace
--- swipe, so on hosts with one (nixos/hardware/touchscreen.nix) the
+-- swipe, so on hosts with one (home/main-user/touchscreen) the
 -- touch-gestures service watches the panel and calls touch_gesture() below
 -- through `hyprctl eval`, once per gesture, when it's clear which one it is:
 --   touch_gesture("swipe", fingers, "left" | "right" | "up" | "down")   3+ fingers
@@ -494,9 +494,8 @@ local touch = {
     ["edge:1:top"]    = shell("dashboard toggle"),
     ["edge:1:left"]   = shell("launcher toggle"),
     ["edge:1:right"]  = shell("notifs toggle"),
-    -- the on-screen keyboard, for when it didn't come up by itself
-    -- (`osk`: home/main-user/touchscreen)
-    ["edge:1:bottom"] = function() sh("osk toggle") end,
+    -- the shell's on-screen keyboard, for when it didn't come up by itself
+    ["edge:1:bottom"] = shell("osk toggle"),
 }
 
 -- A global, so `hyprctl eval` finds it.

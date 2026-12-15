@@ -175,6 +175,14 @@
         "enabled": true,
         "paste": true
     },
+    "osk": {
+        "enabled": true,
+        "show": "touch",
+        "inputFile": "",
+        "width": 0.5,
+        "layout": "us",
+        "preview": true
+    },
     "wallpaper": {
         "enabled": true,
         "directory": ""

@@ -172,6 +172,7 @@ if has_touch then
         { "", 1, "from left edge",   "Launcher" },
         { "", 1, "from right edge",  "Event log" },
         { "", 1, "from bottom edge", "On-screen keyboard" },
+        { "", 2, "drag on its keys", "Move the on-screen keyboard" },
     } })
 end
 
