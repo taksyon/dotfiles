@@ -44,7 +44,11 @@
         "activeWindow": {
             "maxLength": 180
         },
+        "tray": {
+            "hidden": ["blueman"]
+        },
         "status": {
+            "alarms": true,
             "lockKeys": true,
             "audio": true,
             "microphone": true,
@@ -70,7 +74,8 @@
         "tempWarn": 85,
         "tempMax": 105,
         "loadWarn": 0.85,
-        "unitName": "UNIT 01"
+        "unitName": "UNIT 01",
+        "channels": 8
     },
     "session": {
         "lock": ["loginctl", "lock-session"],
@@ -182,5 +187,19 @@
         "keep": 3,
         "heartbeat": 60,
         "stallSeconds": 5
+    },
+    "alarms": {
+        "enabled": true,
+        "interval": 60,
+        "toast": true,
+        "disabled": [],
+        "diskPercent": 90,
+        "memoryPercent": 92,
+        "journalPriority": 2,
+        "journalMinutes": 15,
+        "journalIgnore": [],
+        "flakeLock": "~/.dotfiles/nix/flake.lock",
+        "flakeInput": "nixpkgs",
+        "flakeDays": 30
     }
 }
