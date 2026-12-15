@@ -49,7 +49,8 @@
         "position": "auto",
         "scale": 1.6,
         "vrr": 0,
-        "cm": "srgb"
+        "cm": "srgb",
+        "touch": true
       }
     ]
   }

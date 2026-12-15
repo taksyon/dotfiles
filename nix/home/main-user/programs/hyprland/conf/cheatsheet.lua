@@ -125,6 +125,16 @@ end
 local special_cycle = #special_labels > 0
     and " (" .. table.concat(special_labels, " → ") .. ")" or ""
 
+-- The touchscreen's set is listed only where there is one: a screen marked
+-- `touch` in settings.json's monitors.<host> (screens.lua).
+local ok_s, screens = pcall(require, "screens")
+local has_touch = false
+if ok_s and type(screens) == "table" then
+    for _, s in ipairs(screens) do
+        has_touch = has_touch or s.touch == true
+    end
+end
+
 local gestures = {
     { "Touchpad", {
         { "",          3, "swipe ← →",       "Switch workspace (follows your fingers)" },
@@ -149,6 +159,21 @@ local gestures = {
         { "SUPER",     4, "pinch / spread",  "Shrink (together) / grow (apart) gaps" },
     } },
 }
+if has_touch then
+    table.insert(gestures, 2, { "Touchscreen", {
+        { "", 3, "swipe ← →",        "Next / previous workspace, or special workspace while one is open" },
+        { "", 3, "swipe ↑",          "Toggle scratchpad / close open special workspace" },
+        { "", 3, "swipe ↓",          "Screenshot region to clipboard" },
+        { "", 3, "pinch",            "Toggle fullscreen" },
+        { "", 4, "swipe ← →",        "Carry window to next / previous workspace" },
+        { "", 4, "pinch",            "Close window" },
+        { "", 4, "spread",           "Tool rack" },
+        { "", 1, "from top edge",    "Dashboard" },
+        { "", 1, "from left edge",   "Launcher" },
+        { "", 1, "from right edge",  "Event log" },
+        { "", 1, "from bottom edge", "On-screen keyboard" },
+    } })
+end
 
 ---------------------------------------------------------------------------
 -- Key-name prettifying

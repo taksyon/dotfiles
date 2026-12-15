@@ -11,7 +11,7 @@
 --   conf/input.lua       keyboard and touchpad
 --   conf/rules.lua       window, workspace and layer rules
 --   conf/autostart.lua   what starts with Hyprland
---   conf/gestures.lua    touchpad gestures
+--   conf/gestures.lua    touchpad and touchscreen gestures
 --   conf/keybinds.lua    keybinds (criticality-shell's go through criticality.lua)
 --   conf/cheatsheet.lua  the list the shell's cheatsheet card shows
 --   screens.lua          this machine's screens (settings.json's monitors.<host>)
@@ -37,7 +37,8 @@ hl.monitor({
 
 -- This machine's screens, from settings.json's `monitors.<host>` (home-manager
 -- writes them to screens.lua): each entry is an hl.monitor table, plus
--- `primary`, which only the login screen uses. With more than one screen,
+-- `primary`, which only the login screen uses, and `touch` on the screen a
+-- touchscreen is part of. With more than one screen,
 -- each gets its own group of 10 workspaces in the order listed (1-10, 11-20,
 -- ...; Super+1..0 stay within the focused group), persistent like 1-10 in
 -- conf/rules.lua and before its rules, so these keep their screen.
@@ -51,9 +52,17 @@ end
 for _, screen in ipairs(screens) do
     local rule = {}
     for k, v in pairs(screen) do
-        if k ~= "primary" then rule[k] = v end
+        if k ~= "primary" and k ~= "touch" then rule[k] = v end
     end
     hl.monitor(rule)
+    -- Touches and the pen land on their own screen: unbound, they follow
+    -- whichever screen has focus.
+    if screen.touch then
+        hl.config({ input = {
+            touchdevice = { output = screen.output },
+            tablet      = { output = screen.output },
+        } })
+    end
 end
 if #screens > 1 then
     for group, screen in ipairs(screens) do

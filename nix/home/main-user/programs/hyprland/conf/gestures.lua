@@ -1,4 +1,5 @@
--- conf/gestures.lua  —  touchpad gesture set for Hyprland 0.55+ (Lua config)
+-- conf/gestures.lua  —  touchpad gesture set for Hyprland 0.55+ (Lua config),
+-- and the touchscreen's (section 4)
 -- Loaded from hyprland.lua with require("conf.gestures")
 --
 -- External tools used: wpctl (WirePlumber), brightnessctl, playerctl, grim, slurp, wl-copy (wl-clipboard)
@@ -83,15 +84,12 @@ hl.gesture({ fingers = vars.workspaceSwipeFingers, direction = "horizontal", act
 -- specialWorkspaceIn/Out play their own directions.
 -- If any special workspace is open (e.g. sysmon after swiping sideways),
 -- close *that* one; toggling "special" by name would switch to it instead.
-hl.gesture({
-    fingers = 3,
-    direction = "up",
-    action = function()
-        local active = hl.get_active_special_workspace()
-        local target = active and (active.name:gsub("^special:", "")) or "special"
-        hl.dispatch(hl.dsp.workspace.toggle_special(target))
-    end
-})
+local function toggle_special()
+    local active = hl.get_active_special_workspace()
+    local target = active and (active.name:gsub("^special:", "")) or "special"
+    hl.dispatch(hl.dsp.workspace.toggle_special(target))
+end
+hl.gesture({ fingers = 3, direction = "up", action = toggle_special })
 
 -- 3-finger swipe left/right *while a special workspace is open*: cycle
 -- through the other special workspaces instead of the normal ones underneath.
@@ -312,30 +310,20 @@ hl.gesture({
 ---------------------------------------------------------------------------
 -- 4-finger swipe left/right: carry the active window to the next/previous
 -- workspace and follow it (matches the default "natural" swipe direction)
-hl.gesture({
-    fingers = 4,
-    direction = "left",
-    action = function()
-        hl.dispatch(hl.dsp.window.move({ workspace = "r+1", follow = true }))
+local function carry_window(step)
+    return function()
+        hl.dispatch(hl.dsp.window.move({ workspace = step, follow = true }))
     end
-})
-hl.gesture({
-    fingers = 4,
-    direction = "right",
-    action = function()
-        hl.dispatch(hl.dsp.window.move({ workspace = "r-1", follow = true }))
-    end
-})
+end
+hl.gesture({ fingers = 4, direction = "left", action = carry_window("r+1") })
+hl.gesture({ fingers = 4, direction = "right", action = carry_window("r-1") })
 
 -- 3-finger swipe down: region screenshot straight to the clipboard, nothing
 -- saved. criticality-shell's frozen shutter when it's running, else grim+slurp.
-hl.gesture({
-    fingers = 3,
-    direction = "down",
-    action = function()
-        sh([[crit-shell ipc call screenshot clip || grim -g "$(slurp)" - | wl-copy]])
-    end
-})
+local function region_screenshot()
+    sh([[crit-shell ipc call screenshot clip || grim -g "$(slurp)" - | wl-copy]])
+end
+hl.gesture({ fingers = 3, direction = "down", action = region_screenshot })
 
 ---------------------------------------------------------------------------
 -- 3. Live Lua gestures (react continuously while your fingers move)
@@ -464,7 +452,61 @@ hl.gesture({
 })
 
 ---------------------------------------------------------------------------
--- 4. Debug: uncomment to see the raw numbers your touchpad sends
+-- 4. Touchscreen
+---------------------------------------------------------------------------
+-- Hyprland has no gestures for touchscreens beyond a one-finger workspace
+-- swipe, so on hosts with one (nixos/hardware/touchscreen.nix) the
+-- touch-gestures service watches the panel and calls touch_gesture() below
+-- through `hyprctl eval`, once per gesture, when it's clear which one it is:
+--   touch_gesture("swipe", fingers, "left" | "right" | "up" | "down")   3+ fingers
+--   touch_gesture("pinch", fingers, "in" | "out")                       3+ fingers
+--   touch_gesture("edge", 1, "left" | "right" | "top" | "bottom")       one finger in from that edge
+-- Directions are as seen on screen, whichever way it's turned. The same set
+-- as the touchpad's where there is one; nothing here follows the fingers.
+-- One and two fingers are left to the apps (tap, scroll, pinch to zoom).
+local function shell(call)
+    return function() sh("crit-shell ipc call " .. call) end
+end
+
+-- left = next, right = previous, like the touchpad's swipe: the workspaces,
+-- or the special workspaces while one is open
+local function step_workspace(step)
+    return function()
+        if hl.get_active_special_workspace() then
+            cycle_special(step)
+        else
+            hl.dispatch(hl.dsp.focus({ workspace = step > 0 and "r+1" or "r-1" }))
+        end
+    end
+end
+
+local touch = {
+    ["swipe:3:left"]  = step_workspace(1),
+    ["swipe:3:right"] = step_workspace(-1),
+    ["swipe:3:up"]    = toggle_special,
+    ["swipe:3:down"]  = region_screenshot,
+    ["pinch:3:in"]    = function() hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen" })) end,
+    ["swipe:4:left"]  = carry_window("r+1"),
+    ["swipe:4:right"] = carry_window("r-1"),
+    ["pinch:4:in"]    = function() hl.dispatch(hl.dsp.window.close()) end,
+    ["pinch:4:out"]   = shell("tools toggle"),
+    -- one finger in from an edge: what lives on that side
+    ["edge:1:top"]    = shell("dashboard toggle"),
+    ["edge:1:left"]   = shell("launcher toggle"),
+    ["edge:1:right"]  = shell("notifs toggle"),
+    -- the on-screen keyboard, for when it didn't come up by itself
+    -- (`osk`: home/main-user/touchscreen)
+    ["edge:1:bottom"] = function() sh("osk toggle") end,
+}
+
+-- A global, so `hyprctl eval` finds it.
+function touch_gesture(kind, fingers, direction)
+    local action = touch[kind .. ":" .. fingers .. ":" .. direction]
+    if action then action() end
+end
+
+---------------------------------------------------------------------------
+-- 5. Debug: uncomment to see the raw numbers your touchpad sends
 --    (handy for tuning the step sizes and multipliers above)
 ---------------------------------------------------------------------------
 -- hl.gesture({ fingers = 5, direction = "pinch", action = {

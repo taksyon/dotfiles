@@ -58,6 +58,7 @@ in
     ./sounds
     ./night-light.nix
     ./keyring.nix
+    ./touchscreen
     ./programs/vscode.nix
     ./programs/neovim
     ./programs/hyprland

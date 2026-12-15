@@ -82,7 +82,7 @@ one with `sudo passwd <name>`.
 `monitors` lists each machine's screens under its host name. An entry is
 Hyprland's `hl.monitor` table as is (`output`, `mode`, `position`, `scale`,
 `vrr`, `cm`, `transform`, ...), plus `"primary": true` on the screen in front
-of you:
+of you and `"touch": true` on a touchscreen (see [Touchscreen](#touchscreen)):
 
 ```json
 "monitors": {
@@ -109,6 +109,42 @@ scaled pixels: a 3840-wide screen at scale 1.6 is 2400 wide.
 
 A host without an entry gets Hyprland's catch-all (preferred mode, placed
 automatically, scale 1) and KWin's own layout at login.
+
+### Touchscreen
+
+Marking a screen `"touch": true` in `monitors` switches on, for that host
+(`home/main-user/touchscreen`):
+
+- **The touchscreen and pen bound to that screen**, so touches don't land on
+  an external monitor that has focus.
+- **Gestures.** Hyprland has them for touchpads only, so the
+  `touch-gestures` user service reads the touchscreen and reports to
+  `touch_gesture()` in `programs/hyprland/conf/gestures.lua`, where the
+  actions are (edit that table to change them; it applies on save):
+
+  | Gesture | Does |
+  | --- | --- |
+  | 3 fingers ← → | next / previous workspace; the special workspaces while one is open |
+  | 3 fingers ↑ | toggle the scratchpad, or close the open special workspace |
+  | 3 fingers ↓ | frozen region screenshot to the clipboard |
+  | 3 fingers pinch | fullscreen |
+  | 4 fingers ← → | carry the window to the next / previous workspace |
+  | 4 fingers pinch / spread | close the window / tool rack |
+  | 1 finger in from the top, left, right edge | dashboard, launcher, event log |
+  | 1 finger in from the bottom edge | on-screen keyboard |
+
+  Directions follow the screen's rotation. One and two fingers are left to
+  the apps. The touches of a gesture still reach the window under them:
+  only the compositor could hold them back.
+- **An on-screen keyboard** (squeekboard) that opens when a text field takes
+  focus after a tap on the screen, and stays away once a hardware key is
+  pressed. Apps have to ask for it (the Wayland text-input protocol: GTK,
+  Qt 6, Firefox, foot); for those that don't (XWayland, some Electron apps)
+  swipe up from the bottom edge, or run `osk`.
+
+`touch-gestures --probe` lists the devices it uses, and
+`journalctl --user -u touch-gestures` what it found at start. Distances are
+tunable with `TOUCH_SWIPE_MM` and `TOUCH_EDGE_MM` (see `touch-gestures.py`).
 
 ### Using this flake yourself
 

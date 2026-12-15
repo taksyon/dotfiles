@@ -13,8 +13,10 @@ let
   live = liveSource;
 
   # This host's screens, from settings.json's `monitors.<host>` (each entry
-  # an hl.monitor table, plus `primary`): hyprland.lua applies them. The
-  # SDDM greeter gets the same layout (nixos/desktop/greeter-monitors.nix).
+  # an hl.monitor table, plus `primary` and `touch`): hyprland.lua applies
+  # them. The SDDM greeter gets the same layout
+  # (nixos/desktop/greeter-monitors.nix); `touch` also switches on
+  # ../../touchscreen.
   screens = settings.monitors.${host} or [ ];
 
   # The rest of the per-host monitor config (DPI for XWayland, quirks):
