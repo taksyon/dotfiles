@@ -55,7 +55,7 @@
   };
 
   # Lid: suspend-then-hibernate (the idle timeout's action, hypridle in
-  # caelestia/default.nix, and the sleep gesture's) once the lid has stayed
+  # programs/hyprland/default.nix, and the sleep gesture's) once the lid has stayed
   # closed for 1.5 s, so a sensor blip doesn't put the laptop to sleep.
   # Skipped while docked or while a handle-lid-switch inhibitor blocks, as
   # logind would. See lid-debounce.py; `journalctl -u lid-debounce` logs

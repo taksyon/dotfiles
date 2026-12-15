@@ -19,7 +19,7 @@
   # XWayland apps aren't scaled by Hyprland here (force_zero_scaling), and wine
   # ignores Xft.dpi: it reads its own DPI from the prefix, 96 by default, so the
   # launcher came out at 1/1.6 size. 154 = 96 * the panel's 1.6 scale, the same
-  # value as xftDpi in caelestia/hypr/monitors/legion7a.lua. Raise it for bigger text.
+  # value as xftDpi in programs/hyprland/monitors/legion7a.lua. Raise it for bigger text.
   programs.rsi-launcher.preCommands = ''
     wine reg add 'HKCU\Control Panel\Desktop' /v LogPixels /t REG_DWORD /d 154 /f
   '';

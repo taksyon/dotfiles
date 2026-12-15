@@ -18,7 +18,7 @@
   };
 
   home-manager.users.${settings.user.name} = {
-    # Two 32" 4K screens at Hyprland scale 1.6 (caelestia/hypr/monitors/vengeance.lua).
+    # Two 32" 4K screens at Hyprland scale 1.6 (programs/hyprland/monitors/vengeance.lua).
     # Firefox's autoscale estimate for them (1.45) came out too small, so match
     # the screens instead.
     local.firefox.devPixelsPerPx = "1.6";

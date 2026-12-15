@@ -36,8 +36,6 @@ in
     flakeDir + lib.removePrefix self p;
 
   imports = [
-    inputs.caelestia-shell.homeManagerModules.default
-
     ./git.nix
     ./packages.nix
     ./shell.nix
@@ -47,6 +45,7 @@ in
     ./keyring.nix
     ./programs/vscode.nix
     ./programs/neovim
+    ./programs/hyprland
     ./programs/caelestia
     ./programs/criticality-shell
     ./programs/zathura.nix

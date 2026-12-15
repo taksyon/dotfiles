@@ -1,9 +1,9 @@
--- ~/.config/caelestia/gestures.lua  —  touchpad gesture set for Hyprland 0.55+ (Lua config)
--- Symlinked by caelestia.nix; loaded from hypr-user.lua with require("gestures")
+-- conf/gestures.lua  —  touchpad gesture set for Hyprland 0.55+ (Lua config)
+-- Loaded from hyprland.lua with require("conf.gestures")
 --
 -- External tools used: wpctl (WirePlumber), brightnessctl, playerctl, grim, slurp, wl-copy (wl-clipboard)
 
-local vars = require("hypr-vars")
+local vars = require("conf.vars")
 
 ---------------------------------------------------------------------------
 -- Helpers
@@ -70,13 +70,17 @@ hl.config({
 -- 1. Built-in 1:1 actions (these animate with your fingers)
 ---------------------------------------------------------------------------
 
+-- 3-finger swipe left/right: switch workspace, following the fingers. (With
+-- a special workspace open, set_special_swipe below swaps it for walking
+-- the special workspaces, and back once it's closed.)
+hl.gesture({ fingers = vars.workspaceSwipeFingers, direction = "horizontal", action = "workspace" })
+
 -- 3-finger swipe up: toggle the "special" scratchpad, one-shot on release.
--- Replaces Caelestia's live `action = "special"` gesture: while tracking your
--- fingers, that one plays the *open* animation in reverse (so with the
--- "slidevert bottom" style in hypr-user.lua it dragged the workspace down
--- before closing up through the top). A plain function fires on release and
--- lets specialWorkspaceIn/Out play their own directions.
-hl.gesture({ fingers = 3, direction = "up", action = "unset" })
+-- Not the live `action = "special"` gesture: while tracking your fingers,
+-- that one plays the *open* animation in reverse (so with the "slidevert
+-- bottom" style below it dragged the workspace down before closing up
+-- through the top). A plain function fires on release and lets
+-- specialWorkspaceIn/Out play their own directions.
 -- If any special workspace is open (e.g. sysmon after swiping sideways),
 -- close *that* one; toggling "special" by name would switch to it instead.
 hl.gesture({
@@ -91,7 +95,7 @@ hl.gesture({
 
 -- 3-finger swipe left/right *while a special workspace is open*: cycle
 -- through the other special workspaces instead of the normal ones underneath.
--- Caelestia binds 3-finger horizontal to the live "workspace" swipe, and a
+-- 3-finger horizontal is the live "workspace" swipe (top of this file), and a
 -- built-in gesture can't be conditional, so swap the binding whenever a
 -- special workspace opens or closes. Swipe left = next (down the bar's
 -- list), right = previous (up).
@@ -251,7 +255,8 @@ hl.on("workspace.special_active", function(ws)
     end
     schedule_publish()
 end)
--- A config reload re-registers Caelestia's gestures; re-apply if one is open.
+-- A config reload registers the plain workspace swipe again; re-apply the
+-- special one if a special workspace is open.
 set_special_swipe(hl.get_active_special_workspace() ~= nil)
 publish_ring()
 
@@ -312,8 +317,6 @@ hl.gesture({
     end
 })
 
--- unset 3 down
-hl.gesture({ fingers = 3, direction = "down", action = "unset" })
 -- 3-finger swipe down: region screenshot straight to the clipboard, nothing
 -- saved. criticality-shell's frozen shutter when it's running, else grim+slurp.
 hl.gesture({
@@ -370,7 +373,6 @@ hl.gesture({
     }
 })
 
-hl.gesture({ fingers = 4, direction = "down", action = "unset" })
 -- 4-finger slide up/down: screen brightness dimmer
 hl.gesture({
     fingers = 4,
@@ -395,8 +397,9 @@ hl.gesture({
 -- SUPER + 3-finger pinch: "glass dial" — pinch fingers together to fade the
 -- active window see-through, spread them to make it solid again (looks great
 -- with blur on). No twist: it follows the distance between your fingers.
--- Sets the window's own opacity prop: Caelestia's `opacity ... override`
--- window rule makes every window ignore decoration.active_opacity.
+-- Sets the window's own opacity prop: the `opacity ... override` rule in
+-- conf/rules.lua
+-- makes every window ignore decoration.active_opacity.
 -- Hyprland can't report a window's opacity back, so remember what we set.
 local glass = {}         -- stable_id → opacity this dial last set
 local glass_win, glass_base, glass_s0
@@ -407,7 +410,7 @@ hl.gesture({
     action = {
         start  = function(e)
             glass_win = hl.get_active_window()
-            glass_base = glass_win and glass[glass_win.stable_id] or require("variables").windowOpacity
+            glass_base = glass_win and glass[glass_win.stable_id] or vars.windowOpacity
             glass_s0 = e and e.scale -- pinch scale starts at ~1.0, so measure from here
         end,
         update = function(e)
@@ -461,6 +464,6 @@ hl.gesture({
 --     end,
 -- } })
 
--- For cheatsheet.lua (require("gestures") returns this): the special
+-- For cheatsheet.lua (require("conf.gestures") returns this): the special
 -- workspace cycle order, so the cheatsheet shows it without its own copy.
 return { special_order = special_order }

@@ -31,7 +31,7 @@
       scrollback = {
         lines = 10000;
         # foot's default. Touchpad scroll reaches foot windows unscaled (a
-        # Hyprland rule in caelestia/hypr-user.lua), so this alone sets the
+        # Hyprland rule in programs/hyprland/conf/input.lua), so this alone sets the
         # scrollback speed; it doesn't apply to TUI apps (yazi, nvim).
         multiplier = 3.0;
       };

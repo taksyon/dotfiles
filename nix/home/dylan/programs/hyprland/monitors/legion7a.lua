@@ -1,5 +1,5 @@
 -- Lenovo Legion 7a (16AGP11): Samsung ATNA60HU02 16" OLED, 2560x1600, up to 240Hz.
--- Linked to ~/.config/caelestia/hypr-monitors.lua on this host only (caelestia.nix).
+-- Linked to ~/.config/hypr/monitors.lua on this host only (programs/hyprland).
 -- Don't force the Yoga's 2880x1800 here: it isn't a mode this panel has, so it
 -- gets rescaled (blurry + everything ~10% smaller).
 hl.monitor({
@@ -25,7 +25,7 @@ hl.config({
     },
 })
 
--- Returned values are read by hypr-user.lua
+-- Returned values are read by conf/autostart.lua
 return {
     -- DPI for XWayland apps (they scale themselves, see force_zero_scaling):
     -- 96 * scale

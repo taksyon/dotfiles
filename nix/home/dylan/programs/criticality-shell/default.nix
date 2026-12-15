@@ -18,13 +18,15 @@ in
     })
   ];
 
-  # Installed (`crit-shell` on PATH) but not started: Caelestia's
-  # shell is still the one Hyprland launches (`caelestia shell -d`). To try
-  # it, run `crit-shell` by hand; README in pkgs/criticality-shell.
+  # The desktop shell. Hyprland starts it (criticality.lua's setup, called
+  # from programs/hyprland/conf/keybinds.lua, which also binds its keys);
+  # README in pkgs/criticality-shell.
   programs.criticality-shell = {
     enable = true;
     package = pkgs.criticality-shell;
     systemd.enable = false;
+    # ~/.config/hypr/criticality.lua, for that require("criticality")
+    hyprland.enable = true;
     # settings left empty: shell.json is linked below so it hot-reloads
   };
 

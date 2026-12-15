@@ -1,16 +1,16 @@
--- ~/.config/caelestia/cheatsheet.lua  —  data for the keybind/gesture cheatsheet
--- Symlinked by caelestia.nix; loaded from hypr-user.lua with require("cheatsheet").
+-- conf/cheatsheet.lua  —  data for the keybind/gesture cheatsheet
+-- Loaded from hyprland.lua with require("conf.cheatsheet").
 --
--- On every config load this resolves the kb* variables (Caelestia's defaults
--- merged with hypr-vars.lua) to their current keys and writes the list to
--- $XDG_RUNTIME_DIR/hypr-cheatsheet.json, which the quickshell "cheatsheet"
--- widget reads. Rebinding a key in hypr-vars.lua updates the widget on its own;
--- adding a new bind or gesture means adding a line here.
+-- On every config load this resolves the kb* variables (conf/vars.lua) to
+-- their current keys and writes the list to $XDG_RUNTIME_DIR/hypr-cheatsheet.json,
+-- which criticality-shell's OPERATING PROCEDURES card reads. Rebinding a key in
+-- vars.lua updates the card on its own; adding a new bind or gesture means
+-- adding a line here.
 --
 -- Key entries: { <kb* variable name, or a literal "MOD + Key" string, or a list of either>, "description" }
 -- Gesture entries: { mods, fingers, motion, "description" }
 
-local vars = require("variables")
+local vars = require("conf.vars")
 
 local function ws(var) return vars[var] .. " + 1-0" end
 
@@ -74,14 +74,14 @@ local keybinds = {
     { "Shell", {
         { "kbLauncher",                              "App launcher (tap Super)" },
         { "kbCheatsheet",                            "This cheatsheet" },
-        { "kbShowSidebar",                           "Notification sidebar" },
-        { "kbShowPanels",                            "Show all panels" },
+        { "kbShowSidebar",                           "Notification log" },
+        { "kbShowPanels",                            "Dashboard" },
         { "kbClearNotifs",                           "Clear notifications" },
         { "kbClipboard",                             "Clipboard history" },
         { "kbClipboardDel",                          "Delete from clipboard history" },
         { "kbClipboardPasteLatest",                  "Type out latest clipboard entry" },
         { "kbEmoji",                                 "Emoji picker" },
-        { "SUPER + SHIFT + Period",                  "Symbol picker" },
+        { "kbSymbols",                               "Symbol picker" },
         { "CTRL + SUPER + SHIFT + R",                "Kill shell" },
         { "CTRL + SUPER + ALT + R",                  "Restart shell" },
     } },
@@ -113,10 +113,10 @@ local keybinds = {
     } },
 }
 
--- Mirrors gestures.lua (plus Caelestia's workspace swipe it keeps).
--- The special workspace cycle order comes from gestures.lua itself
--- (hypr-user.lua requires it first, so this just gets the loaded module).
-local ok_g, g = pcall(require, "gestures")
+-- Mirrors gestures.lua. The special workspace cycle order comes from
+-- gestures.lua itself (hyprland.lua requires it first, so this just gets the
+-- loaded module).
+local ok_g, g = pcall(require, "conf.gestures")
 local special_order = ok_g and type(g) == "table" and g.special_order or {}
 local special_labels = {}
 for i, n in ipairs(special_order) do

@@ -1,8 +1,8 @@
 # NixOS configuration
 
 One flake for all my machines: NixOS for the system, home-manager for my
-user, and Hyprland with the [Caelestia](https://github.com/caelestia-dots/shell)
-shell as the desktop.
+user, and Hyprland with [criticality-shell](https://github.com/taksyon/criticality-shell)
+(`pkgs/criticality-shell`) as the desktop.
 
 ## Hosts
 
@@ -41,7 +41,7 @@ the `settings` argument.
 | `timeZone` | `"America/New_York"` | `time.timeZone`; `timedatectl list-timezones` lists them. |
 | `locale` | `"en_US.UTF-8"` | The system language and every `LC_*` except time. |
 | `timeLocale` | `"C.UTF-8"` | `LC_TIME`. `C.UTF-8` gives a 24-hour clock; use your `locale` for its own. |
-| `consoleKeyMap` | `"us"` | The keyboard layout on the text console (`console.keyMap`). Hyprland's is in `programs/caelestia/hypr/hypr-vars.lua`. |
+| `consoleKeyMap` | `"us"` | The keyboard layout on the text console (`console.keyMap`). Hyprland's is in `programs/hyprland/conf/input.lua`. |
 
 (`_help` is only a pointer to this table; JSON has no comments.)
 
@@ -60,8 +60,8 @@ the `settings` argument.
 
 The desktop's own settings are files of their own: the shell's in
 `home/dylan/programs/criticality-shell/shell.json` (every key listed, with
-`config.md` beside it), Hyprland's binds and variables in
-`home/dylan/programs/caelestia/hypr/`. The `home/dylan` folder keeps its
+`config.md` beside it), Hyprland's in `home/dylan/programs/hyprland/`
+(apps, looks and every key in `conf/vars.lua`). The `home/dylan` folder keeps its
 name whoever the user is.
 
 ## Layout
@@ -85,7 +85,9 @@ nix/
 │   ├── default.nix      imports, plus the livePath helper (see below)
 │   ├── *.nix            git, shell, packages, theme, night light
 │   └── programs/        one module per app; app folders hold their config files
-│       ├── caelestia/   shell module, patches, colour schemes, Hyprland Lua, cheatsheet
+│       ├── hyprland/    Hyprland's Lua config (hyprland.lua, conf/, monitors/), hypridle
+│       ├── criticality-shell/   the shell's shell.json and config.md
+│       ├── caelestia/   the Caelestia CLI (GTK/Qt/terminal colours) and its colour schemes
 │       ├── neovim/      LazyVim config in nvim/
 │       ├── firefox/     userChrome.css and the autoscale helper
 │       ├── btop/
@@ -104,13 +106,16 @@ nix/
   folder there.
 - **Live configs.** Some files are symlinked into the checkout rather than
   copied into the Nix store, so edits apply without a rebuild: the
-  Caelestia/Hyprland Lua, `shell.json`, the cheatsheet widget and the
-  Neovim config. Modules do this with
+  Hyprland Lua, `shell.json` and the Neovim config. Modules do this with
   `config.lib.file.mkOutOfStoreSymlink (livePath ./file)`; `livePath`
   fails the build if the file doesn't exist. It assumes the flake is at
   `~/<dotfiles>/nix`, from `settings.json` (`flakeDir` in
   `home/dylan/default.nix`).
-- **Per-host Hyprland monitors.** `programs/caelestia/hypr/monitors/<host>.lua`,
+- **Per-host Hyprland monitors.** `programs/hyprland/monitors/<host>.lua`,
   falling back to `default.lua`.
+- **Hyprland and the shell.** The Hyprland config is ours, so it's edited
+  in place: no override files. The shell's part (its keybinds, layer
+  rules, starting it) comes with the shell as `criticality.lua`, which
+  `conf/keybinds.lua` loads with `require("criticality").setup({ keys = ... })`.
 - **Own options** live under `local.*` (`local.netmon`, `local.dashy`,
   `local.firefox`).

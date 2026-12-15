@@ -5,8 +5,8 @@
 }:
 
 # The Hyprland session: compositor, SDDM login screen, lock screen, portals
-# and the Wayland tools it needs. The config itself comes from Caelestia
-# (home/dylan/programs/caelestia).
+# and the Wayland tools it needs. The config itself is ours, in Lua
+# (home/dylan/programs/hyprland), with criticality-shell as the shell.
 {
   programs.hyprland = {
     enable = true;
@@ -91,6 +91,6 @@
     */
 
     slurp
-    playerctl # media scrubbing gesture (caelestia/gestures.lua)
+    playerctl # media scrubbing gesture (programs/hyprland/conf/gestures.lua)
   ];
 }

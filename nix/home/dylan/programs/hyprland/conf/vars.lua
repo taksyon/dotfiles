@@ -1,4 +1,8 @@
-local scheme = require("scheme.current")
+-- Your Hyprland settings in one place: apps, touchpad, looks, and every key.
+-- The rest of conf/ reads these; edit and save, and Hyprland reloads.
+-- Keys are "MODS + Key", or a list of them; "" or false binds nothing.
+
+local scheme = require("conf.colours")
 
 return {
     ------------------
@@ -14,9 +18,9 @@ return {
 
     -- Touchpad
     touchpadDisableTyping      = true,
-    -- Global factor: only Quickshell's layer surfaces (Caelestia shell,
-    -- cheatsheet) end up using it, since Qt scrolls 1:1 with what it gets.
-    -- App windows get touchpadWindowScrollFactor instead (rule in hypr-user.lua).
+    -- Global factor: only Quickshell's layer surfaces (criticality-shell)
+    -- end up using it, since Qt scrolls 1:1 with what it gets. App windows
+    -- get touchpadWindowScrollFactor instead (rule in conf/input.lua).
     touchpadScrollFactor       = 1,
     touchpadWindowScrollFactor = 0.3,
     -- foot windows (foot, and the yazi/btop ones it's launched as): foot turns
@@ -131,13 +135,11 @@ return {
     kbFileExplorer             = "SUPER + E",
     kbAudioSettings            = "CTRL + ALT + V",
 
-    -- Utilities
-    kbScreenshot               = "SUPER + SHIFT + S",
-    kbScreenshotFreeze         = "Print",
-    -- criticality-shell only: straight into its screenshot preview
-    kbScreenshotScreen         = "SUPER + Print",
-    kbScreenshotWindow         = "SUPER + SHIFT + S", -- replaces Caelestia's kbScreenshot
-    kbScreenshotRegion         = "SUPER + SHIFT + ALT + S",
+    -- Utilities (screenshots: criticality-shell's shutter, then its preview)
+    kbScreenshotFreeze         = "Print",                   -- pick a region or window
+    kbScreenshotScreen         = "SUPER + Print",           -- the focused screen
+    kbScreenshotWindow         = "SUPER + SHIFT + S",       -- the active window
+    kbScreenshotRegion         = "SUPER + SHIFT + ALT + S", -- pick, like Print
     kbRecord                   = "CTRL + ALT + R",
     kbRecordSound              = "SUPER + ALT + R",
     kbRecordRegion             = "SUPER + SHIFT + ALT + R",
@@ -155,8 +157,8 @@ return {
     kbSession                  = "CTRL + ALT + Delete",
     kbShowSidebar              = "SUPER + N",
     kbClearNotifs              = "CTRL + ALT + C",
-    kbShowPanels               = "SUPER + K",
-    kbCheatsheet               = "SUPER + Slash", -- keybind/gesture cheatsheet (hypr-user.lua)
+    kbShowPanels               = "SUPER + K",     -- the dashboard
+    kbCheatsheet               = "SUPER + Slash", -- keybind/gesture cheatsheet
     kbLock                     = "SUPER + L",
     kbRestoreLock              = "SUPER + ALT + L",
     kbSleep                    = "SUPER + SHIFT + L",
@@ -166,4 +168,33 @@ return {
     kbClipboardDel             = "SUPER + ALT + V",
     kbClipboardPasteLatest     = "CTRL + SHIFT + ALT + V",
     kbEmoji                    = "SUPER + Period",
+    kbSymbols                  = "SUPER + SHIFT + Period",
+
+    -- The special workspaces' apps (kbMusicWs and the rest): opening one
+    -- starts what isn't running and fetches stray windows there (move).
+    -- match: window fields that must contain these strings.
+    specialApps                = {
+        communication = {
+            discord  = { match = { { class = "discord" } }, command = { "discord" }, move = true },
+            whatsapp = { match = { { class = "whatsapp" } }, move = true },
+        },
+        music = {
+            spotify = {
+                match   = { { class = "Spotify" }, { initial_title = "Spotify" }, { initial_title = "Spotify Free" } },
+                command = { "spotify" },
+                move    = true,
+            },
+            feishin = { match = { { class = "feishin" } }, move = true },
+        },
+        sysmon = {
+            -- the same foot window conf/autostart.lua starts there
+            btop = {
+                match   = { { class = "btop", title = "btop", workspace = { name = "special:sysmon" } } },
+                command = { "foot", "-a", "btop", "-T", "btop", "btop" },
+            },
+        },
+        todo = {
+            todoist = { match = { { class = "todoist" } }, command = { "todoist" }, move = true },
+        },
+    },
 }

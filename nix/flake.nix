@@ -17,17 +17,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Only for the Caelestia CLI it pins (inputs.caelestia-cli), which themes
+    # GTK, Qt and terminals (home/dylan/programs/caelestia). Its shell isn't
+    # used: criticality-shell is the desktop shell.
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Caelestia's dotfiles repo: the Hyprland config the shell expects.
-    # The shell repo above doesn't ship it, so it's linked in
-    # home/dylan/programs/caelestia. Update together with caelestia-shell.
-    caelestia-dots = {
-      url = "github:caelestia-dots/caelestia";
-      flake = false;
     };
 
     # Every VS Code Marketplace / Open VSX extension as a package, for the

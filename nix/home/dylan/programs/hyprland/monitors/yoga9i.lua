@@ -1,5 +1,5 @@
 -- Lenovo Yoga 9 (Intel): 14" OLED, 2880x1800@120.
--- Linked to ~/.config/caelestia/hypr-monitors.lua on this host only (caelestia.nix).
+-- Linked to ~/.config/hypr/monitors.lua on this host only (programs/hyprland).
 hl.monitor({
     output   = "eDP-1",
     mode     = "2880x1800@120",
@@ -9,7 +9,7 @@ hl.monitor({
     cm       = "srgb",
 })
 
--- Returned values are read by hypr-user.lua
+-- Returned values are read by conf/autostart.lua
 return {
     -- DPI for XWayland apps: 96 * scale
     xftDpi = 144,
