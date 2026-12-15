@@ -171,5 +171,14 @@
     "wallpaper": {
         "enabled": true,
         "directory": "/home/dylan/Pictures/Wallpapers/"
+    },
+    "logging": {
+        "enabled": true,
+        "level": "info",
+        "debugCategories": [],
+        "maxSizeKb": 2048,
+        "keep": 3,
+        "heartbeat": 60,
+        "stallSeconds": 5
     }
 }
