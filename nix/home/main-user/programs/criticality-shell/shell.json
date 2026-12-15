@@ -170,7 +170,7 @@
     },
     "wallpaper": {
         "enabled": true,
-        "directory": "/home/dylan/Pictures/Wallpapers/"
+        "directory": ""
     },
     "logging": {
         "enabled": true,

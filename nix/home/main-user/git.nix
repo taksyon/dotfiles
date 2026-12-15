@@ -1,4 +1,4 @@
-{ settings, ... }:
+{ lib, user, ... }:
 
 {
   programs.git = {
@@ -6,8 +6,8 @@
     lfs.enable = true;
 
     settings = {
-      # settings.json
-      user = { inherit (settings.git) name email; };
+      # settings.json: the owner's "git", another user's own if given
+      user = lib.mkIf (user.git != null) { inherit (user.git) name email; };
       core.editor = "nvim";
       init.defaultBranch = "main";
       pull.rebase = true;

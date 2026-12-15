@@ -37,6 +37,7 @@ the `settings` argument.
 | `user.name` | `"dylan"` | Your login name: the user account, its home (`/home/<name>`) and the home-manager user. |
 | `user.description` | `"Dylan"` | The account's full name, shown on the login screen. |
 | `git.name`, `git.email` | `"dylan"` | Your git identity (`programs.git`). |
+| `otherUsers` | `[{ "name": "alex" }]` | Friends and family on the same machines: see [Other users](#other-users). |
 | `dotfiles` | `".dotfiles"` | Where this repo is cloned, relative to your home. Live configs are symlinked into it, and the flake must be at `<dotfiles>/nix`. |
 | `timeZone` | `"America/New_York"` | `time.timeZone`; `timedatectl list-timezones` lists them. |
 | `locale` | `"en_US.UTF-8"` | The system language and every `LC_*` except time. |
@@ -44,6 +45,36 @@ the `settings` argument.
 | `consoleKeyMap` | `"us"` | The keyboard layout on the text console (`console.keyMap`). Hyprland's is in `programs/hyprland/conf/input.lua`. |
 
 (`_help` is only a pointer to this table; JSON has no comments.)
+
+### Other users
+
+Everyone gets the same desktop: add a person to `otherUsers` and rebuild.
+
+```json
+"otherUsers": [
+  { "name": "alex", "description": "Alex" },
+  { "name": "sam", "admin": true, "git": { "name": "Sam", "email": "sam@example.com" } }
+]
+```
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `name` | (needed) | Their login name and home, `/home/<name>`. |
+| `description` | the name | Their full name, shown on the login screen. |
+| `admin` | `false` | `true` puts them in `wheel`, for sudo. |
+| `git` | none | Their git identity, `{ "name", "email" }`. |
+
+Each gets the whole home-manager config in `home/main-user` (Hyprland, the
+shell, apps, theme) as their own. What only makes sense for the owner (the
+`user` above, whose checkout this is) stays theirs: the live links into the
+checkout (everyone else gets a copy made at rebuild, so the owner's edits
+reach them on the next one), the `dots` and `aliases` shortcuts, and
+Claude's memory. For anything of a person's own, copy
+`home/other-users/example.nix` to `home/other-users/<name>.nix` (and
+`git add` it): it's imported for them alone, on top of the rest.
+
+The repo sets no passwords: after the rebuild that adds someone, give them
+one with `sudo passwd <name>`.
 
 ### Using this flake yourself
 
@@ -59,10 +90,10 @@ the `settings` argument.
 4. `sudo nixos-rebuild switch --flake ~/.dotfiles/nix#<hostname>`.
 
 The desktop's own settings are files of their own: the shell's in
-`home/dylan/programs/criticality-shell/shell.json` (every key listed, with
-`config.md` beside it), Hyprland's in `home/dylan/programs/hyprland/`
-(apps, looks and every key in `conf/vars.lua`). The `home/dylan` folder keeps its
-name whoever the user is.
+`home/main-user/programs/criticality-shell/shell.json` (every key listed, with
+`config.md` beside it), Hyprland's in `home/main-user/programs/hyprland/`
+(apps, looks and every key in `conf/vars.lua`). The `home/main-user` folder
+is the home-manager config for whoever `user.name` is; it needn't be renamed.
 
 ## Layout
 
@@ -81,8 +112,8 @@ nix/
 │   ├── services/        networking (Tailscale), i2p, netmon, Dashy dashboard
 │   ├── hardware/        fingerprint, printing, fwupd, upower
 │   └── apps/            gaming, VR, virtualisation
-├── home/dylan/          home-manager config for my user
-│   ├── default.nix      imports, plus the livePath helper (see below)
+├── home/main-user/      home-manager config for every user in settings.json
+│   ├── default.nix      imports, plus the livePath/liveSource helpers (see below)
 │   ├── *.nix            git, shell, packages, theme, night light
 │   └── programs/        one module per app; app folders hold their config files
 │       ├── hyprland/    Hyprland's Lua config (hyprland.lua, conf/, monitors/), hypridle
@@ -92,6 +123,7 @@ nix/
 │       ├── firefox/     userChrome.css and the autoscale helper
 │       ├── btop/
 │       └── vscode.nix, zathura.nix, tor-browser.nix, i2p-browser.nix
+├── home/other-users/    one user's own additions: <name>.nix (example.nix to copy)
 ├── pkgs/                overlay with my own packages (brightnessctl wrapper, sweet-cursors)
 └── scripts/             helper scripts
 ```
@@ -110,7 +142,9 @@ nix/
   `config.lib.file.mkOutOfStoreSymlink (livePath ./file)`; `livePath`
   fails the build if the file doesn't exist. It assumes the flake is at
   `~/<dotfiles>/nix`, from `settings.json` (`flakeDir` in
-  `home/dylan/default.nix`).
+  `home/main-user/default.nix`). Only the owner's are live: the same
+  modules use `liveSource ./file`, which is that link for the owner and a
+  copy in the store for [other users](#other-users).
 - **Per-host Hyprland monitors.** `programs/hyprland/monitors/<host>.lua`,
   falling back to `default.lua`.
 - **Hyprland and the shell.** The Hyprland config is ours, so it's edited

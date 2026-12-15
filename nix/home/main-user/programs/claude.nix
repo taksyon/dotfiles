@@ -2,6 +2,7 @@
   config,
   lib,
   dotfilesDir,
+  user,
   ...
 }:
 
@@ -18,7 +19,10 @@ in
   # Claude Code's memory for the dotfiles project, kept in the repo (encrypted
   # there by git-crypt, see /.gitattributes) so it follows every machine.
   # It lives outside the flake on purpose: livePath would copy the plaintext
-  # into the world-readable Nix store with every rebuild.
-  home.file.".claude/projects/${project}/memory".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/claude/memory";
+  # into the world-readable Nix store with every rebuild. The owner's alone:
+  # the checkout is in their home.
+  home.file = lib.mkIf user.owner {
+    ".claude/projects/${project}/memory".source =
+      config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/claude/memory";
+  };
 }

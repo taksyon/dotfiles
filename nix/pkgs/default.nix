@@ -19,6 +19,6 @@ final: prev: {
 
   # Status bar and lock screen after Caelestia's, in the Criticality palette
   # (Quickshell + a C++ QML plugin); its own repo, checked out here as a git
-  # submodule. Installed by home/dylan/programs/criticality-shell
+  # submodule. Installed by home/main-user/programs/criticality-shell
   criticality-shell = final.callPackage ./criticality-shell/nix/local.nix { };
 }

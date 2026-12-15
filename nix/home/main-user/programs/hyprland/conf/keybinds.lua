@@ -210,7 +210,7 @@ create_bind({ vars.kbVolumeMute, "XF86AudioMute" }, hl.dsp.exec_cmd("wpctl set-m
 create_bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), locked)
 
 -- Volume keys, with the sound theme's volume tick after each step
--- (event-sound comes from home/dylan/sounds), so it plays at the new
+-- (event-sound comes from home/main-user/sounds), so it plays at the new
 -- volume. The touchpad twist in conf/gestures.lua stays silent: it steps
 -- too often for a tick.
 local function volume(change)

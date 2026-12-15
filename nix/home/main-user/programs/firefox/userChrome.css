@@ -1,5 +1,5 @@
 /* userChrome.css — linked into every Firefox profile by
- * home/dylan/programs/firefox. Requires the pref
+ * home/main-user/programs/firefox. Requires the pref
  * toolkit.legacyUserProfileCustomizations.stylesheets = true
  * (set via policies in nixos/desktop/firefox.nix).
  *

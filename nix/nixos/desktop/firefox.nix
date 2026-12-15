@@ -4,7 +4,7 @@
   imports = [ ./renewedtab-sync ];
 
   # Default browser. The per-user side (userChrome.css, autoscale) is in
-  # home/dylan/programs/firefox.
+  # home/main-user/programs/firefox.
   programs.firefox = {
     enable = true;
     policies = {
@@ -27,7 +27,7 @@
         # set dark theme for firefox
         "browser.theme.content-theme" = 0;
         "browser.theme.toolbar-theme" = 0;
-        # load chrome/userChrome.css (see home/dylan/programs/firefox)
+        # load chrome/userChrome.css (see home/main-user/programs/firefox)
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         # don't draw tabs/window buttons in a client-side titlebar (Hyprland
         # manages windows) — removes close/max/min from the nav bar
@@ -85,7 +85,7 @@
           installation_mode = "normal_installed";
         };
         /*
-          # Criticality theme (home/dylan/programs/firefox/theme, a submodule of
+          # Criticality theme (home/main-user/programs/firefox/theme, a submodule of
           # taksyon/criticality-firefox-theme). Release Firefox only installs
           # signed add-ons: enable this once the theme is live on AMO.
           "criticality-theme@taksyon" = {

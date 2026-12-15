@@ -109,7 +109,7 @@ hl.config({
 
         -- Hyprland plays the terminal bell (e.g. zsh's Tab-completion beep)
         -- itself, and its "default" ignores the sound theme, so it always
-        -- played freedesktop's. Point it at Ocean's (home/dylan/sounds
+        -- played freedesktop's. Point it at Ocean's (home/main-user/sounds
         -- installs it on every host). "none" would mute it.
         bell_sound = "/etc/profiles/per-user/" .. (os.getenv("USER") or "") .. "/share/sounds/ocean/stereo/bell-window-system.oga",
     },

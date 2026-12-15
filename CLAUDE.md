@@ -39,7 +39,7 @@ encrypt/decrypt step.
 
 ### Setting up a machine
 
-Set up since 2026-12-13 (`.gitattributes`, `nix/home/dylan/programs/claude.nix`).
+Set up since 2026-12-13 (`.gitattributes`, `nix/home/main-user/programs/claude.nix`).
 A machine is done when
 `readlink -f ~/.claude/projects/-home-dylan--dotfiles/memory` prints
 `/home/dylan/.dotfiles/claude/memory`. If it doesn't, walk the user through:

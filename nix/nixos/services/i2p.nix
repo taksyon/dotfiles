@@ -1,7 +1,7 @@
 { ... }:
 
 # I2P router (i2pd, the C++ implementation). Browse .i2p sites with the
-# separate `i2p-browser` launcher (home/dylan/programs/i2p-browser.nix),
+# separate `i2p-browser` launcher (home/main-user/programs/i2p-browser.nix),
 # NOT Tor Browser: I2P is a different network, and pointing Tor Browser at
 # another proxy breaks its anonymity guarantees.
 #

@@ -4,7 +4,7 @@
   # inputs is an attribute set
   inputs = {
     # Copy git submodules into the flake too (pkgs/criticality-boot-theme,
-    # pkgs/criticality-shell, home/dylan/programs/firefox/theme). Nix leaves
+    # pkgs/criticality-shell, home/main-user/programs/firefox/theme). Nix leaves
     # them out by default, so they'd be empty folders.
     self.submodules = true;
 
@@ -18,7 +18,7 @@
     };
 
     # Only for the Caelestia CLI it pins (inputs.caelestia-cli), which themes
-    # GTK, Qt and terminals (home/dylan/programs/caelestia). Its shell isn't
+    # GTK, Qt and terminals (home/main-user/programs/caelestia). Its shell isn't
     # used: criticality-shell is the desktop shell.
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
@@ -26,7 +26,7 @@
     };
 
     # Every VS Code Marketplace / Open VSX extension as a package, for the
-    # ones nixpkgs' vscode-extensions doesn't have (home/dylan/programs/vscode.nix).
+    # ones nixpkgs' vscode-extensions doesn't have (home/main-user/programs/vscode.nix).
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -56,6 +56,35 @@
       # Every NixOS and home-manager module gets them as `settings`.
       settings = builtins.fromJSON (builtins.readFile ./settings.json);
 
+      # Who gets an account: settings.json's `user`, the owner (the checkout
+      # is theirs, and so are the live links into it and sudo), then each of
+      # its `otherUsers` (friends, family). Everyone's home is built from
+      # home/main-user; home/other-users/<name>.nix, if there is one, adds
+      # that person's own. NixOS and home-manager modules get the list as
+      # `people`, and each home its own entry as `user`.
+      people = [
+        (
+          settings.user
+          // {
+            owner = true;
+            admin = true;
+            inherit (settings) git;
+          }
+        )
+      ]
+      ++ map (
+        u:
+        {
+          description = u.name;
+          admin = false;
+          git = null;
+        }
+        // u
+        // {
+          owner = false;
+        }
+      ) (settings.otherUsers or [ ]);
+
       hmModule =
         { host, ... }:
         {
@@ -64,9 +93,25 @@
           home-manager.backupFileExtension = "backup";
 
           home-manager.extraSpecialArgs = {
-            inherit host inputs settings;
+            inherit
+              host
+              inputs
+              settings
+              people
+              ;
           };
-          home-manager.users.${settings.user.name} = import ./home/dylan;
+          home-manager.users = lib.listToAttrs (
+            map (user: {
+              inherit (user) name;
+              value = {
+                imports = [
+                  ./home/main-user
+                ]
+                ++ lib.optional (builtins.pathExists ./home/other-users/${user.name}.nix) ./home/other-users/${user.name}.nix;
+                _module.args.user = user;
+              };
+            }) people
+          );
         };
 
       # Each folder hosts/<name> is built as nixosConfigurations.<name> with
@@ -77,7 +122,7 @@
           inherit system;
 
           specialArgs = {
-            inherit inputs settings;
+            inherit inputs settings people;
             host = name;
           };
 

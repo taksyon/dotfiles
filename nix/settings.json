@@ -8,6 +8,7 @@
     "name": "dylan",
     "email": "dylanmyers316@gmail.com"
   },
+  "otherUsers": [],
   "dotfiles": ".dotfiles",
   "timeZone": "America/New_York",
   "locale": "en_US.UTF-8",

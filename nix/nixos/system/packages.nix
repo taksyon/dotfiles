@@ -2,7 +2,7 @@
 
 # System-wide packages: hardware, audio and system administration tools, plus
 # core utilities that root and every user should have.
-# Per-user apps, CLI and dev tools live in home/dylan/packages.nix.
+# Per-user apps, CLI and dev tools live in home/main-user/packages.nix.
 {
   environment.systemPackages = with pkgs; [
     alsa-ucm-conf

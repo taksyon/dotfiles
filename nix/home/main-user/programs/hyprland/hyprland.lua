@@ -1,6 +1,6 @@
 -- Hyprland, with criticality-shell. Lua config (Hyprland 0.57+).
 --
--- Everything here is linked from the dotfiles (nix/home/dylan/programs/
+-- Everything here is linked from the dotfiles (nix/home/main-user/programs/
 -- hyprland), so an edit applies when you save it: Hyprland reloads by
 -- itself. What lives where:
 --

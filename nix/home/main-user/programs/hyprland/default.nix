@@ -1,13 +1,14 @@
 {
   host,
-  livePath,
+  liveSource,
   config,
   pkgs,
   ...
 }:
 let
-  # Out-of-store symlink into the checkout: edits apply live, no rebuild.
-  live = path: config.lib.file.mkOutOfStoreSymlink (livePath path);
+  # The owner's link into the checkout (edits apply live, no rebuild);
+  # anyone else's copy (liveSource in home/main-user/default.nix).
+  live = liveSource;
 
   # Monitor config per host (every laptop's panel is "eDP-1"):
   # monitors/<host>.lua, or default.lua if there isn't one.

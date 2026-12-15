@@ -1,7 +1,7 @@
 {
   config,
   pkgs,
-  livePath,
+  liveSource,
   ...
 }:
 {
@@ -45,5 +45,5 @@
     ];
   };
 
-  xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink (livePath ./nvim);
+  xdg.configFile."nvim".source = liveSource ./nvim;
 }

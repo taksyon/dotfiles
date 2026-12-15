@@ -4,6 +4,7 @@
   pkgs,
   livePath,
   dotfilesDir,
+  user,
   ...
 }:
 
@@ -71,13 +72,15 @@
       nmcli = "nmcli --colors yes -p -m tabular";
       lsblk = "lsblk -o NAME,LABEL,FSTYPE,FSUSE%,SIZE,MOUNTPOINT,UUID";
 
-      aliases = "nvim ${livePath ./shell.nix}";
-
       ll = "ls -l";
       la = "ls -la";
-      dots = "nvim ${dotfilesDir}/";
       windows = "sudo strings /sys/firmware/acpi/tables/MSDM";
       #━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    }
+    # editing the dotfiles: the owner's, whose checkout it is
+    // lib.optionalAttrs user.owner {
+      aliases = "nvim ${livePath ./shell.nix}";
+      dots = "nvim ${dotfilesDir}/";
     };
   };
 
