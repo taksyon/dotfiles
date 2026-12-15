@@ -1,0 +1,53 @@
+--- a/proton/vpn/app/gtk/app.py
++++ b/proton/vpn/app/gtk/app.py
+@@ -180,8 +180,10 @@
+     @GObject.Signal(name="app-ready")
+     def app_ready(self):
+         """Signal emitted when the app is ready for interaction."""
+-        if self._start_app_minimized and self.tray_indicator:
++        if self._start_app_minimized and self.tray_indicator \
++                and not getattr(self, "_activated_before", False):
+             self.window.set_visible(False)
++        self._activated_before = True
+ 
+     @property
+     def _start_app_minimized(self) -> bool:
+--- a/proton/vpn/app/gtk/__main__.py
++++ b/proton/vpn/app/gtk/__main__.py
+@@ -32,7 +32,16 @@
+     """Runs the app."""
+     with AsyncExecutor() as executor, ExceptionHandler() as exception_handler:
+         controller = Controller.get(executor, exception_handler)
+-        sys.exit(App(controller).run(sys.argv))
++        code = App(controller).run(sys.argv)
++
++    # Leave without C-level exit handlers: OpenSSL's cleanup would race the
++    # local agent's tokio threads and segfault
++    import atexit, logging, os  # pylint: disable=import-outside-toplevel
++    atexit._run_exitfuncs()  # pylint: disable=protected-access
++    logging.shutdown()
++    sys.stdout.flush()
++    sys.stderr.flush()
++    os._exit(code)  # pylint: disable=protected-access
+ 
+ 
+ if __name__ == "__main__":
+--- a/proton/vpn/app/gtk/widgets/main/tray_icon.py
++++ b/proton/vpn/app/gtk/widgets/main/tray_icon.py
+@@ -248,8 +248,14 @@
+         # Create DBusMenu
+         self.menu = _DBusMenuService(bus, tray_icon.menu_items)
+ 
+-        # Register with watcher
+-        self._register_to_watcher()
++        # Register with the watcher now, and again whenever one appears: the
++        # tray host can start after us or restart, and a new watcher only
++        # knows the items that register with it
++        bus.watch_name_owner(SNW_BUS_NAME, self._on_watcher_owner)
++
++    def _on_watcher_owner(self, owner):
++        if owner:
++            self._register_to_watcher()
+ 
+     def _register_to_watcher(self):
+         """Register with StatusNotifierWatcher"""

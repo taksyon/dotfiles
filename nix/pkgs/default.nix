@@ -10,6 +10,10 @@ final: prev: {
   qt-qml-docs = final.callPackage ./qt-qml-docs.nix { };
   qml-tools = final.callPackage ./qml-tools.nix { };
 
+  # Proton VPN: opening it while the tray copy runs shows the window, the
+  # hand-over no longer segfaults, and the tray icon survives shell restarts
+  proton-vpn = import ./proton-vpn.nix { inherit (prev) proton-vpn; };
+
   # Boot theme for GRUB, Plymouth and SDDM; its own repo, checked out here as
   # a git submodule. One package with an output each: .plymouth
   # (nixos/roles/graphical.nix), .grub (.override { grubResolution = ...; },
