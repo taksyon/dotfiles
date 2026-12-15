@@ -218,25 +218,9 @@
         "url": "https://terminaltyper.com/"
       },
       {
-        "id": "a8557052-55a7-4220-8ea0-c70b4cf778b5",
-        "title": "",
-        "url": "https://milconnect.dmdc.osd.mil/milconnect/"
-      },
-      {
-        "id": "156c195a-6fc9-4d7e-9aa1-fdf9444c47a5",
-        "title": "",
-        "icon": "",
-        "url": "https://searchfox.org/firefox-main/source/modules/libpref/init/StaticPrefList.yaml"
-      },
-      {
         "id": "65dd3446-af66-43e3-b1f9-1b08c7f72752",
         "title": "",
         "url": "https://files.jameskr.dev/dylan/"
-      },
-      {
-        "id": "178d5b4c-ff67-475d-8a92-badbaf9512ec",
-        "title": "",
-        "url": "https://lucide.dev/"
       }
     ]
   },
