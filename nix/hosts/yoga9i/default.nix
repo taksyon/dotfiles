@@ -5,6 +5,7 @@
     ../../nixos/roles/laptop.nix
     ../../nixos/hardware/fingerprint.nix
     ./hardware-configuration.nix
+    ./audio.nix
     ./hardware.nix
   ];
 
