@@ -14,7 +14,17 @@
   services.keyd = {
     enable = true;
     keyboards.default = {
-      ids = [ "*" ];
+      # Not the laptop's extra buttons (Lenovo's side column: performance,
+      # audio profile, eye care, star). Their kernel driver reports the ones
+      # it has no name for as KEY_UNKNOWN with the scancode beside it, and
+      # keyd's virtual keyboard passes on the key but not the scancode, so
+      # they could no longer be told apart. There is no Copilot key there.
+      # (keyd's id for a device: vendor:product:hash of its name, as
+      # `keyd monitor` and the keyd journal print it.)
+      ids = [
+        "*"
+        "-0000:0000:ef47740f" # Ideapad extra buttons
+      ];
       settings.main."leftshift+leftmeta+f23" = "layer(control)";
     };
   };
