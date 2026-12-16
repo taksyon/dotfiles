@@ -35,7 +35,8 @@ let
   '';
 
   # `event-sound <id>` plays one event (power-plug, audio-volume-change...)
-  # from the theme above. Hyprland and Caelestia never play theme sounds
+  # from the theme above, unless criticality-shell is playing its own
+  # sounds instead. Hyprland and Caelestia never play theme sounds
   # themselves, so the volume keys (hypr-user.lua) and the event-sounds
   # service below call this. Looks the file up directly rather than through
   # libcanberra, which needs a GTK display and ignores the theme outside GTK.
@@ -43,6 +44,12 @@ let
     name = "event-sound";
     runtimeInputs = [ pkgs.pipewire ];
     text = ''
+      # criticality-shell has the floor (sounds.source = "shell" in its
+      # shell.json) while the one that wrote this is still running
+      floor="''${XDG_RUNTIME_DIR:-/nonexistent}/criticality-sounds"
+      if [ -r "$floor" ] && read -r who pid < "$floor" && [ "$who" = shell ] && kill -0 "$pid" 2>/dev/null; then
+        exit 0
+      fi
       for dir in ${soundThemePackage}/share/sounds/${soundTheme}/stereo \
                  ${ocean}/share/sounds/ocean/stereo; do
         if [ -e "$dir/$1.oga" ]; then
@@ -73,7 +80,8 @@ in
 
   dconf.settings."org/gnome/desktop/sound" = {
     theme-name = soundTheme;
-    event-sounds = true;
+    # event-sounds is left alone: criticality-shell turns it off while its
+    # own sounds have the floor (sounds.source)
   };
 
   # KDE Plasma's sound theme, in place of the stock freedesktop one

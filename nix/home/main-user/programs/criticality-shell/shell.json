@@ -185,6 +185,7 @@
     },
     "sounds": {
         "enabled": true,
+        "source": "shell",
         "volume": 0.5,
         "muted": [],
         "horn": 6,
@@ -214,6 +215,7 @@
         "journalPriority": 2,
         "journalMinutes": 15,
         "journalIgnore": [],
+        "chargerWatts": 0,
         "flakeLock": "~/.dotfiles/nix/flake.lock",
         "flakeInput": "nixpkgs",
         "flakeDays": 30
