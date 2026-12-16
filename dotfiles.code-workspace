@@ -7,5 +7,12 @@
             "path": "../.config/hypr",
         },
     ],
-    "settings": {},
+    "settings": {
+        // Hyprland's Lua API (the `hl` global), from the stubs it ships; for
+        // every folder here, ~/.config/hypr included. The .luarc.json files
+        // say the same for a folder opened on its own.
+        "Lua.runtime.version": "Lua 5.4",
+        "Lua.workspace.library": ["/run/current-system/sw/share/hypr/stubs"],
+        "Lua.workspace.checkThirdParty": false,
+    },
 }
