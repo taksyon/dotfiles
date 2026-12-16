@@ -9,7 +9,7 @@
         "animateCore": true,
         "ambientFps": 20,
         "transparency": 0,
-        "blur": true
+        "blur": false
     },
     "border": {
         "thickness": 8,
