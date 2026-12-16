@@ -15,6 +15,8 @@ A cut is  name: (file, from, length, peak)  and, optionally, a dict:
     repeat   (times, every): the cut that many times, `every` seconds apart
     hum      seconds: a steady hum is repeated, whole cycles at a time, to
              that length
+    bus      (seconds, level): the mains hum comes up under the cut and
+             dies away over that long, at that level against the cut's peak
 `length` None keeps it to the end.
 
 To go back to the sounds these replace:  git checkout -- criticality/
@@ -32,7 +34,6 @@ SR = 48000
 KLAXON = "882935__qvantor__nuclear-alarm.wav"            # a blast every 1.16 s, 365 Hz
 WARBLE = "56778__rene__nuclear-alarm.wav"                # a 2.5 kHz two-tone warble
 ARC = "881280__qvantor__jacobs-ladder-climbing-arc.wav"  # an arc climbing for a second, then breaking
-SURGE = "234551__electroviolence__electric-transition.wav"
 SWITCH = "778443__blondpanda__electric_switch_hit_04.wav"
 CHARGE = "483883__samsterbirdies__charge-up.ogg"         # half a second, rising
 STUN = "265247__anthonychan0__civilian-stun-gun-12-second-zap.wav"
@@ -43,7 +44,7 @@ GROUND = "156351__dayvonjersen_groundloop.wav"           # mains hum, 43 Hz and 
 CUTS = {
     # the annunciator's horn: one blast of the klaxon to each flash of the
     # lamps (1.04 s a cycle; the recording's own is 1.16 s, so its tail is cut)
-    "alarm": (KLAXON, 0.0, 1.04, 0.42, {"fade": 0.06}),
+    "alarm": (KLAXON, 0.0, 1.04, 0.28, {"fade": 0.06}),
     # the radiation monitor going up a level
     "rad-alert": (WARBLE, 0.0, 0.8, 0.30, {"fade": 0.12}),
     # LAMP TEST: every lamp on, and the hum of it
@@ -52,8 +53,9 @@ CUTS = {
     # breaker going over as it fires
     "hold-charge": (ARC, 0.0, 1.06, 0.30, {"fade": 0.03}),
     "hold-fire": (SWITCH, 0, None, 0.45),
-    # the shell coming up: a surge
-    "power-on": (SURGE, 0.40, 1.0, 0.34, {"fade": 0.35}),
+    # the shell coming up: the breaker thrown, and the bus humming as it
+    # takes the load
+    "power-on": (SWITCH, 0, None, 0.36, {"bus": (0.8, 0.45)}),
     # the charger: charging up, and the same let go
     "charger-in": (CHARGE, 0, None, 0.26),
     "charger-out": (CHARGE, 0, None, 0.24, {"reverse": True, "fade": 0.08}),
@@ -105,6 +107,17 @@ for name, (file, start, length, peak, *more) in CUTS.items():
     a, r = min(96, len(x) // 4), min(int(SR * edits.get("fade", 0.04)), len(x) // 2)
     x[:a] *= np.linspace(0, 1, a)
     x[-r:] *= np.linspace(1, 0, r)
+    if "bus" in edits:
+        seconds, level = edits["bus"]
+        g, gsr = sf.read(os.path.join(SRC, GROUND), always_2d=True)
+        h = hum(resample(g.mean(axis=1), gsr), seconds)
+        t = np.arange(len(h)) / SR
+        # up in a twentieth of a second, then falling away to nothing
+        h *= np.minimum(t / 0.05, 1) * np.exp(-t / (seconds / 4)) * np.linspace(1, 0, len(h))
+        y = np.zeros(max(len(x), len(h)))
+        y[:len(x)] = x / np.max(np.abs(x))
+        y[:len(h)] += h / np.max(np.abs(h)) * level
+        x = y
     if "repeat" in edits:
         times, every = edits["repeat"]
         y = np.zeros(int(SR * every) * (times - 1) + len(x))
