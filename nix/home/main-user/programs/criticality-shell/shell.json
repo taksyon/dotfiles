@@ -183,6 +183,14 @@
         "layout": "us",
         "preview": true
     },
+    "sounds": {
+        "enabled": true,
+        "volume": 0.5,
+        "muted": [],
+        "horn": 6,
+        "geiger": true,
+        "directory": ""
+    },
     "wallpaper": {
         "enabled": true,
         "directory": ""
