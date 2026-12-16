@@ -101,6 +101,10 @@ local keybinds = {
         { "kbRecordRegion",                          "Record region" },
         { "kbColorPicker",                           "Pick colour to clipboard" },
     } },
+    { "Screen", {
+        { "kbScreenZoomIn",                          "Scale up the screen under the pointer" },
+        { "kbScreenZoomOut",                         "Scale it down (both last until restart)" },
+    } },
     { "Media & hardware", {
         { { vars.kbMediaToggle, "XF86AudioPlay", "XF86AudioPause" }, "Play / pause" },
         { { vars.kbMediaNext, "XF86AudioNext" },     "Next track" },

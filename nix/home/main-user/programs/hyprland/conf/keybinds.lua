@@ -87,6 +87,61 @@ require("criticality").setup({
 })
 
 
+----------------
+---- Screen ----
+----------------
+-- The scale of the screen under the pointer, a step up or down. It is set
+-- on the running Hyprland only: a restart, or a reload of this config, puts
+-- back what screens.lua says. Hyprland takes only scales that divide the
+-- screen into whole logical pixels (in 1/120ths), so the steps are the
+-- valid scales at least 0.04 apart: 1.5, 1.6, 1.667, 1.8, 1.875, 2 on a
+-- 2880x1800 panel.
+
+local function zoom_screen(direction)
+    return function()
+        local mon = hl.get_monitor_at_cursor() or hl.get_active_monitor()
+        if not mon then return end
+        local now = math.floor(mon.scale * 120 + 0.5)
+        local to
+        for k = now + direction, direction > 0 and 360 or 60, direction do
+            if (mon.width * 120) % k == 0 and (mon.height * 120) % k == 0
+                and math.abs(k - now) >= 5 then
+                to = k
+                break
+            end
+        end
+        if not to then return end
+
+        -- its own rule, so mode, position and the rest stay as configured
+        local rule
+        local ok, screens = pcall(require, "screens")
+        for _, screen in ipairs(ok and type(screens) == "table" and screens or {}) do
+            if screen.output == mon.name then
+                rule = {}
+                for key, value in pairs(screen) do
+                    if key ~= "primary" and key ~= "touch" then rule[key] = value end
+                end
+            end
+        end
+        rule = rule or {
+            output   = mon.name,
+            mode     = string.format("%dx%d@%.3f", mon.width, mon.height, mon.refresh_rate),
+            position = string.format("%dx%d", mon.x, mon.y),
+        }
+        rule.scale = to / 120
+        hl.monitor(rule)
+        hl.notification.create({
+            text    = string.format("%s scale %.3g", mon.name, to / 120),
+            timeout = 1500,
+            icon    = 1,
+        })
+    end
+end
+
+create_bind(vars.kbScreenZoomIn, zoom_screen(1))
+create_bind(vars.kbScreenZoomOut, zoom_screen(-1))
+
+
 --------------------
 ---- Workspaces ----
 --------------------

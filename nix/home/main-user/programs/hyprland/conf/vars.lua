@@ -145,10 +145,15 @@ return {
     kbRecordRegion             = "SUPER + SHIFT + ALT + R",
     kbColorPicker              = "SUPER + SHIFT + C",
 
+    -- The scale of the screen under the pointer, a step at a time. Until
+    -- Hyprland restarts or reloads its config: nothing is written down.
+    kbScreenZoomIn             = "CTRL + SUPER + Equal",
+    kbScreenZoomOut            = "CTRL + SUPER + Minus",
+
     -- Media
     kbMediaToggle              = "CTRL + SUPER + Space",
-    kbMediaNext                = "CTRL + SUPER + Equal",
-    kbMediaPrev                = "CTRL + SUPER + Minus",
+    kbMediaNext                = "CTRL + SUPER + bracketright",
+    kbMediaPrev                = "CTRL + SUPER + bracketleft",
     kbMediaStop                = "CTRL + SUPER + Backspace",
     kbVolumeMute               = "SUPER + SHIFT + M",
 
