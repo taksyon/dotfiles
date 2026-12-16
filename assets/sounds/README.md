@@ -1,16 +1,19 @@
 # Sounds
 
 `criticality/` holds the sounds criticality-shell plays in place of its own
-(`sounds.directory` in `shell.json` points here). They are cut from the
-files under `wav_industrial/` and `wav_cyber/` by `pick-criticality.py`,
-which has the table of what stands in for what; only the source files that
-table uses are kept. The charger's two (`charger-in`, `charger-out`) are
-not cut from a file: the script makes them, a stepped digital tone up or
-down.
+(`sounds.directory` in `shell.json` points here). They were cut from the
+sound packs listed below by `pick-criticality.py`, which has the table of
+what stands in for what. The packs themselves are no longer kept here; to
+cut the sounds again, put them back first:
+
+    git checkout 676c735 -- assets/sounds/wav_industrial assets/sounds/wav_cyber
+
+The charger's two (`charger-in`, `charger-out`) are not cut from a file:
+the script makes them, a stepped digital tone up or down.
 
 ## Sources
 
-| Files | From | Licence |
+| Was at | From | Licence |
 |---|---|---|
 | `wav_industrial/100-CC0-wood-metal-SFX/` | "100 CC0 wood & metal SFX" | CC0 |
 | `wav_cyber/packsmithy-sfx-sampler/` | Packsmithy SFX sampler | CC BY 4.0. Credit: Packsmithy (packsmithy.com) |

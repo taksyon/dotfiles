@@ -38,6 +38,9 @@ K = "../wav_cyber/packsmithy-sfx-sampler/packsmithy-sfx-sampler/"
 U = "../wav_cyber/UI_button_sfx_stereo/UI_button"
 G = "../wav_cyber/ui_sci-fi_sfxs_confirm_pack_vol_1/UI Sci-Fi SFXs Confirm Pack Vol 1/PM_SD_UI_MAGIC_CONFIRM_"
 
+if not os.path.isdir(SRC) or not os.path.isdir(os.path.join(HERE, "wav_cyber")):
+    raise SystemExit("the source packs (wav_industrial/, wav_cyber/) aren't here: see README.md for how to put them back")
+
 PICKS = {
     # keys and detents
     "key-down": ("typewriter.wav", 0, None, 0.22),
