@@ -8,7 +8,7 @@
         "animationSpeed": 1,
         "animateCore": true,
         "ambientFps": 20,
-        "transparency": 0.1,
+        "transparency": 0,
         "blur": true
     },
     "border": {
@@ -120,8 +120,8 @@
         "enabled": true,
         "beforeSleep": true,
         "pamService": "",
-    "fingerprint": true,
-    "fingerprintPamService": "criticality-fingerprint",
+        "fingerprint": true,
+        "fingerprintPamService": "criticality-fingerprint",
         "avatar": "",
         "consoleScreen": ""
     },
