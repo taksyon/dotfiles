@@ -36,7 +36,9 @@ in
   # build shows without Ctrl+Super+Alt+R. Activation runs outside the session
   # (home-manager-<user>.service), so the restart is handed to Hyprland, which
   # starts the shell as it does at login; nothing happens at boot, on a
-  # console, or when the shell on screen is already this build. A locked
+  # console, or when the shell on screen is already this build. The
+  # package's crit-shell-restart keeps the old shell's picture on screen
+  # until the new one is drawn, and raises a toast when it is. A locked
   # screen is locked again once the new shell is up (as restoreLock does).
   home.activation.restartCriticalityShell = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     (
@@ -52,11 +54,10 @@ in
       if [ "$("/proc/$pid/exe" ipc -p "$old" call lock isLocked 2>/dev/null)" = true ]; then
         relock="; sleep 2; $new/bin/crit-shell ipc call lock lock"
       fi
-      stop="pkill -f '[q]uickshell.*/share/criticality-shell'; i=0; while pgrep -f '[q]uickshell.*/share/criticality-shell' >/dev/null && [ \$i -lt 30 ]; do sleep 0.1; i=\$((i+1)); done"
       for sock in "$XDG_RUNTIME_DIR"/hypr/*/.socket.sock; do
         [ -S "$sock" ] || continue
         sig=$(basename "$(dirname "$sock")")
-        if run "$hyprctl" -i "$sig" eval "hl.exec_cmd([==[$stop; $new/bin/crit-shell -d$relock]==])" >/dev/null; then
+        if run "$hyprctl" -i "$sig" eval "hl.exec_cmd([==[$new/bin/crit-shell-restart $new/bin/crit-shell -d$relock]==])" >/dev/null; then
           verboseEcho "criticality-shell: restarted on $sig"
           break
         fi
