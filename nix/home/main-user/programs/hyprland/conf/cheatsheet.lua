@@ -70,6 +70,8 @@ local keybinds = {
         { "kbEditor",                                "Editor (" .. vars.editor .. ")" },
         { "kbFileExplorer",                          "Files (" .. vars.fileExplorer .. ")" },
         { "kbAudioSettings",                         "Audio settings (" .. vars.audioSettings .. ")" },
+        { "kbStarApp",                               "Star key (" .. tostring(vars.starApp) .. ")" },
+        { "kbFavorites",                             "Favourites / bookmarks in the active window" },
     } },
     { "Shell", {
         { "kbLauncher",                              "App launcher (tap Super)" },
@@ -114,6 +116,17 @@ local keybinds = {
         { "XF86AudioMicMute",                        "Mute microphone" },
         { { "XF86AudioRaiseVolume", "XF86AudioLowerVolume" }, "Volume ±" .. vars.volumeStep .. "%" },
         { { "XF86MonBrightnessUp", "XF86MonBrightnessDown" }, "Brightness" },
+        { "kbNightLight",                            "Night light off / on" },
+    } },
+    { "Mode layer", {
+        { "kbModeLayer",                             "Lock the layer on; again, or Esc, lets go" },
+        { "Arrows / H J K L",                        "Focus window in direction" },
+        { "SHIFT + Arrows / H J K L",                "Move window in direction" },
+        { "CTRL + Arrows / H J K L",                 "Resize window" },
+        { "1-0",                                     "Go to workspace 1–10" },
+        { "SHIFT + 1-0",                             "Move window to workspace 1–10" },
+        { "Page_Up / Page_Down",                     "Previous / next workspace" },
+        { "F / M / Space / C / Q",                   "Fullscreen, maximise, float, centre, close" },
     } },
 }
 

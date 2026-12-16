@@ -15,6 +15,17 @@ return {
     editor                     = "code",
     fileExplorer               = "thunar",
     audioSettings              = "pavucontrol",
+    -- What the star key at the bottom of the Yoga's side column starts
+    -- (kbStarApp): any command
+    starApp                    = "foot",
+    -- What the star key by Insert presses in the active window (kbFavorites).
+    -- No shortcut means "favourites" everywhere: this one opens the
+    -- bookmarks in Firefox and the Chromium browsers. favoritesByClass
+    -- overrides it for windows whose class contains the name.
+    favoritesShortcut          = { mods = "CTRL SHIFT", key = "O" },
+    favoritesByClass           = {
+        thunar = { mods = "CTRL", key = "B" }, -- the shortcuts side pane
+    },
 
     -- Touchpad
     touchpadDisableTyping      = true,
@@ -133,7 +144,9 @@ return {
     kbBrowser                  = "SUPER + W",
     kbEditor                   = "SUPER + C",
     kbFileExplorer             = "SUPER + E",
-    kbAudioSettings            = "CTRL + ALT + V",
+    kbAudioSettings            = { "CTRL + ALT + V", "XF86Launch2" }, -- and the speaker-with-a-gear key
+    kbStarApp                  = "XF86Launch1",   -- the star at the bottom of the side column (starApp)
+    kbFavorites                = "XF86Favorites", -- the star by Insert (favoritesShortcut)
 
     -- Utilities (screenshots: criticality-shell's shutter, then its preview)
     kbScreenshotFreeze         = "Print",                   -- pick a region or window
@@ -168,6 +181,14 @@ return {
     kbLock                     = "SUPER + L",
     kbRestoreLock              = "SUPER + ALT + L",
     kbSleep                    = "SUPER + SHIFT + L",
+    kbNightLight               = "XF86Launch3",   -- the eye key: the blue-light filter (gammastep) off / on
+
+    -- The mode layer: this key locks it on, and the same key or Escape lets
+    -- go (the bar shows a lamp meanwhile). While it is on, plain keys move
+    -- around without Super; conf/keybinds.lua has the list. "code:248" is
+    -- the Yoga's Fn+F9 "mode" key, which the kernel has no name for.
+    kbModeLayer                = "code:248",
+    modeLayerName              = "MODE",
 
     -- Clipboard (the shell's history; Shift+Delete there erases) and emoji picker
     kbClipboard                = "SUPER + V",

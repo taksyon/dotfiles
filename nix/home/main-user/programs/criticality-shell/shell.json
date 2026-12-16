@@ -53,6 +53,7 @@
             "audio": true,
             "microphone": true,
             "kbLayout": false,
+            "submap": true,
             "network": true,
             "bluetooth": true,
             "battery": true,
@@ -172,12 +173,14 @@
         "charger": true,
         "audioDevice": true,
         "silence": true,
-        "keepAwake": true
+        "keepAwake": true,
+        "powerProfile": true
     },
     "battery": {
         "warnLevels": [20, 10, 5],
         "criticalLevel": 3,
-        "criticalAction": "hibernate"
+        "criticalAction": "hibernate",
+        "followPlatformProfile": true
     },
     "emoji": {
         "type": true,
@@ -185,7 +188,8 @@
     },
     "tools": {
         "enabled": true,
-        "paste": true
+        "paste": true,
+        "keyNames": { "248": "MODE" }
     },
     "osk": {
         "enabled": true,

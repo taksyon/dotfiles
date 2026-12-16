@@ -271,6 +271,23 @@ create_bind(vars.kbBrowser, hl.dsp.exec_cmd(vars.browser))
 create_bind(vars.kbEditor, hl.dsp.exec_cmd(vars.editor))
 create_bind(vars.kbFileExplorer, hl.dsp.exec_cmd(vars.fileExplorer))
 create_bind(vars.kbAudioSettings, hl.dsp.exec_cmd(vars.audioSettings))
+if valid_keybind(vars.starApp) then
+    create_bind(vars.kbStarApp, hl.dsp.exec_cmd(vars.starApp))
+end
+
+-- The favourites key: a shortcut pressed in the active window, since apps
+-- don't act on the key itself (vars.favoritesShortcut, favoritesByClass)
+create_bind(vars.kbFavorites, function()
+    local win = hl.get_active_window()
+    local class = win and tostring(win.class or ""):lower() or ""
+    local shortcut = vars.favoritesShortcut
+    for name, s in pairs(vars.favoritesByClass or {}) do
+        if class:find(name:lower(), 1, true) then shortcut = s end
+    end
+    if win and shortcut and shortcut.key then
+        hl.dispatch(hl.dsp.send_shortcut({ mods = shortcut.mods or "", key = shortcut.key }))
+    end
+end)
 
 
 -------------------
@@ -310,6 +327,65 @@ local function volume(change)
 end
 create_bind("XF86AudioRaiseVolume", volume("+"), locked_repeating)
 create_bind("XF86AudioLowerVolume", volume("-"), locked_repeating)
+
+-- The blue-light filter (home/main-user/night-light.nix) off, or back on
+create_bind(vars.kbNightLight, hl.dsp.exec_cmd(
+    "if systemctl --user -q is-active gammastep; then systemctl --user stop gammastep; "
+    .. "crit-shell ipc call toast post 'Night light' 'Off until switched back on' wb_sunny info; "
+    .. "else systemctl --user start gammastep; "
+    .. "crit-shell ipc call toast post 'Night light' 'Following the sun' nightlight ok; fi"
+))
+
+
+--------------------
+---- Mode layer ----
+--------------------
+-- A layer that locks on (vars.kbModeLayer): while it is, these keys act
+-- without Super and every other key types as usual. The same key or Escape
+-- lets go. The shell's bar lights a lamp with the layer's name meanwhile.
+--   arrows / H J K L      focus that way      + SHIFT  move the window
+--                                             + CTRL   resize it
+--   1-0                   workspace           + SHIFT  take the window there
+--   Page_Up / Page_Down   previous / next workspace
+--   F fullscreen, M maximise, Space float, C centre, Q close
+
+if #keys(vars.kbModeLayer) > 0 then
+    local layer = vars.modeLayerName or "MODE"
+    local leave = hl.dsp.submap("reset")
+
+    hl.define_submap(layer, function()
+        create_bind({ vars.kbModeLayer, "Escape" }, leave)
+
+        local ways = {
+            left  = { "Left", "H", -10, 0 },
+            down  = { "Down", "J", 0, 10 },
+            up    = { "Up", "K", 0, -10 },
+            right = { "Right", "L", 10, 0 },
+        }
+        for dir, way in pairs(ways) do
+            for i = 1, 2 do
+                create_bind(way[i], hl.dsp.focus({ direction = dir }), repeating)
+                create_bind("SHIFT + " .. way[i], hl.dsp.window.move({ direction = dir }))
+                create_bind("CTRL + " .. way[i], fn.resize_active_window(way[3], way[4]), repeating)
+            end
+        end
+
+        for i = 1, 10 do
+            create_bind(tostring(i % 10), fn.wsaction("focus", "", i))
+            create_bind("SHIFT + " .. (i % 10), fn.wsaction("move", "", i))
+        end
+        create_bind("Page_Up", hl.dsp.focus({ workspace = "-1" }), repeating)
+        create_bind("Page_Down", hl.dsp.focus({ workspace = "+1" }), repeating)
+
+        create_bind("F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+        create_bind("M", hl.dsp.window.fullscreen({ mode = "maximized" }))
+        create_bind("Space", hl.dsp.window.float())
+        create_bind("C", hl.dsp.window.center())
+        create_bind("Q", hl.dsp.window.close())
+    end)
+
+    create_bind(vars.kbModeLayer, hl.dsp.submap(layer))
+end
 
 
 -----------------
