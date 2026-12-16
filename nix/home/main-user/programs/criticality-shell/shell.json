@@ -203,8 +203,7 @@
         "enabled": true,
         "source": "shell",
         "volume": 0.5,
-        "muted": [],
-        "hoverDwell": 180,
+        "muted": ["tray-in"],
         "horn": 6,
         "geiger": true,
         "directory": "~/.dotfiles/assets/sounds/criticality"
