@@ -51,7 +51,7 @@ def noise(seconds):
 def env(n, attack, release):
     """rise over `attack` s, fall over `release` s at the end"""
     e = np.ones(n)
-    a, r = min(int(SR * attack), n // 2), min(int(SR * release), n // 2)
+    a, r = min(int(SR * attack), n), min(int(SR * release), n)
     if a:
         e[:a] = np.linspace(0, 1, a)
     if r:
