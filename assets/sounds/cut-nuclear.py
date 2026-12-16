@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Cut the recordings in nuclear-power-plant/ into shell sounds in
+criticality/: the horn, the radiation alert, the hold buttons, power-on,
+the charger, USB, a refused password and the lamp test.
+
+    nix shell --impure --expr 'with import <nixpkgs> {}; python3.withPackages (p: [p.numpy p.soundfile])' -c python3 cut-nuclear.py
+
+Run it after cut-ui.py: it takes over the horn and the charger's two from
+that one. (The panels', trays' and dashboard's sounds are cut-machine.py's
+and the older picks, and are left alone.)
+
+A cut is  name: (file, from, length, peak)  and, optionally, a dict:
+    fade     seconds of fade-out at the end (default 0.04)
+    reverse  played backwards
+    repeat   (times, every): the cut that many times, `every` seconds apart
+    hum      seconds: a steady hum is repeated, whole cycles at a time, to
+             that length
+`length` None keeps it to the end.
+
+To go back to the sounds these replace:  git checkout -- criticality/
+"""
+import os
+import wave
+import numpy as np
+import soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "nuclear-power-plant")
+OUT = os.path.join(HERE, "criticality")
+SR = 48000
+
+KLAXON = "882935__qvantor__nuclear-alarm.wav"            # a blast every 1.16 s, 365 Hz
+WARBLE = "56778__rene__nuclear-alarm.wav"                # a 2.5 kHz two-tone warble
+ARC = "881280__qvantor__jacobs-ladder-climbing-arc.wav"  # an arc climbing for a second, then breaking
+SURGE = "234551__electroviolence__electric-transition.wav"
+SWITCH = "778443__blondpanda__electric_switch_hit_04.wav"
+CHARGE = "483883__samsterbirdies__charge-up.ogg"         # half a second, rising
+STUN = "265247__anthonychan0__civilian-stun-gun-12-second-zap.wav"
+SPARK = "341666__jeremysykes__electricity00.wav"
+CRACKLE = "582631__ironcross32__long-crackle-04.wav"
+GROUND = "156351__dayvonjersen_groundloop.wav"           # mains hum, 43 Hz and its harmonics
+
+CUTS = {
+    # the annunciator's horn: one blast of the klaxon to each flash of the
+    # lamps (1.04 s a cycle; the recording's own is 1.16 s, so its tail is cut)
+    "alarm": (KLAXON, 0.0, 1.04, 0.42, {"fade": 0.06}),
+    # the radiation monitor going up a level
+    "rad-alert": (WARBLE, 0.0, 0.8, 0.30, {"fade": 0.12}),
+    # LAMP TEST: every lamp on, and the hum of it
+    "lamp-test": (GROUND, 0, None, 0.30, {"hum": 2.6, "fade": 0.25}),
+    # hold buttons: an arc climbing for the second the hold takes, and the
+    # breaker going over as it fires
+    "hold-charge": (ARC, 0.0, 1.06, 0.30, {"fade": 0.03}),
+    "hold-fire": (SWITCH, 0, None, 0.45),
+    # the shell coming up: a surge
+    "power-on": (SURGE, 0.40, 1.0, 0.34, {"fade": 0.35}),
+    # the charger: charging up, and the same let go
+    "charger-in": (CHARGE, 0, None, 0.26),
+    "charger-out": (CHARGE, 0, None, 0.24, {"reverse": True, "fade": 0.08}),
+    # USB: a spark going in, a crackle coming out
+    "usb-in": (SPARK, 0.0, 0.30, 0.26, {"fade": 0.12}),
+    "usb-out": (CRACKLE, 0.16, 0.30, 0.24, {"fade": 0.12}),
+    # a refused password: a zap; three for the lockout
+    "auth-fail": (STUN, 0.27, 0.24, 0.24, {"fade": 0.03}),
+    "lockout": (STUN, 0.27, 0.20, 0.24, {"fade": 0.03, "repeat": (3, 0.26)}),
+}
+
+
+def resample(x, sr):
+    if sr == SR:
+        return x
+    m = int(round(len(x) * SR / sr))
+    spec = np.fft.rfft(x)
+    out = np.zeros(m // 2 + 1, dtype=complex)
+    k = min(len(spec), len(out))
+    out[:k] = spec[:k]
+    return np.fft.irfft(out, m) * m / len(x)
+
+
+def hum(x, seconds):
+    """whole cycles of a steady hum, end to end, with no seam"""
+    lo, hi = SR // 70, SR // 35
+    best = max(range(lo, hi), key=lambda lag: np.dot(x[:-lag], x[lag:]) / (len(x) - lag))
+    cycles = len(x) // best - 1
+    start = best // 2
+    # begin and end on the same upward zero crossing
+    while not (x[start] <= 0 < x[start + 1]):
+        start += 1
+    piece = x[start:start + cycles * best]
+    return np.tile(piece, int(SR * seconds) // len(piece) + 1)[:int(SR * seconds)]
+
+
+for name, (file, start, length, peak, *more) in CUTS.items():
+    edits = more[0] if more else {}
+    x, sr = sf.read(os.path.join(SRC, file), always_2d=True)
+    x = x.mean(axis=1)[int(start * sr):int((start + length) * sr) if length else None]
+    x = resample(x, sr)
+    if "hum" in edits:
+        x = hum(x, edits["hum"])
+    elif length is None:
+        loud = np.nonzero(np.abs(x) > np.max(np.abs(x)) * 0.01)[0]
+        x = x[max(0, loud[0] - 48):loud[-1] + 1]
+    if edits.get("reverse"):
+        x = x[::-1].copy()
+    a, r = min(96, len(x) // 4), min(int(SR * edits.get("fade", 0.04)), len(x) // 2)
+    x[:a] *= np.linspace(0, 1, a)
+    x[-r:] *= np.linspace(1, 0, r)
+    if "repeat" in edits:
+        times, every = edits["repeat"]
+        y = np.zeros(int(SR * every) * (times - 1) + len(x))
+        for i in range(times):
+            y[int(SR * every) * i:int(SR * every) * i + len(x)] += x
+        x = y
+    x = x / np.max(np.abs(x)) * peak
+    with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(np.round(x * 32767).astype("<i2").tobytes())
+    print(f"{name:12s} {len(x) / SR:.2f} s  <- {file}")

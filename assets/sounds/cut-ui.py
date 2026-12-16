@@ -29,8 +29,6 @@ CANCEL = "784484__quienley__cancelation-sound-user-interface.wav"               
 HT_CANCEL = "419494__plasterbrain__high-tech-ui-cancel.flac"                            # mid, up and back down
 UNDO = "843083__hotpin7__ui-undo-sound-effect.wav"                                      # short, falling
 BEEP_UP = "388046__paep3nguin__beep_up.wav"                                             # two rising notes
-UPGRADE = "729216__techspiredminds__upgradeselect-ui.wav"                               # a firm 525 Hz beep
-MAXMIN = "211991__qubodup__max-min-gui.flac"                                            # a swell, then its reverse
 BUZZ = "UI_2.wav"                                                                       # a low half-second buzz
 R1 = "UI_1_credit-Rescopic-Sound.mp3"
 R2 = "UI_2-credit-Rescopic-Sound.mp3"                                                   # three quick pulses
@@ -49,11 +47,8 @@ CUTS = {
     "advisory": (BEEP_UP, 0, None, 0.34),
     "ack": (R1, 0, 0.22, 0.30),
     "reset": (R4, 0, 0.26, 0.30),
-    # its horn: two firm beeps on each flash of the lamps (1.04 s a cycle)
-    "alarm": (UPGRADE, 0, 0.2, 0.42, {"repeat": (2, 0.26), "pad": 1.04}),
+    # (its horn is cut-nuclear.py's, and so are the charger's two)
     # the battery
-    "charger-in": (MAXMIN, 0.62, 0.68, 0.24),
-    "charger-out": (MAXMIN, 2.22, 0.62, 0.24),
     "battery-low": (R2, 0, None, 0.30),
     "battery-critical": (BUZZ, 0, None, 0.42, {"repeat": (2, 0.6)}),
 }
