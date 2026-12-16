@@ -221,4 +221,57 @@ function M.toggle(special)
     end
 end
 
+-- Where screens go once one of them has changed size (the screen-scale
+-- keys): `screens` is a list of { name, x, y, w, h } in logical pixels as
+-- they lie now, `sizes` maps a name to its new { w, h }. Screens that
+-- touch stay touching on the same side, and each is centred on the edge it
+-- shares, so the stretch the pointer can cross is the whole side of the
+-- smaller one. The largest screen stays where it is and the rest are laid
+-- out from it. Returns name -> { x, y }; a screen touching nothing keeps
+-- its place.
+function M.arrange_screens(screens, sizes)
+    local size, by_name, anchor = {}, {}, nil
+    for _, s in ipairs(screens) do
+        size[s.name] = sizes[s.name] or { w = s.w, h = s.h }
+        by_name[s.name] = s
+        local area = size[s.name].w * size[s.name].h
+        if not anchor or area > size[anchor].w * size[anchor].h then anchor = s.name end
+    end
+    if not anchor then return {} end
+
+    local function overlap(a0, a1, b0, b1) return math.min(a1, b1) - math.max(a0, b0) > 0 end
+    -- the side of `a` that `b` lies against, as they are now
+    local function side(a, b)
+        if math.abs(a.x + a.w - b.x) <= 2 and overlap(a.y, a.y + a.h, b.y, b.y + b.h) then return "right" end
+        if math.abs(b.x + b.w - a.x) <= 2 and overlap(a.y, a.y + a.h, b.y, b.y + b.h) then return "left" end
+        if math.abs(a.y + a.h - b.y) <= 2 and overlap(a.x, a.x + a.w, b.x, b.x + b.w) then return "below" end
+        if math.abs(b.y + b.h - a.y) <= 2 and overlap(a.x, a.x + a.w, b.x, b.x + b.w) then return "above" end
+    end
+
+    local at = { [anchor] = { x = by_name[anchor].x, y = by_name[anchor].y } }
+    local queue = { anchor }
+    while #queue > 0 do
+        local a = table.remove(queue, 1)
+        local sa, pa = size[a], at[a]
+        for _, s in ipairs(screens) do
+            local b = s.name
+            local where = not at[b] and side(by_name[a], s)
+            if where then
+                local sb = size[b]
+                local centre_x = pa.x + math.floor((sa.w - sb.w) / 2 + 0.5)
+                local centre_y = pa.y + math.floor((sa.h - sb.h) / 2 + 0.5)
+                if where == "right" then at[b] = { x = pa.x + sa.w, y = centre_y }
+                elseif where == "left" then at[b] = { x = pa.x - sb.w, y = centre_y }
+                elseif where == "below" then at[b] = { x = centre_x, y = pa.y + sa.h }
+                else at[b] = { x = centre_x, y = pa.y - sb.h } end
+                queue[#queue + 1] = b
+            end
+        end
+    end
+    for _, s in ipairs(screens) do
+        at[s.name] = at[s.name] or { x = s.x, y = s.y }
+    end
+    return at
+end
+
 return M

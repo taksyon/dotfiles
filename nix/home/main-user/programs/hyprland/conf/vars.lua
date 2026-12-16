@@ -152,8 +152,8 @@ return {
 
     -- Media
     kbMediaToggle              = "CTRL + SUPER + Space",
-    kbMediaNext                = "CTRL + SUPER + bracketright",
-    kbMediaPrev                = "CTRL + SUPER + bracketleft",
+    kbMediaNext                = "CTRL + SUPER + SHIFT + Period", -- >
+    kbMediaPrev                = "CTRL + SUPER + SHIFT + Comma",  -- <
     kbMediaStop                = "CTRL + SUPER + Backspace",
     kbVolumeMute               = "SUPER + SHIFT + M",
 

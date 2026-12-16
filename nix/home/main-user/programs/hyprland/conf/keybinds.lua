@@ -97,6 +97,36 @@ require("criticality").setup({
 -- valid scales at least 0.04 apart: 1.5, 1.6, 1.667, 1.8, 1.875, 2 on a
 -- 2880x1800 panel.
 
+-- With more than one screen, a new scale changes where they meet: the
+-- screens are laid out again so those that touched still do, each centred
+-- on the side it shares (fn.arrange_screens), the largest staying put.
+
+-- The rule that sets `mon` as it is configured (screens.lua), or one made
+-- from how it runs now
+local function screen_rule(mon)
+    local ok, screens = pcall(require, "screens")
+    for _, screen in ipairs(ok and type(screens) == "table" and screens or {}) do
+        if screen.output == mon.name then
+            local rule = {}
+            for key, value in pairs(screen) do
+                if key ~= "primary" and key ~= "touch" then rule[key] = value end
+            end
+            return rule
+        end
+    end
+    return {
+        output = mon.name,
+        mode   = string.format("%dx%d@%.3f", mon.width, mon.height, mon.refresh_rate),
+    }
+end
+
+-- A screen's size in logical pixels at `scale`
+local function logical(mon, scale)
+    local w, h = mon.width / scale, mon.height / scale
+    if mon.transform % 2 == 1 then w, h = h, w end
+    return { w = math.floor(w + 0.5), h = math.floor(h + 0.5) }
+end
+
 local function zoom_screen(direction)
     return function()
         local mon = hl.get_monitor_at_cursor() or hl.get_active_monitor()
@@ -112,24 +142,28 @@ local function zoom_screen(direction)
         end
         if not to then return end
 
-        -- its own rule, so mode, position and the rest stay as configured
-        local rule
-        local ok, screens = pcall(require, "screens")
-        for _, screen in ipairs(ok and type(screens) == "table" and screens or {}) do
-            if screen.output == mon.name then
-                rule = {}
-                for key, value in pairs(screen) do
-                    if key ~= "primary" and key ~= "touch" then rule[key] = value end
-                end
+        local live, all = {}, {}
+        for _, m in ipairs(hl.get_monitors()) do
+            if m.enabled ~= false and not m.is_mirror then
+                local size = logical(m, m.scale)
+                all[#all + 1] = { name = m.name, x = m.x, y = m.y, w = size.w, h = size.h }
+                live[m.name] = m
             end
         end
-        rule = rule or {
-            output   = mon.name,
-            mode     = string.format("%dx%d@%.3f", mon.width, mon.height, mon.refresh_rate),
-            position = string.format("%dx%d", mon.x, mon.y),
-        }
-        rule.scale = to / 120
-        hl.monitor(rule)
+        local at = #all > 1 and fn.arrange_screens(all, { [mon.name] = logical(mon, to / 120) }) or {}
+
+        for name, m in pairs(live) do
+            local here = at[name] or { x = m.x, y = m.y }
+            if name == mon.name or here.x ~= m.x or here.y ~= m.y then
+                local rule = screen_rule(m)
+                -- (a screen scaled earlier keeps that scale, not screens.lua's)
+                rule.scale = name == mon.name and to / 120 or m.scale
+                if #all > 1 or not rule.position then
+                    rule.position = string.format("%dx%d", here.x, here.y)
+                end
+                hl.monitor(rule)
+            end
+        end
         hl.notification.create({
             text    = string.format("%s scale %.3g", mon.name, to / 120),
             timeout = 1500,
