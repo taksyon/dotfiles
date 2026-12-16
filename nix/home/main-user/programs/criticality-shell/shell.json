@@ -154,6 +154,10 @@
         "history": 100,
         "handle": true
     },
+    "calculator": {
+        "enabled": true,
+        "handle": true
+    },
     "toasts": {
         "enabled": true,
         "timeout": 5000,
