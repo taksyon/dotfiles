@@ -111,6 +111,8 @@ hl.config({
         -- itself, and its "default" ignores the sound theme, so it always
         -- played freedesktop's. Point it at Ocean's (home/main-user/sounds
         -- installs it on every host). "none" would mute it.
+        -- criticality-shell sets this to "none" at runtime and rings its own
+        -- bell while its sounds have the floor (sounds.source = "shell").
         bell_sound = "/etc/profiles/per-user/" .. (os.getenv("USER") or "") .. "/share/sounds/ocean/stereo/bell-window-system.oga",
     },
 
