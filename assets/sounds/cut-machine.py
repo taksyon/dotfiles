@@ -29,14 +29,13 @@ SRC = os.path.join(HERE, "industrial", "machine")
 OUT = os.path.join(HERE, "criticality")
 SR = 48000
 
-O1 = "disc_drive_open_1.wav"                # the deepest of them: a big tray
 C1 = "disc_drive_close_1.wav"               # its close: the clunk at 1.39 s
 OC2 = "disc_drive_open_and_close_2.wav"     # a lighter, brighter drive
 OC1 = "open_and_close_1.wav"                # the smallest: a short eject and a click
 
 CUTS = {
-    # the dashboard, the largest (drops in 340 ms, lifts in 320 ms)
-    "drop": (O1, 0.17, 0.52, 0.20, 0.30),
+    # the dashboard, the largest (lifts in 320 ms; its drop is mixed from
+    # several of these and more by make-drop.py)
     "lift": (C1, 1.07, 0.62, 0.22, 0.34),       # seats at 0.32 s
     # the control panel, the level gauges, the calculator: middling
     "panel-out": (OC2, 2.53, 0.42, 0.18, 0.24),

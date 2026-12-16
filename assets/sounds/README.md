@@ -23,7 +23,7 @@ the script makes them, a stepped digital tone up or down.
 | `wav_cyber/UI_button_sfx_stereo/` | "UI button SFX" | not stated in the download |
 | `wav_cyber/ui_sci-fi_sfxs_confirm_pack_vol_1/` | "UI Sci-Fi SFXs Confirm Pack Vol 1" | not stated in the download |
 
-| `industrial/machine/` | disc drive recordings; cut into the panel sounds by `cut-machine.py` | not stated in the download |
+| `industrial/machine/` | disc drive recordings; cut into the panel sounds by `cut-machine.py`, and mixed into the dashboard's drop by `make-drop.py` (with the drawer samples below and the switch from `nuclear-power-plant/`) | not stated in the download |
 | `nuclear-power-plant/` | freesound.org, by the user named in each file: dayvonjersen, electroviolence, anthonychan0, jeremysykes, samsterbirdies, rene, ironcross32, blondpanda, qvantor; cut into the horn, radiation alert, lamp test, hold buttons, power-on, charger, USB and refused-password sounds by `cut-nuclear.py` | each sound's own, on its freesound page (the number is its id) |
 | `UI/` (numbered files) | freesound.org, by the user named in each file: paep3nguin, plasterbrain, lilmati, quienley, hotpin7; cut into the toasts, notifications, pings, horn and battery sounds by `cut-ui.py` | each sound's own, on its freesound page (the number is its id) |
 | `UI/UI_*-credit-Rescopic-Sound.mp3` | Rescopic Sound | credit asked for in the name; terms not stated in the download |
