@@ -25,3 +25,11 @@ the script makes them, a stepped digital tone up or down.
 
 The licences marked "not stated" want checking at the page each was
 downloaded from; fill them in here.
+
+## Samples
+
+`industrial/` (`drawers/`, `gears/`, `locks/`) and `cyber/` hold sample
+sounds to choose from, ten each, all synthesised by `make-samples.py`
+(nothing cut from a file, so there is no licence to carry). To use one,
+copy it into `criticality/` under the name of the shell sound it should
+stand in for.
