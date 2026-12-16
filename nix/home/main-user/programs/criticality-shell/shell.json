@@ -158,6 +158,14 @@
         "enabled": true,
         "handle": true
     },
+    "terminal": {
+        "enabled": true,
+        "columns": 80,
+        "rows": 18,
+        "fontSize": 13,
+        "shell": "",
+        "scrollback": 2000
+    },
     "toasts": {
         "enabled": true,
         "timeout": 5000,
