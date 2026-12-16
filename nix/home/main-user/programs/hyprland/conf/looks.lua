@@ -100,7 +100,7 @@ hl.config({
 
         on_focus_under_fullscreen    = 2,
         allow_session_lock_restore   = true,
-        middle_click_paste           = false,
+        middle_click_paste           = true,
         focus_on_activate            = true,
         session_lock_xray            = true,
 
