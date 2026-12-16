@@ -91,8 +91,7 @@ PICKS = {
     "reset": (G + "8.wav", 0, None, 0.38),
     # power
     "power-on": (Q + "Steampunk Mechanism Sequence_Finish .wav", 0, None, 0.36),
-    "charger-in": ("clank1.wav", -0.04, None, 0.36),
-    "charger-out": ("lightclunk2.wav", 0, None, 0.32),
+    # (the charger's two are made below: SYNTH)
     # tools
     "shutter": (M + "mechanical_clicks-04.flac", 0, 0.3, 0.42),
     "freeze": (P + "Clockwork Gear_Small_02.wav", 0, None, 0.22),
@@ -145,10 +144,58 @@ def write(name, x):
     print(f"{name:12} {len(x) / SR:5.2f} s")
 
 
+# Sounds made here, not cut from a file: the charger going in and coming
+# out, as a digital pair to go with the toasts. A tone swept up (in) or
+# down (out) through steps like a counter's, a little crushed, and a short
+# confirming note after it (in) or before it (out).
+def _tone(freqs, seconds, bits=5, hold=6):
+    n = int(seconds * SR)
+    f = np.interp(np.arange(n), np.linspace(0, n - 1, len(freqs)), freqs)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    x = 0.7 * x + 0.3 * np.sign(x)
+    # crushed: held for a few samples at a time, on a few levels
+    x = np.repeat(x[::hold], hold)[:n]
+    x = np.round(x * 2**bits) / 2**bits
+    edge = int(SR * 0.006)
+    x[:edge] *= np.linspace(0, 1, edge)
+    x[-edge:] *= np.linspace(1, 0, edge)
+    return x
+
+
+def _steps(notes, each):
+    return np.concatenate([_tone([f, f], each) for f in notes])
+
+
+def _join(*parts):
+    return np.concatenate(parts)
+
+
+def _gap(seconds):
+    return np.zeros(int(seconds * SR))
+
+
+def charger_in():
+    x = _join(_steps([392, 494, 587, 784], 0.045), _gap(0.03), _tone([1175, 1175], 0.11))
+    x[-int(SR * 0.08):] *= np.linspace(1, 0, int(SR * 0.08)) ** 2
+    return x
+
+
+def charger_out():
+    x = _join(_tone([1175, 1175], 0.06), _gap(0.03), _steps([784, 587, 494, 392], 0.045), _tone([392, 196], 0.09))
+    x[-int(SR * 0.07):] *= np.linspace(1, 0, int(SR * 0.07)) ** 2
+    return x
+
+
+#        name: (maker, peak)
+SYNTH = {
+    "charger-in": (charger_in, 0.3),
+    "charger-out": (charger_out, 0.28),
+}
+
 os.makedirs(OUT, exist_ok=True)
 # a pick taken out of the table goes from the directory too
 for old in os.listdir(OUT):
-    if old.endswith(".wav") and old[:-4] not in PICKS and old[:-4] not in REPEATS:
+    if old.endswith(".wav") and old[:-4] not in PICKS and old[:-4] not in REPEATS and old[:-4] not in SYNTH:
         os.remove(os.path.join(OUT, old))
 made = {}
 def render(pick):
@@ -187,6 +234,9 @@ def render(pick):
 for name, pick in PICKS.items():
     made[name] = render(pick)
     write(name, made[name])
+for name, (maker, peak) in SYNTH.items():
+    x = maker()
+    write(name, x / np.abs(x).max() * peak)
 for name, (of, times, every) in REPEATS.items():
     one = made[of]
     x = np.zeros(int((times - 1) * every * SR) + len(one))

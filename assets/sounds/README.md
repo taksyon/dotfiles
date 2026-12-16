@@ -4,7 +4,9 @@
 (`sounds.directory` in `shell.json` points here). They are cut from the
 files under `wav_industrial/` and `wav_cyber/` by `pick-criticality.py`,
 which has the table of what stands in for what; only the source files that
-table uses are kept.
+table uses are kept. The charger's two (`charger-in`, `charger-out`) are
+not cut from a file: the script makes them, a stepped digital tone up or
+down.
 
 ## Sources
 
