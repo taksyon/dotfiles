@@ -83,10 +83,10 @@ in
     hyprpicker # kbColorPicker
   ];
 
-  # Lock before sleep, reliably. The shell locks on logind's Lock signal but
-  # takes no delay inhibitor, so the machine can suspend (and systemd
-  # freezes user.slice) before the lock surface is up: the desktop shows for
-  # a moment on wake. hypridle holds a delay inhibitor, sends `loginctl
+  # Lock before sleep, reliably. The shell locks on logind's Lock signal and
+  # holds sleep with a delay inhibitor of its own until its doors have shut
+  # (lock.beforeSleep); this is the belt to those braces, from before it
+  # did. hypridle holds a delay inhibitor, sends `loginctl
   # lock-session`, and with inhibit_sleep = 3 lets sleep go ahead only once
   # Hyprland reports the session locked.
   #
