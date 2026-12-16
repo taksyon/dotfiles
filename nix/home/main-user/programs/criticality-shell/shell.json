@@ -189,7 +189,7 @@
         "muted": [],
         "horn": 6,
         "geiger": true,
-        "directory": ""
+        "directory": "~/.dotfiles/assets/sounds/criticality"
     },
     "wallpaper": {
         "enabled": true,
