@@ -85,6 +85,16 @@
       # switch this host to the flake as it stands in the checkout
       rebuild = "sudo nixos-rebuild switch --flake ${dotfilesDir}/nix#${osConfig.networking.hostName}";
     };
+
+    # Power another machine off or restart it over SSH: `remote-poweroff
+    # legion7a`, `remote-reboot vengeance`. Without a terminal on the far
+    # side systemctl can't ask for the password ("Interactive authentication
+    # required"); -t gives it one, so polkit asks there. The connection drops
+    # as the machine goes down: that is ssh's exit 255, not a failure.
+    initContent = ''
+      remote-poweroff() { ssh -t "''${1:?usage: remote-poweroff <host>}" systemctl poweroff; }
+      remote-reboot() { ssh -t "''${1:?usage: remote-reboot <host>}" systemctl reboot; }
+    '';
   };
 
   # prompt
