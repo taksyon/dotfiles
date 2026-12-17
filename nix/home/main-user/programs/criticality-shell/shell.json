@@ -207,7 +207,8 @@
     },
     "wallpaper": {
         "enabled": true,
-        "directory": ""
+        "directory": "",
+        "colour": ""
     },
     "logging": {
         "enabled": true,
