@@ -5,7 +5,7 @@
         "sansFont": "DejaVu Sans",
         "fontScale": 1,
         "iconFont": "Material Symbols Sharp",
-        "animationSpeed": 1,
+        "animationSpeed": 0.85,
         "animateCore": false,
         "ambientFps": 5,
         "transparency": 0,
@@ -38,14 +38,20 @@
             "specials": true,
             "spareSpecial": true,
             "tuckSpecials": true,
-            "specialOrder": ["special", "sysmon", "explorer"],
+            "specialOrder": [
+                "special",
+                "sysmon",
+                "explorer"
+            ],
             "specialSign": true
         },
         "activeWindow": {
             "maxLength": 180
         },
         "tray": {
-            "hidden": ["blueman"]
+            "hidden": [
+                "blueman"
+            ]
         },
         "status": {
             "alarms": true,
@@ -79,16 +85,31 @@
         "channels": 8
     },
     "session": {
-        "lock": ["loginctl", "lock-session"],
+        "lock": [
+            "loginctl",
+            "lock-session"
+        ],
         "logout": [
             "sh",
             "-c",
             "if uwsm check is-active 2>/dev/null; then exec uwsm stop; elif [ \"$(hyprctl dispatch 'hl.dsp.exit()')\" != ok ]; then hyprctl dispatch exit; fi"
         ],
-        "suspend": ["systemctl", "suspend"],
-        "hibernate": ["systemctl", "hibernate"],
-        "reboot": ["systemctl", "reboot"],
-        "shutdown": ["systemctl", "poweroff"],
+        "suspend": [
+            "systemctl",
+            "suspend"
+        ],
+        "hibernate": [
+            "systemctl",
+            "hibernate"
+        ],
+        "reboot": [
+            "systemctl",
+            "reboot"
+        ],
+        "shutdown": [
+            "systemctl",
+            "poweroff"
+        ],
         "holdMs": 900
     },
     "dashboard": {
@@ -113,7 +134,9 @@
         "handle": true,
         "showOnHover": true,
         "shown": 7,
-        "terminal": ["foot"],
+        "terminal": [
+            "foot"
+        ],
         "prefix": [],
         "vimKeys": true
     },
@@ -174,7 +197,11 @@
         "powerProfile": true
     },
     "battery": {
-        "warnLevels": [20, 10, 5],
+        "warnLevels": [
+            20,
+            10,
+            5
+        ],
         "criticalLevel": 3,
         "criticalAction": "hibernate",
         "followPlatformProfile": true
@@ -186,7 +213,9 @@
     "tools": {
         "enabled": true,
         "paste": true,
-        "keyNames": { "248": "MODE" }
+        "keyNames": {
+            "248": "MODE"
+        }
     },
     "osk": {
         "enabled": true,
@@ -200,7 +229,9 @@
         "enabled": true,
         "source": "shell",
         "volume": 0.5,
-        "muted": ["tray-in"],
+        "muted": [
+            "tray-in"
+        ],
         "horn": 6,
         "geiger": true,
         "directory": "~/.dotfiles/assets/sounds/criticality"
