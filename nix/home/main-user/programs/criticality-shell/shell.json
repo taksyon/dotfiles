@@ -9,7 +9,8 @@
         "animateCore": false,
         "ambientFps": 5,
         "transparency": 0,
-        "blur": false
+        "blur": false,
+        "finish": "flat"
     },
     "border": {
         "thickness": 8,
