@@ -78,6 +78,7 @@ local keybinds = {
         { "kbCheatsheet",                            "This cheatsheet" },
         { "kbShowSidebar",                           "Notification log" },
         { "kbShowPanels",                            "Dashboard" },
+        { "kbCalendar",                              "Calendar: entries and reminders" },
         { "kbClearNotifs",                           "Clear notifications" },
         { "kbTools",                                 "Tool rack: screenshot, text grab, colour, emoji, clipboard, cheatsheet" },
         { "kbClipboard",                             "Clipboard history (⇧Del erases an entry)" },

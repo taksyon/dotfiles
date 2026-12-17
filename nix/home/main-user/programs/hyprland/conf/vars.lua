@@ -176,6 +176,7 @@ return {
     kbShowSidebar              = "SUPER + N",
     kbClearNotifs              = "CTRL + ALT + C",
     kbShowPanels               = "SUPER + K",     -- the dashboard
+    kbCalendar                 = "SUPER + SHIFT + K", -- the full calendar
     kbCheatsheet               = "SUPER + Slash", -- keybind/gesture cheatsheet
     kbTools                    = "SUPER + G",     -- the tool rack (and 4-finger spread)
     kbLock                     = "SUPER + L",

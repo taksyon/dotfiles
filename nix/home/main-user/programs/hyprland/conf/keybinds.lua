@@ -68,6 +68,7 @@ require("criticality").setup({
         sidebar          = keys(vars.kbShowSidebar),
         clearNotifs      = keys(vars.kbClearNotifs),
         dashboard        = keys(vars.kbShowPanels),
+        calendar         = keys(vars.kbCalendar),
         cheatsheet       = keys(vars.kbCheatsheet),
         tools            = keys(vars.kbTools),
         clipboard        = keys(vars.kbClipboard),
