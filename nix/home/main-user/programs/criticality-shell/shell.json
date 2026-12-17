@@ -1,7 +1,6 @@
 {
     "appearance": {
         "scheme": "dark",
-        "finish": "scheme",
         "font": "Hack Nerd Font Propo",
         "sansFont": "Hack Nerd Font Propo",
         "fontScale": 1,
@@ -135,6 +134,7 @@
         "handle": true,
         "showOnHover": true,
         "shown": 7,
+        "width": 640,
         "terminal": [
             "foot"
         ],
@@ -169,6 +169,7 @@
         "timeout": 6000,
         "maxPopups": 4,
         "history": 100,
+        "logWidth": 400,
         "handle": true
     },
     "calculator": {
@@ -209,7 +210,9 @@
     },
     "emoji": {
         "type": true,
-        "font": ""
+        "font": "",
+        "columns": 14,
+        "rows": 6
     },
     "tools": {
         "enabled": true,
@@ -241,6 +244,9 @@
         "enabled": true,
         "directory": "",
         "colour": ""
+    },
+    "settings": {
+        "size": 0.25
     },
     "logging": {
         "enabled": true,

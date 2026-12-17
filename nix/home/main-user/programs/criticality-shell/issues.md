@@ -1,0 +1,3 @@
+- Settings panel elements don't scale with font size change
+- I was wrong, settings panel should appear at about 25% of window area
+- Text color on black backgrounds for light high contrast is kind of dark in some places
