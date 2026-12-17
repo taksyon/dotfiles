@@ -32,6 +32,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Zen Browser, which nixpkgs doesn't package: the community flake's
+    # build of the upstream releases (home/main-user/programs/zen-browser.nix).
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     # For Star Citizen
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-citizen = {
