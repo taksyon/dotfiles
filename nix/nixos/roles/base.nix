@@ -65,5 +65,11 @@
       ]);
   };
 
+  # AppImages: appimage-run, and binfmt so ./Some.AppImage runs directly
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   system.stateVersion = "25.11";
 }
