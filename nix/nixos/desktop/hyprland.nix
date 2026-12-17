@@ -8,6 +8,19 @@
 # and the Wayland tools it needs. The config itself is ours, in Lua
 # (home/main-user/programs/hyprland), with criticality-shell as the shell.
 {
+  # The shell's system side: the GPU sampler for the performance page, a
+  # wrapper with CAP_PERFMON (pkgs/criticality-shell/nix/nixos-module.nix).
+  # It wants its flake's `self` only for a default package, set here.
+  imports = [
+    (import ../../pkgs/criticality-shell/nix/nixos-module.nix {
+      packages = throw "criticality-shell: set programs.criticality-shell.gpuSampler.package";
+    })
+  ];
+  programs.criticality-shell.gpuSampler = {
+    enable = true;
+    package = pkgs.criticality-shell;
+  };
+
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
