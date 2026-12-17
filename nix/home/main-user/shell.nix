@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   lib,
   pkgs,
   livePath,
@@ -81,6 +82,8 @@
     // lib.optionalAttrs user.owner {
       aliases = "nvim ${livePath ./shell.nix}";
       dots = "nvim ${dotfilesDir}/";
+      # switch this host to the flake as it stands in the checkout
+      rebuild = "sudo nixos-rebuild switch --flake ${dotfilesDir}/nix#${osConfig.networking.hostName}";
     };
   };
 
