@@ -3,7 +3,7 @@
         "scheme": "dark",
         "font": "Hack Nerd Font Propo",
         "sansFont": "Hack Nerd Font Propo",
-        "fontScale": 1,
+        "fontScale": 1.35,
         "iconFont": "Material Symbols Sharp",
         "animationSpeed": 0.85,
         "animateCore": false,
@@ -179,6 +179,17 @@
         "enabled": true,
         "handle": true
     },
+    "timer": {
+        "enabled": true,
+        "handle": true,
+        "ring": 30,
+        "presets": [
+            1,
+            5,
+            10,
+            25
+        ]
+    },
     "calendar": {
         "enabled": true,
         "size": 0.5,
@@ -273,6 +284,7 @@
         "chargerWatts": 0,
         "flakeLock": "~/.dotfiles/nix/flake.lock",
         "flakeInput": "nixpkgs",
-        "flakeDays": 30
+        "flakeDays": 30,
+        "history": 500
     }
 }
