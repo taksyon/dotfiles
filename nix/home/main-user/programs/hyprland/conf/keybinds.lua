@@ -260,7 +260,12 @@ create_bind(vars.kbPinWindow, hl.dsp.window.pin())
 create_bind(vars.kbWindowFullscreen, hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 create_bind(vars.kbWindowBorderedFullscreen, hl.dsp.window.fullscreen({ mode = "maximized" }))
 create_bind(vars.kbToggleWindowFloating, hl.dsp.window.float())
-create_bind(vars.kbCloseWindow, hl.dsp.window.close())
+-- A shell panel that is out (the calendar, the dashboard, the tool rack,
+-- the screenshot preview, ...) is what closes; with none out, or no shell
+-- to ask, the window.
+create_bind(vars.kbCloseWindow, hl.dsp.exec_cmd(
+    "crit-shell ipc call panels dismiss 2>/dev/null | grep -q closed"
+    .. " || hyprctl eval 'hl.dispatch(hl.dsp.window.close())'"))
 
 
 --------------
