@@ -7,6 +7,7 @@
     ./hardware-configuration.nix
     ./hardware.nix
     ./audio.nix
+    ../../nixos/hardware/face.nix
     ../../nixos/apps/star-citizen.nix
   ];
 

@@ -1,6 +1,7 @@
 {
     "appearance": {
         "scheme": "dark",
+        "finish": "scheme",
         "font": "Hack Nerd Font Propo",
         "sansFont": "Hack Nerd Font Propo",
         "fontScale": 1,
@@ -147,6 +148,8 @@
         "pamService": "",
         "fingerprint": true,
         "fingerprintPamService": "criticality-fingerprint",
+        "face": true,
+        "facePamService": "criticality-face",
         "avatar": "",
         "consoleScreen": ""
     },
