@@ -48,6 +48,7 @@
     brave
 
     cabextract
+    cider-2 # Apple Music client, from a hand-downloaded AppImage (pkgs/cider-2.nix)
     # clang
     llvmPackages_23.clang-tools
     claude-code

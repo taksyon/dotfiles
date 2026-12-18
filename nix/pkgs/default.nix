@@ -7,6 +7,12 @@ final: prev: {
 
   sweet-cursors = final.callPackage ./sweet-cursors.nix { };
 
+  # Cider 2 (Apple Music client): paid and closed-source, so the AppImage is
+  # bought, downloaded by hand to ~/.local/share/appimages/ and added to the
+  # store with `nix-store --add-fixed sha256 <file>` (requireFile). Other
+  # hosts: rsync that folder over, --add-fixed there, rebuild locally.
+  cider-2 = final.callPackage ./cider-2.nix { };
+
   qt-qml-docs = final.callPackage ./qt-qml-docs.nix { };
   qml-tools = final.callPackage ./qml-tools.nix { };
 
