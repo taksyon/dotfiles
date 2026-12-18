@@ -23,21 +23,19 @@ the script makes them, a stepped digital tone up or down.
 | `wav_cyber/UI_button_sfx_stereo/` | "UI button SFX" | not stated in the download |
 | `wav_cyber/ui_sci-fi_sfxs_confirm_pack_vol_1/` | "UI Sci-Fi SFXs Confirm Pack Vol 1" | not stated in the download |
 
-| `industrial/machine/` | disc drive recordings; cut into the panel sounds by `cut-machine.py`, and mixed into the dashboard's drop by `make-drop.py` (with the drawer samples below and the switch from `nuclear-power-plant/`) | not stated in the download |
+| `industrial/machine/` | disc drive recordings; cut into the panel sounds by `cut-machine.py` | not stated in the download |
+| `industrial/drawers/`, `gears/`, `locks/` (numbered files) | freesound.org, by the user named in each file. `make-drop.py` mixes the dashboard's drop from three: echocinematics (the large drawer on metal tracks), thunderquads (the slam under its stop) and soundsofthemachine (the lever that lets it go). `make-panels.py` cuts each panel's own pair (`launcher-`, `controls-`, `calculator-`, `chrono-`, `osd-` `out`/`in`) from realsquink (a desk drawer), thunderquads, soundsofthemachine (levers, a crank's ratchet), mihacappy (a gear train) and vurca (a clock's gears) | each sound's own, on its freesound page (the number is its id) |
+| `industrial/drawers/metal_cash_register_drawer_inAndOut.wav` | not known; the calculator's pair in `make-panels.py` | not stated in the download |
 | `nuclear-power-plant/` | freesound.org, by the user named in each file: dayvonjersen, electroviolence, anthonychan0, jeremysykes, samsterbirdies, rene, ironcross32, blondpanda, qvantor; cut into the horn, radiation alert, lamp test, hold buttons, power-on, charger, USB and refused-password sounds by `cut-nuclear.py` | each sound's own, on its freesound page (the number is its id) |
 | `UI/` (numbered files) | freesound.org, by the user named in each file: paep3nguin, plasterbrain, lilmati, quienley, hotpin7; cut into the toasts, notifications, pings, horn and battery sounds by `cut-ui.py` | each sound's own, on its freesound page (the number is its id) |
 | `UI/UI_*-credit-Rescopic-Sound.mp3` | Rescopic Sound | credit asked for in the name; terms not stated in the download |
 | `UI/UI_2.wav` | not known | not stated in the download |
-
-Only the recordings something is cut from are kept; the rest were removed.
 
 The licences marked "not stated" want checking at the page each was
 downloaded from; fill them in here.
 
 ## Samples
 
-`industrial/` (`drawers/`, `gears/`, `locks/`) and `cyber/` hold sample
-sounds to choose from, ten each, all synthesised by `make-samples.py`
-(nothing cut from a file, so there is no licence to carry). To use one,
-copy it into `criticality/` under the name of the shell sound it should
-stand in for.
+`cyber/` holds sample sounds synthesised by `make-samples.py` (nothing cut
+from a file, so there is no licence to carry). To use one, copy it into
+`criticality/` under the name of the shell sound it should stand in for.

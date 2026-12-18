@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""The dashboard coming down (criticality/drop.wav): a big steel console
-let go from its overhead cubby, falling on its runners and caught by the
-lock. Mixed from the recordings and samples kept here, in layers.
+"""The dashboard coming down (criticality/drop.wav): a heavy steel console
+let go from its overhead cubby, running out on its tracks and stopped at
+its catch. Mixed from the recordings kept here, in layers.
 
     nix shell --impure --expr 'with import <nixpkgs> {}; python3.withPackages (p: [p.numpy p.soundfile])' -c python3 make-drop.py
 
-Run it after cut-machine.py (which no longer makes this one).
-
 In the order you hear it, with the dashboard's own stroke (340 ms):
 
-  release   the latch letting go: the start of the tray-slide sample
-  fall      the runners (panel-slide-out's slide) and a big tray's motor
-            and travel under them, both louder the further it has fallen:
-            it gathers speed all the way, like the panel on screen
-  catch     at 340 ms, as the panel arrives: the big tray seating, played
-            slower so it is a heavier thing, and the steel plate's ring
-  lock      a breaker's snap just after: the lock going home
+  release   a steel lever thrown: the latch letting go
+  fall      a large drawer running on its metal tracks, the stretch of the
+            recording that ends at its stop, louder the further it has
+            fallen: it gathers speed all the way, like the panel on screen
+  catch     at 340 ms, as the panel arrives: the same drawer meeting the
+            end of its tracks and coming off it once (the recording runs
+            straight through, so the fall and the stop are one take), over
+            a wooden drawer's slam played slower, which is the weight
 
 The numbers under "the mix" are the ones worth turning.
 """
@@ -28,22 +27,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "criticality", "drop.wav")
 SR = 48000
 
-SLIDE = "industrial/drawers/panel-slide-out.wav"          # runners, then a plate's ring at its stop
-LATCH = "industrial/drawers/07-tray-slide-latch_save.wav"
-TRAY_OPEN = "industrial/machine/disc_drive_open_1.wav"    # the deepest drive: motor and travel
-TRAY_CLOSE = "industrial/machine/disc_drive_close_1.wav"  # its tray seating: a clunk
-SNAP = "nuclear-power-plant/778443__blondpanda__electric_switch_hit_04.wav"
+TRACKS = "industrial/drawers/165110__echocinematics__large-drawer_metal-tracks.wav"
+SLAM = "industrial/drawers/467194__thunderquads__drawer-open-close.wav"
+LEVER = "industrial/locks/843093__soundsofthemachine__steel-levers-and-cranks-steampunkdieselpunk.wav"
 
 # --- the mix ---------------------------------------------------------------
 STROKE = 0.34       # seconds the dashboard takes to come down
-RELEASE = 0.50      # level of the latch letting go
-RUNNERS = 0.90      # level of the runners at the end of the fall
-MOTOR = 1.00        # level of the travel under them at the end of the fall
-CLUNK = 1.00        # level of the catch
-HEAVY = 0.72        # the catch's speed: under 1 is slower, lower, heavier
-RING = 0.55         # level of the plate's ring
-LOCK = 0.80         # level of the lock's snap
-LOCK_AFTER = 0.035  # seconds from the catch to the snap
+RELEASE = 0.22      # level of the latch letting go
+RUN = 0.70          # level of the tracks at the end of the fall (the stop is 1)
+STOP = 1.00         # level of the stop and the bounce off it
+WEIGHT = 0.90       # level of the slam under it
+HEAVY = 0.70        # the slam's speed: under 1 is slower, lower, heavier
+DEEP = 900.0        # Hz: the slam is kept below this, so it is only the weight
 TAIL = 0.45         # seconds kept after the catch
 PEAK = 0.50         # the bundled sounds sit between 0.2 (a key) and 0.6
 
@@ -97,32 +92,27 @@ def lay(x, at, level):
     out[at:at + len(x)] += x * level
 
 
-# release: the latch, a few hundredths of a second of it
-lay(fade(load(LATCH, 0, 0.05), fall=0.02), 0, RELEASE)
+# release: the lever
+lay(fade(load(LEVER, 2.215, 0.10), fall=0.04), 0, RELEASE)
 
-# fall: the runners, up to their stop, and the tray's travel; both rise as
-# the square of the time fallen (the speed of a thing dropped, squared is
-# the noise it makes), ending as the catch begins
-slide = load(SLIDE)
-stop_at = onset(slide, 0.6)                     # where the plate is struck
-runners = slide[max(0, stop_at - catch):stop_at]
-travel = load(TRAY_OPEN, 0.34, STROKE)
-for x, level in ((runners, RUNNERS), (travel, MOTOR)):
-    x = x / np.max(np.abs(x))
-    gain = np.linspace(0.3, 1, len(x)) ** 2
-    lay(fade(x * gain, rise=0.01, fall=0.012), catch - len(x), level)
+# the drawer's run into its stop, one stretch of the recording
+take = load(TRACKS, 3.70, 0.50 + TAIL)
+hit = onset(take, 0.5)
+# fall: the tracks, rising as the square of the time fallen (the speed of a
+# thing dropped, squared is the noise it makes), ending as the catch begins
+run = take[max(0, hit - catch):hit - 48]
+run = run / np.max(np.abs(run)) * np.linspace(0.25, 1, len(run)) ** 2
+lay(fade(run, rise=0.02, fall=0.004), catch - 48 - len(run), RUN)
+# catch: the stop, struck exactly at the end of the stroke
+lay(fade(take[hit - 48:], rise=0.001, fall=0.15), catch - 48, STOP)
 
-# catch: the tray seating, slowed, struck exactly at the end of the stroke
-clunk = load(TRAY_CLOSE, 1.30, 0.60)
-clunk = slower(clunk[max(0, onset(clunk) - 24):], HEAVY)
-lay(fade(clunk, rise=0.0005, fall=0.12), catch, CLUNK)
-# and the plate ringing from it
-ring = slide[stop_at - 24:]
-lay(fade(ring / np.max(np.abs(ring)), rise=0.0005, fall=0.10), catch, RING)
-
-# lock: the snap
-snap = load(SNAP)
-lay(fade(snap[max(0, onset(snap) - 24):], rise=0.0005, fall=0.05), catch + n_of(LOCK_AFTER), LOCK)
+# and the weight under it: the slam, its low end only, slowed
+slam = load(SLAM, 4.95, 0.40)
+spec = np.fft.rfft(slam)
+spec *= 1 / np.sqrt(1 + (np.fft.rfftfreq(len(slam), 1 / SR) / DEEP) ** 8)
+slam = np.fft.irfft(spec, len(slam))
+slam = slower(slam[max(0, onset(slam) - 24):], HEAVY)
+lay(fade(slam / np.max(np.abs(slam)), rise=0.0005, fall=0.15), catch - 24, WEIGHT)
 
 out = fade(out, rise=0.001, fall=0.08)
 out = out / np.max(np.abs(out)) * PEAK
@@ -131,4 +121,4 @@ with wave.open(OUT, "wb") as w:
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes(np.round(out * 32767).astype("<i2").tobytes())
-print(f"drop  {len(out) / SR:.2f} s, the catch at {catch / SR:.2f} s, the lock at {catch / SR + LOCK_AFTER:.3f} s")
+print(f"drop  {len(out) / SR:.2f} s, the catch at {catch / SR:.2f} s")
