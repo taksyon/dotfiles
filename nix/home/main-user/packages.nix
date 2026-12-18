@@ -39,12 +39,10 @@
     bat
     bat-extras.core
     betterdiscordctl
-    /*
-        (brave.override {
-          commandLineArgs = "--force-device-scale-factor=1.25";
-        })
-    */
-    brave
+    # brave
+    (brave.override {
+      commandLineArgs = "--force-device-scale-factor=1.25";
+    })
 
     cabextract
     cider-2 # Apple Music client, from a hand-downloaded AppImage (pkgs/cider-2.nix)
