@@ -58,6 +58,8 @@
   # Polkit authentication agent: shows the password / fingerprint prompt when an
   # app asks for privileges (fprintd-enroll, mounting drives, pkexec, 1Password
   # system unlock...). Without one, polkit silently denies those requests.
-  # Runs as a user service on graphical-session.target (started by UWSM).
-  services.hyprpolkitagent.enable = true;
+  # criticality-shell is the agent now (polkit.enabled in shell.json, its
+  # two-key authorisation plate), and only one agent can serve a session.
+  # Turn this back on if the shell's polkit.enabled is set to false.
+  services.hyprpolkitagent.enable = false;
 }
