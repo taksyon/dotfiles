@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 # Lenovo Legion 7a Gen 11 — AMD Ryzen (Radeon iGPU) + NVIDIA RTX 5070 Laptop
 {
@@ -6,12 +11,17 @@
     ../../nixos/roles/laptop.nix
     ./hardware-configuration.nix
     ./hardware.nix
+    ../../nixos/hardware/bigscreen-beyond
     ./audio.nix
     ../../nixos/hardware/face.nix
     ../../nixos/apps/star-citizen.nix
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # The Beyond brings in apps/vr.nix for Monado; its ALVR (a Quest over
+  # Wi-Fi) isn't wanted on a laptop, nor the ports it opens.
+  programs.alvr.enable = lib.mkForce false;
 
   # Render on the RTX 5070; the iGPU drives the desktop (PRIME offload, see hardware.nix).
   # star-citizen.nix also sets the large vm.max_map_count SC and newer Proton titles want.

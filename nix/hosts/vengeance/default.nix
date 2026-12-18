@@ -10,6 +10,7 @@
     ../../nixos/roles/desktop.nix
     ./hardware-configuration.nix
     ./hardware.nix
+    ../../nixos/hardware/bigscreen-beyond
   ];
 
   nix.settings = {
