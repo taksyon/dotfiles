@@ -1,1 +1,0 @@
-network panel - make each option for NMCLI configurable through the panel for each connection. add vertical and horizontal tabs like the settings panel if it helps
