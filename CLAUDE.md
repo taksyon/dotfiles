@@ -22,6 +22,16 @@ merge step.
   and recommend one before starting, rather than silently branching or
   silently using main.
 
+## Settings files
+
+`settings-files/` at the root holds relative links to every settings file
+(`shell.json`, `settings.json`) and the markdown in its directory, named
+after the file (`shell.config.md`). `.githooks/link-settings-files` makes
+them: the git hooks beside it run it after a checkout or merge and before
+a commit (which also stages the links), and Home Manager sets
+`core.hooksPath` for the checkout (`nix/home/main-user/programs/repo-hooks.nix`).
+Don't edit the links by hand; add a settings file and they follow.
+
 ## Claude memory
 
 `~/.claude/projects/-home-dylan--dotfiles/memory` is a Home Manager symlink to

@@ -71,6 +71,7 @@ in
     ./programs/i2p-browser.nix
     ./programs/btop
     ./programs/claude.nix
+    ./programs/repo-hooks.nix
   ];
 
   programs.home-manager.enable = true;

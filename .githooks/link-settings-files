@@ -1,0 +1,48 @@
+#!/bin/sh
+# settings-files/: one place to find every settings file in the repo and
+# the notes that go with it, as relative links. Run by the git hooks next
+# to this file (after a checkout or a merge, and before a commit) and by
+# hand; --stage also stages the directory.
+#
+# A settings file is a tracked shell.json or settings.json (editor settings
+# under .vscode aside; submodules have their own). Its notes are the
+# markdown files in its directory. The links are named after the file:
+#   settings-files/shell.json            the file
+#   settings-files/shell.config.md       config.md from its directory
+set -eu
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+dir=settings-files
+mkdir -p "$dir"
+keep=$(mktemp)
+trap 'rm -f "$keep"' EXIT
+
+link() { # target (from the root), link name
+    name=$2
+    # two files of one name: the later one carries its directory
+    if grep -qxF "$name" "$keep"; then
+        name=$(dirname "$1" | tr / .).$2
+    fi
+    echo "$name" >> "$keep"
+    [ "$(readlink "$dir/$name" 2>/dev/null)" = "../$1" ] || ln -sfn "../$1" "$dir/$name"
+}
+
+git ls-files -- 'shell.json' 'settings.json' '**/shell.json' '**/settings.json' |
+    grep -v -e '^\.vscode/' -e '/\.vscode/' -e "^$dir/" | sort |
+    while IFS= read -r file; do
+        base=$(basename "$file")
+        link "$file" "$base"
+        git ls-files -- "$(dirname "$file")/*.md" | sort | while IFS= read -r md; do
+            # (its own directory only, not the ones below)
+            [ "$(dirname "$md")" = "$(dirname "$file")" ] || continue
+            link "$md" "${base%.json}.$(basename "$md")"
+        done
+    done
+
+# links to what is no longer there
+for old in "$dir"/* "$dir"/.[!.]*; do
+    [ -L "$old" ] || continue
+    grep -qxF "$(basename "$old")" "$keep" || rm -f "$old"
+done
+
+[ "${1:-}" != --stage ] || git add -A -- "$dir"

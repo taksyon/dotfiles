@@ -1,0 +1,1 @@
+../nix/home/main-user/programs/criticality-shell/config.md
