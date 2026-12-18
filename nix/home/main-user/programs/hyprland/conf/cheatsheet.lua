@@ -54,8 +54,8 @@ local keybinds = {
         { "kbWindowDecreaseWidth",                   "Narrower" },
         { "kbWindowIncreaseHeight",                  "Taller" },
         { "kbWindowDecreaseHeight",                  "Shorter" },
-        { "kbWindowCycleNext",                       "Cycle windows" },
-        { "kbWindowCyclePrev",                       "Cycle windows backwards" },
+        { "kbWindowCycleNext",                       "Window switcher (let go of Alt to go)" },
+        { "kbWindowCyclePrev",                       "Window switcher, backwards" },
     } },
     { "Groups (tabs)", {
         { "kbToggleGroup",                           "Make window a group / ungroup all" },

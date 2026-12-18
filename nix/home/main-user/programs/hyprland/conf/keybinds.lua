@@ -59,8 +59,15 @@ end
 -- The shell's own global shortcuts (and starting it with Hyprland):
 -- criticality.lua comes with the shell (programs.criticality-shell.hyprland).
 
-require("criticality").setup({
+local crit = require("criticality")
+-- Alt+Tab is the shell's window switcher where the shell has one; with an
+-- older build of it the keys cycle the windows, as they did
+local has_switcher = crit.keys.switcher ~= nil
+
+crit.setup({
     keys = {
+        switcher         = has_switcher and keys(vars.kbWindowCycleNext) or nil,
+        switcherBack     = has_switcher and keys(vars.kbWindowCyclePrev) or nil,
         launcher         = keys(vars.kbLauncher),
         lock             = keys(vars.kbLock),
         restoreLock      = keys(vars.kbRestoreLock),
@@ -219,8 +226,10 @@ create_bind(vars.kbTodoWs, fn.toggle("todo"))
 -----------------
 
 -- Groups (tabs)
-create_bind(vars.kbWindowCycleNext, hl.dsp.window.cycle_next(), repeating)
-create_bind(vars.kbWindowCyclePrev, hl.dsp.window.cycle_next({ next = false }), repeating)
+if not has_switcher then
+    create_bind(vars.kbWindowCycleNext, hl.dsp.window.cycle_next(), repeating)
+    create_bind(vars.kbWindowCyclePrev, hl.dsp.window.cycle_next({ next = false }), repeating)
+end
 create_bind(vars.kbWindowGroupCycleNext, hl.dsp.group.next(), repeating)
 create_bind(vars.kbWindowGroupCyclePrev, hl.dsp.group.prev(), repeating)
 create_bind(vars.kbToggleGroup, hl.dsp.group.toggle())
