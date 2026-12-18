@@ -49,6 +49,23 @@ in
     }
   );
 
+  # Monado 25.1.0 (nixpkgs) segfaults loading current SteamVR's Lighthouse
+  # driver, in Context::create, before it opens the headset (seen
+  # 2026-12-18, SteamVR build 25216780). Monado's main branch works with it.
+  # Back to pkgs.monado once a release after 25.1.0 is in nixpkgs.
+  # nixpkgs' one patch (cylinder layer height) is upstream now.
+  services.monado.package = pkgs.monado.overrideAttrs {
+    patches = [ ];
+    version = "25.1.0-unstable-2026-12-18";
+    src = pkgs.fetchFromGitLab {
+      domain = "gitlab.freedesktop.org";
+      owner = "monado";
+      repo = "monado";
+      rev = "c01b3277d3956609feecabf601b954142d44e18e";
+      hash = "sha256-NINnVEJ3roY6EKfpBucHsfIJZ+o2hSpEECrDcHN44f8=";
+    };
+  };
+
   environment.systemPackages = [
     pkgs.wayvr # the desktop's screens, in the headset
   ];

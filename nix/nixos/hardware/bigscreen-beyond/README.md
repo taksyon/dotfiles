@@ -8,7 +8,10 @@ been run with the headset: it was written before it was plugged in.
 - udev rules for the headset's USB interfaces (`35bd:0101`, `:4004`, `:0282`).
 - Patches NVIDIA's open kernel module so the headset's compressed (DSC)
   picture isn't rainbow static (`nvidia-bsb-dsc-fix.patch`, for driver 610+).
-- Monado as the OpenXR runtime (`../../apps/vr.nix`, now on legion7a too).
+- Monado as the OpenXR runtime (`../../apps/vr.nix`, now on legion7a too),
+  built from Monado's main branch: 25.1.0 segfaults loading current
+  SteamVR's Lighthouse driver (`Context::create`), before it reaches the
+  headset.
 - WayVR, which shows the desktop's screens inside the headset.
 
 ## First run
@@ -22,6 +25,15 @@ been run with the headset: it was written before it was plugged in.
    Hyprland should not list it in `hyprctl monitors all` (it is "non-desktop").
 4. `systemctl --user start monado`, then `journalctl --user -u monado -f`.
 5. `wayvr`.
+
+## Seen on vengeance (2026-12-18, on main, before switching to this branch)
+
+- The headset enumerates (`35bd:0101` Beyond, `35bd:0202` Bigeye,
+  `35bd:0105` audio strap, Valve radios, a Tundra tracker) and its display
+  is `card1-DP-1` on the RTX 4090, modes 5088x2544 and 3840x1920.
+- Hyprland lists it disabled at 0x0, as expected for a non-desktop screen.
+- Monado 25.1.0 crashed in the SteamVR driver. The build from main (this
+  branch) builds but has not been run with the headset yet.
 
 ## Open questions, in the order they will bite
 
