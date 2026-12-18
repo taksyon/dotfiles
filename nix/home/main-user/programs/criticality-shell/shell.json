@@ -3,7 +3,7 @@
         "scheme": "dark-high-contrast",
         "font": "Hack Nerd Font Propo",
         "sansFont": "Hack Nerd Font Propo",
-        "fontScale": 1.35,
+        "fontScale": 1,
         "iconFont": "Material Symbols Sharp",
         "animationSpeed": 1,
         "animateCore": false,
@@ -284,7 +284,18 @@
         "enabled": true,
         "size": 0.5,
         "reminders": true,
-        "subscriptions": [],
+        "subscriptions": [
+            {
+                "name": "iPhone",
+                "url": "webcal://p108-caldav.icloud.com/published/2/MTY3OTI1MzYyNjMxNjc5Mmm8LoZDYhMT_evT0uZCkiJY6199FyJDB5bv9P8vF9LBcW24u4ozuYtXB1sBJ-RLDGu0xM1CWK7abKGST_GVaeg",
+                "colour": "#5fa8ff"
+            },
+            {
+                "colour": "#a98bff",
+                "name": "Holidays",
+                "url": "webcal://api.worldpublicholiday.com/v1/holidays/calendar.ics?country=US&year=2026"
+            }
+        ],
         "refresh": 30
     },
     "terminal": {
@@ -339,6 +350,8 @@
         "enabled": true,
         "source": "shell",
         "volume": 0.5,
+        "speed": 1,
+        "followAnimation": false,
         "muted": [
             "tray-in"
         ],
