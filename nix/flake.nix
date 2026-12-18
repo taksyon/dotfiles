@@ -146,6 +146,11 @@
     {
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
 
+      # nix develop ~/.dotfiles/nix#pentest (devshells/pentest/README.md)
+      devShells.${system}.pentest = import ./devshells/pentest {
+        pkgs = nixpkgs.legacyPackages.${system};
+      };
+
       # one per folder in hosts/
       nixosConfigurations = lib.genAttrs (lib.attrNames (
         lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts)

@@ -31,7 +31,7 @@
     },
     "bar": {
         "persistent": true,
-        "width": 52,
+        "width": 160,
         "side": "left",
         "entries": [
             "logo",
@@ -283,7 +283,9 @@
     "calendar": {
         "enabled": true,
         "size": 0.5,
-        "reminders": true
+        "reminders": true,
+        "subscriptions": [],
+        "refresh": 30
     },
     "terminal": {
         "enabled": true,
@@ -348,7 +350,8 @@
     "wallpaper": {
         "enabled": true,
         "directory": "",
-        "colour": ""
+        "colour": "",
+        "live": false
     },
     "settings": {
         "size": 0.35
@@ -377,5 +380,14 @@
         "flakeInput": "nixpkgs",
         "flakeDays": 30,
         "history": 500
+    },
+    "colours": {
+        "fromWallpaper": false
+    },
+    "clock": {
+        "zones": []
+    },
+    "files": {
+        "inShell": false
     }
 }
