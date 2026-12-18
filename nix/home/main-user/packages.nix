@@ -39,7 +39,6 @@
     bat
     bat-extras.core
     betterdiscordctl
-    bibletime
     /*
         (brave.override {
           commandLineArgs = "--force-device-scale-factor=1.25";
