@@ -8,8 +8,11 @@
 # and the Wayland tools it needs. The config itself is ours, in Lua
 # (home/main-user/programs/hyprland), with criticality-shell as the shell.
 {
-  # The shell's system side: the GPU sampler for the performance page, a
-  # wrapper with CAP_PERFMON (pkgs/criticality-shell/nix/nixos-module.nix).
+  # The shell's system side (pkgs/criticality-shell/nix/nixos-module.nix):
+  # the GPU sampler for the performance page, a wrapper with CAP_PERFMON;
+  # the power panel's charge limit, whose sysfs files it hands to users; and
+  # DDC brightness for external screens (hardware.i2c; users.nix already
+  # puts everyone in the i2c group).
   # It wants its flake's `self` only for a default package, set here.
   imports = [
     (import ../../pkgs/criticality-shell/nix/nixos-module.nix {
@@ -20,6 +23,8 @@
     enable = true;
     package = pkgs.criticality-shell;
   };
+  programs.criticality-shell.chargeLimit.enable = true;
+  programs.criticality-shell.ddc.enable = true;
 
   programs.hyprland = {
     enable = true;
