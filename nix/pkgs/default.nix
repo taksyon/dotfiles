@@ -13,6 +13,10 @@ final: prev: {
   # hosts: rsync that folder over, --add-fixed there, rebuild locally.
   cider-2 = final.callPackage ./cider-2.nix { };
 
+  # Sensor hub firmware for yoga9i's accelerometers, out of Lenovo's Windows
+  # driver (hosts/yoga9i/hardware.nix)
+  ish-firmware-yoga9 = final.callPackage ./ish-firmware-yoga9.nix { };
+
   qt-qml-docs = final.callPackage ./qt-qml-docs.nix { };
   qml-tools = final.callPackage ./qml-tools.nix { };
 

@@ -335,7 +335,8 @@
         ],
         "horn": 6,
         "geiger": true,
-        "directory": "~/.dotfiles/assets/sounds/criticality"
+        "directory": "~/.dotfiles/assets/sounds/criticality",
+        "awake": "always"
     },
     "wallpaper": {
         "enabled": true,
@@ -343,7 +344,7 @@
         "colour": ""
     },
     "settings": {
-        "size": 0.25
+        "size": 0.35
     },
     "logging": {
         "enabled": true,

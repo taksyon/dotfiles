@@ -24,6 +24,9 @@
   hardware.firmware = [
     pkgs.sof-firmware
     pkgs.linux-firmware
+    # The sensor hub's own image, so the accelerometers (auto-rotate) come up;
+    # the generic one in linux-firmware is refused (pkgs/ish-firmware-yoga9.nix)
+    pkgs.ish-firmware-yoga9
   ];
 
   # prevents overheating on intel CPUs
