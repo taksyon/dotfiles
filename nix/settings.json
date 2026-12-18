@@ -2,7 +2,10 @@
   "_help": "Your values for this flake. Every key is explained in nix/README.md, under settings.json.",
   "user": {
     "name": "dylan",
-    "description": "dylan"
+    "description": "dylan",
+    "sshKeys": [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM9nsYWOpbk9YrfIHPHHBKpK8UYAnz2qimal+OjhZ0Fd yoga9i"
+    ]
   },
   "git": {
     "name": "dylan",

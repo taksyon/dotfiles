@@ -47,12 +47,15 @@
     openFirewall = false; # opened on tailscale0 only, see networking.nix
     settings = {
       PermitRootLogin = "no";
-      # TODO: set to false once each machine's key is in
-      # users.users.<you>.openssh.authorizedKeys.keys
-      PasswordAuthentication = true;
+      # Keys only, once settings.json lists any (user.sshKeys): a machine
+      # whose key isn't there can no longer get in, so list each one you
+      # log in from. With none listed a password still works, or nothing
+      # could log in at all.
+      PasswordAuthentication = (settings.user.sshKeys or [ ]) == [ ];
       KbdInteractiveAuthentication = false;
     };
   };
+  users.users.${settings.user.name}.openssh.authorizedKeys.keys = settings.user.sshKeys or [ ];
   services.locate.enable = true; # enables 'locate' command
 
   # Hopefully fix dynamically linked executables (mostly)

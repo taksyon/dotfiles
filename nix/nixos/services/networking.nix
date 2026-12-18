@@ -2,6 +2,11 @@
 
 {
   networking.networkmanager.enable = true;
+  # A made-up MAC address on Wi-Fi, the same one each time for a given
+  # network and a different one for every other: a network can't follow the
+  # card from place to place. A profile can still say otherwise (its
+  # cloned-mac-address: "permanent" for a router that knows the real one).
+  networking.networkmanager.wifi.macAddress = "stable";
 
   networking.useDHCP = false;
 

@@ -77,7 +77,14 @@ let
     profile="$HOME/${profileDir}"
     mkdir -p "$profile"
     ln -sfn ${userJs} "$profile/user.js"
-    exec firefox --new-instance --profile "$profile" --name i2p-browser "$@"
+    # The router is up only while this browser is (nixos/services/i2p.nix).
+    # A second window started while one is open leaves it to the first.
+    if systemctl is-active --quiet i2pd.service; then
+      exec firefox --new-instance --profile "$profile" --name i2p-browser "$@"
+    fi
+    systemctl start i2pd.service
+    firefox --new-instance --profile "$profile" --name i2p-browser "$@"
+    systemctl stop i2pd.service
   '';
 in
 {

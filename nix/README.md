@@ -37,6 +37,7 @@ the `settings` argument.
 | `user.name` | `"dylan"` | Your login name: the user account, its home (`/home/<name>`) and the home-manager user. |
 | `user.description` | `"Dylan"` | The account's full name, shown on the login screen. |
 | `git.name`, `git.email` | `"dylan"` | Your git identity (`programs.git`). |
+| `user.sshKeys` | `["ssh-ed25519 AAAA… laptop"]` | Public keys that may log in to your account over SSH (which is reachable over Tailscale only). One per machine you log in from: the line in its `~/.ssh/id_ed25519.pub`. With any listed, password login over SSH is off; with none, it stays on. |
 | `otherUsers` | `[{ "name": "alex" }]` | Friends and family on the same machines: see [Other users](#other-users). |
 | `dotfiles` | `".dotfiles"` | Where this repo is cloned, relative to your home. Live configs are symlinked into it, and the flake must be at `<dotfiles>/nix`. |
 | `timeZone` | `"America/New_York"` | `time.timeZone`; `timedatectl list-timezones` lists them. |

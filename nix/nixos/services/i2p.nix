@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, settings, ... }:
 
 # I2P router (i2pd, the C++ implementation). Browse .i2p sites with the
 # separate `i2p-browser` launcher (home/main-user/programs/i2p-browser.nix),
@@ -10,8 +10,13 @@
 #   127.0.0.1:4444         HTTP proxy  -> what the browser uses for .i2p
 #   127.0.0.1:4447         SOCKS proxy -> for other apps
 #
-# A fresh router needs ~5-10 minutes after first start to integrate into
-# the network before .i2p sites load reliably.
+# The router runs only while it is wanted: `i2p-browser` starts it and stops
+# it again when the browser is shut (the owner may start and stop this one
+# unit without a password, below). It is not up at boot, so its port is not
+# answering on every network the machine joins.
+#
+# A router needs ~5-10 minutes after it starts to integrate into the
+# network before .i2p sites load reliably.
 let
   # Console login password: generated once, root-only, and read by systemd
   # at service start, so it never lands in the world-readable Nix store.
@@ -58,6 +63,18 @@ in
     '';
   };
   systemd.services.i2pd.requires = [ "i2pd-console-password.service" ];
+  # on demand, not at boot
+  systemd.services.i2pd.wantedBy = lib.mkForce [ ];
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (action.id == "org.freedesktop.systemd1.manage-units"
+          && action.lookup("unit") == "i2pd.service"
+          && (action.lookup("verb") == "start" || action.lookup("verb") == "stop")
+          && subject.user == "${settings.user.name}") {
+        return polkit.Result.YES;
+      }
+    });
+  '';
 
   networking.firewall = {
     allowedTCPPorts = [ i2pPort ];
