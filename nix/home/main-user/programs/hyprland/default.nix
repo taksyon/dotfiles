@@ -26,42 +26,6 @@ let
       ./monitors/${host}.lua
     else
       ./monitors/default.lua;
-
-  # hypridle listeners per host (timeouts in seconds of no input).
-  # Hyprland's config is Lua, so hyprctl dispatch takes a Lua expression.
-  dpms = action: "hyprctl dispatch 'hl.dsp.dpms({ action = \"${action}\" })'";
-  idleListeners = {
-    # Desktop: lock and blank the screens, but keep running (downloads,
-    # servers); hibernate once it has been idle for an hour.
-    vengeance = [
-      {
-        timeout = 600;
-        on-timeout = "loginctl lock-session; ${dpms "disable"}";
-        on-resume = dpms "enable";
-      }
-      {
-        timeout = 3600;
-        on-timeout = "systemctl hibernate";
-      }
-    ];
-    # Laptops: lock, dim, then suspend-then-hibernate (the lid's action too,
-    # see nixos/roles/laptop.nix).
-    laptop = [
-      {
-        timeout = 800;
-        on-timeout = "loginctl lock-session";
-      }
-      {
-        timeout = 1200;
-        on-timeout = "brightnessctl -s set 1";
-        on-resume = "brightnessctl -r";
-      }
-      {
-        timeout = 1600;
-        on-timeout = "systemctl suspend-then-hibernate";
-      }
-    ];
-  };
 in
 {
   # Hyprland's config: our own Lua (hyprland.lua says what's where), linked
@@ -90,9 +54,9 @@ in
   # lock-session`, and with inhibit_sleep = 3 lets sleep go ahead only once
   # Hyprland reports the session locked.
   #
-  # Idle timeouts are here too, per host. hypridle honours Wayland idle
-  # inhibitors (video, the shell's keep-awake) and D-Bus ScreenSaver
-  # inhibits, but not plain music playback.
+  # No idle timeouts here any more: the shell counts them itself (dim, the
+  # vigilance count, lock, screens off, sleep), per host under idle.hosts in
+  # programs/criticality-shell/shell.json.
   services.hypridle = {
     enable = true;
     settings = {
@@ -100,7 +64,6 @@ in
         before_sleep_cmd = "loginctl lock-session";
         inhibit_sleep = 3;
       };
-      listener = idleListeners.${host} or idleListeners.laptop;
     };
   };
 }

@@ -5,7 +5,7 @@
         "sansFont": "Hack Nerd Font Propo",
         "fontScale": 1.35,
         "iconFont": "Material Symbols Sharp",
-        "animationSpeed": 0.85,
+        "animationSpeed": 1,
         "animateCore": false,
         "ambientFps": 5,
         "transparency": 0,
@@ -178,14 +178,29 @@
         "enabled": true
     },
     "idle": {
-        "enabled": false,
-        "dim": 0,
+        "enabled": true,
+        "dim": 300,
         "dimLevel": 10,
-        "lock": 600,
+        "lock": 800,
         "warning": 20,
-        "screenOff": 0,
-        "sleep": 0,
-        "sleepCommand": []
+        "screenOff": 1200,
+        "sleep": 1600,
+        "sleepCommand": [
+            "systemctl",
+            "suspend-then-hibernate"
+        ],
+        "hosts": {
+            "vengeance": {
+                "dim": 0,
+                "lock": 600,
+                "screenOff": 600,
+                "sleep": 3600,
+                "sleepCommand": [
+                    "systemctl",
+                    "hibernate"
+                ]
+            }
+        }
     },
     "displays": {
         "confirm": 15,
