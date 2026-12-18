@@ -45,9 +45,18 @@ in
       new=${config.programs.criticality-shell.package}
       export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
       hyprctl=/run/current-system/sw/bin/hyprctl
-      pid=$(${pkgs.procps}/bin/pgrep -u "$(id -u)" -f '[q]uickshell.*/share/criticality-shell' | head -n 1)
+      # Quickshell's list by shell ID finds a shell it relaunched after a
+      # crash, which has no arguments left for the pgrep pattern
+      shell=$(LC_ALL=C.UTF-8 "$new/bin/crit-shell" list --all --json 2>/dev/null \
+        | ${lib.getExe pkgs.jq} -r 'first(.[] | select(.shell_id == "criticality")) | "\(.pid) \(.config_path)"' || true)
+      if [ -n "$shell" ]; then
+        pid=''${shell%% *}
+        old=$(dirname "''${shell#* }")
+      else
+        pid=$(${pkgs.procps}/bin/pgrep -u "$(id -u)" -f '[q]uickshell.*/share/criticality-shell' | head -n 1)
+        [ -z "$pid" ] || old=$(tr '\0' '\n' < "/proc/$pid/cmdline" | grep -m 1 '/share/criticality-shell$' || true)
+      fi
       [ -n "$pid" ] && [ -x "$hyprctl" ] || exit 0
-      old=$(tr '\0' '\n' < "/proc/$pid/cmdline" | grep -m 1 '/share/criticality-shell$' || true)
       [ -n "$old" ] && [ "$old" != "$new/share/criticality-shell" ] || exit 0
 
       relock=
