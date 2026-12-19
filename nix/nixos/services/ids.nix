@@ -73,11 +73,33 @@ let
       # 755 at boot; overriding tmpfiles.rules would need mkForce on the list
       # every module shares)
       chmod 0750 ${logDir}
-      args=()
-      for i in "''${ifaces[@]}"; do args+=("--af-packet=$i"); done
+      # one af-packet entry per interface, each with a fanout group of its
+      # own: two interfaces in one group is refused ("failed to set fanout
+      # mode"), and the static config can't know the interfaces
+      inc=/run/suricata-interfaces.yaml
+      {
+        echo "%YAML 1.1"
+        echo "---"
+        echo "af-packet:"
+        n=0
+        for i in "''${ifaces[@]}"; do
+          echo "  - interface: $i"
+          echo "    cluster-id: $((99 - n))"
+          echo "    threads: ${toString cfg.threads}"
+          echo "    cluster-type: cluster_flow"
+          echo "    defrag: yes"
+          echo "    use-mmap: yes"
+          echo "    tpacket-v3: yes"
+          echo "    ring-size: 2048"
+          n=$((n + 1))
+        done
+      } > "$inc"
+      chmod 0644 "$inc"
       printf '%s\n' "''${ifaces[@]}" | sort -u > ${capturing}
+      # read by the shell's network panel (the service's umask is 0027)
+      chmod 0644 ${capturing}
       echo "capturing on: ''${ifaces[*]}"
-      exec ${suricata}/bin/suricata -c ${config.services.suricata.configFile} "''${args[@]}"
+      exec ${suricata}/bin/suricata -c ${config.services.suricata.configFile} --include "$inc" --af-packet
     '';
   };
 in
