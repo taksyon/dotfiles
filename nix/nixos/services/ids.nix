@@ -24,6 +24,22 @@ let
   # holding a default route when the service starts (Wi-Fi on the laptops).
   # Tunnels (VPN, tailscale) have no /sys/class/net/<if>/device and are
   # skipped: their traffic leaves through the physical one anyway.
+  defaultIfaces = pkgs.writeShellApplication {
+    name = "suricata-default-ifaces";
+    runtimeInputs = [
+      pkgs.iproute2
+      pkgs.gawk
+      pkgs.coreutils
+    ];
+    text = ''
+      ip -o route show default | awk '{for (i=1;i<NF;i++) if ($i=="dev") print $(i+1)}' |
+        sort -u | while read -r d; do [ -e "/sys/class/net/$d/device" ] && echo "$d"; done
+    '';
+  };
+
+  # What the running Suricata captures on, for the dispatcher to compare.
+  capturing = "/run/suricata-capture";
+
   start = pkgs.writeShellApplication {
     name = "suricata-start";
     runtimeInputs = [
@@ -35,10 +51,7 @@ let
       ifaces=(${lib.escapeShellArgs cfg.interfaces})
       if [ ''${#ifaces[@]} -eq 0 ]; then
         for _ in $(seq 60); do
-          mapfile -t ifaces < <(
-            ip -o route show default | awk '{for (i=1;i<NF;i++) if ($i=="dev") print $(i+1)}' |
-              sort -u | while read -r d; do [ -e "/sys/class/net/$d/device" ] && echo "$d"; done
-          )
+          mapfile -t ifaces < <(${lib.getExe defaultIfaces})
           [ ''${#ifaces[@]} -gt 0 ] && break
           sleep 5
         done
@@ -53,6 +66,7 @@ let
       chmod 0750 ${logDir}
       args=()
       for i in "''${ifaces[@]}"; do args+=("--af-packet=$i"); done
+      printf '%s\n' "''${ifaces[@]}" | sort -u > ${capturing}
       echo "capturing on: ''${ifaces[*]}"
       exec ${suricata}/bin/suricata -c ${config.services.suricata.configFile} "''${args[@]}"
     '';
@@ -157,6 +171,29 @@ in
       sharedscripts = true;
       postrotate = "${pkgs.systemd}/bin/systemctl kill -s HUP --kill-whom=main suricata.service || true";
     };
+
+    # Automatic capture follows the network: when NetworkManager brings a
+    # connection up or down and the physical default-route interfaces are no
+    # longer the ones Suricata captures on (Wi-Fi to ethernet, a dock), restart
+    # it. VPN up/down changes only the tunnel, which is skipped, so nothing
+    # restarts then. Losing every interface leaves it on the old one (af-packet
+    # just sees nothing) rather than failing; the next up moves it.
+    networking.networkmanager.dispatcherScripts = lib.mkIf (cfg.interfaces == [ ]) [
+      {
+        type = "basic";
+        source = pkgs.writeShellScript "suricata-follow-interface" ''
+          case "$2" in
+            up | down | dhcp4-change | dhcp6-change) ;;
+            *) exit 0 ;;
+          esac
+          now=$(${lib.getExe defaultIfaces})
+          [ -n "$now" ] || exit 0
+          [ "$now" = "$(cat ${capturing} 2>/dev/null)" ] && exit 0
+          echo "suricata: capture interfaces now $(echo $now), restarting"
+          ${pkgs.systemd}/bin/systemctl restart --no-block suricata.service
+        '';
+      }
+    ];
 
     users.users.${settings.user.name}.extraGroups = [
       "suricata" # eve.json
