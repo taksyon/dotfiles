@@ -32,6 +32,42 @@ in
     # settings left empty: shell.json is linked below so it hot-reloads
   };
 
+  # The effluent monitor's blocklist (netmon.blocklist in shell.json):
+  # FireHOL's level 1 set, known-bad addresses from several feeds merged,
+  # fetched once a day (and at login if a day was missed). A download that
+  # fails or comes back short leaves the last good copy; the shell watches
+  # the file and reads a new one as it lands.
+  systemd.user.services.firehol-blocklist = {
+    Unit.Description = "Fetch the FireHOL level 1 blocklist for the effluent monitor";
+    Service = {
+      Type = "oneshot";
+      ExecStart = toString (
+        pkgs.writeShellScript "firehol-blocklist" ''
+          set -eu
+          dir="''${XDG_DATA_HOME:-$HOME/.local/share}/criticality"
+          mkdir -p "$dir"
+          tmp=$(mktemp "$dir/.firehol.XXXXXX")
+          trap 'rm -f "$tmp"' EXIT
+          ${lib.getExe pkgs.curl} -fsSL --max-time 120 --retry 3 -o "$tmp" \
+            https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_level1.netset
+          # a real list has thousands of ranges; an error page has none
+          [ "$(grep -c '^[0-9]' "$tmp")" -ge 1000 ] || { echo "short list, kept the old one" >&2; exit 1; }
+          chmod 644 "$tmp"
+          mv -f "$tmp" "$dir/firehol_level1.netset"
+        ''
+      );
+    };
+  };
+  systemd.user.timers.firehol-blocklist = {
+    Unit.Description = "Daily FireHOL blocklist refresh";
+    Timer = {
+      OnCalendar = "daily";
+      RandomizedDelaySec = "1h";
+      Persistent = true;
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
   # A rebuild that changes the shell restarts the one on screen, so the new
   # build shows without Ctrl+Super+Alt+R. Activation runs outside the session
   # (home-manager-<user>.service), so the restart is handed to Hyprland, which

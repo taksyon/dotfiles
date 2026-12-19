@@ -31,7 +31,7 @@
     },
     "bar": {
         "persistent": true,
-        "width": 76,
+        "width": 100,
         "side": "left",
         "entries": [
             "logo",
@@ -198,7 +198,7 @@
             14444,
             31337
         ],
-        "blocklist": "",
+        "blocklist": "~/.local/share/criticality/firehol_level1.netset",
         "fanout": 60,
         "resolve": true
     },
