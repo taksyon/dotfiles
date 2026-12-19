@@ -207,7 +207,10 @@
             "enabled": true,
             "eve": "/var/log/suricata/eve.json",
             "minSeverity": 2,
-            "hold": 30
+            "hold": 30,
+            "quiet": [
+                "SSDP Amplification"
+            ]
         },
         "firewall": {
             "enabled": true,

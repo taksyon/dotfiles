@@ -91,6 +91,37 @@ local function toggle_special()
 end
 hl.gesture({ fingers = 3, direction = "up", action = toggle_special })
 
+-- A way out of a special workspace: a left click on the desktop behind it
+-- (the gaps round its windows, or anywhere on an empty one) puts it away.
+-- The click itself still goes where it was going (non_consuming). Not on
+-- the screen's reserved edges, which are the shell's bar and frame, and
+-- not over any window of the special workspace, floating ones included.
+local function special_click_out()
+    local special = hl.get_active_special_workspace()
+    if not special then return end
+    local mon = hl.get_monitor_at_cursor()
+    local pos = hl.get_cursor_pos()
+    if not mon or not pos then return end
+    local scale = mon.scale or 1
+    local w, h = mon.width / scale, mon.height / scale
+    if mon.transform and mon.transform % 2 == 1 then w, h = h, w end
+    local r = mon.reserved or {}
+    local x, y = pos.x - mon.x, pos.y - mon.y
+    if x < (r.left or 0) or y < (r.top or 0) or x >= w - (r.right or 0) or y >= h - (r.bottom or 0) then
+        return
+    end
+    for _, win in ipairs(hl.get_windows() or {}) do
+        local ws = win.workspace and win.workspace.name
+        if ws == special.name and win.mapped ~= false and win.at and win.size
+            and pos.x >= win.at.x and pos.x < win.at.x + win.size.x
+            and pos.y >= win.at.y and pos.y < win.at.y + win.size.y then
+            return
+        end
+    end
+    hl.dispatch(hl.dsp.workspace.toggle_special((special.name:gsub("^special:", ""))))
+end
+hl.bind("mouse:272", special_click_out, { non_consuming = true })
+
 -- 3-finger swipe left/right *while a special workspace is open*: cycle
 -- through the other special workspaces instead of the normal ones underneath.
 -- 3-finger horizontal is the live "workspace" swipe (top of this file), and a
