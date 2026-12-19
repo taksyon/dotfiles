@@ -131,6 +131,16 @@ in
         runmode = "workers";
         max-pending-packets = 1024;
         detect.profile = "low";
+        # ET Open and Suricata's own rules carry Modbus signatures, and
+        # Suricata refuses the whole rule set (its -T check fails, the service
+        # never starts) while the Modbus parser is off, which is its default.
+        # It only looks at port 502, so it costs nothing here.
+        # the stock suricata.yaml's 1 MB per stream; unset it is unlimited
+        stream.reassembly.depth = "1mb";
+        app-layer.protocols.modbus = {
+          enabled = "yes";
+          detection-ports.dp = 502;
+        };
         outputs = [
           {
             eve-log = {
@@ -157,6 +167,10 @@ in
         };
       };
     };
+
+    # nixpkgs' rule-update timer has no wantedBy, so it never ran on its
+    # own: only the boot-time service did
+    systemd.timers.suricata-update.wantedBy = [ "timers.target" ];
 
     systemd.services.suricata.serviceConfig = {
       ExecStart = lib.mkForce "!${lib.getExe start}";
