@@ -20,10 +20,11 @@ let
   suricata = config.services.suricata.package;
   logDir = config.services.suricata.settings."default-log-dir";
 
-  # The capture interfaces: the option's, or else every physical interface
-  # holding a default route when the service starts (Wi-Fi on the laptops).
-  # Tunnels (VPN, tailscale) have no /sys/class/net/<if>/device and are
-  # skipped: their traffic leaves through the physical one anyway.
+  # The capture interfaces: the option's, or else every interface holding a
+  # default route in any table when the service starts: the physical link
+  # (Wi-Fi on the laptops) and, with a VPN up, its tunnel. On the physical
+  # link a VPN's traffic is ciphertext no rule can read; on the tunnel it is
+  # the plain traffic. Dummies (Proton's kill-switch interface) are skipped.
   defaultIfaces = pkgs.writeShellApplication {
     name = "suricata-default-ifaces";
     runtimeInputs = [
@@ -32,8 +33,16 @@ let
       pkgs.coreutils
     ];
     text = ''
-      ip -o route show default | awk '{for (i=1;i<NF;i++) if ($i=="dev") print $(i+1)}' |
-        sort -u | while read -r d; do [ -e "/sys/class/net/$d/device" ] && echo "$d"; done
+      # every routing table: Proton and wg-quick keep the tunnel's default
+      # route in a table of their own
+      ip -o route show default table all | awk '{for (i=1;i<NF;i++) if ($i=="dev") print $(i+1)}' |
+        sort -u | while read -r d; do
+          if [ -e "/sys/class/net/$d/device" ]; then
+            echo "$d" # physical: Wi-Fi, ethernet
+          elif ip -d -o link show dev "$d" 2>/dev/null | grep -qE ' (wireguard|tun) '; then
+            echo "$d" # a VPN tunnel: the decrypted traffic
+          fi
+        done
     '';
   };
 
@@ -175,15 +184,16 @@ in
     # Automatic capture follows the network: when NetworkManager brings a
     # connection up or down and the physical default-route interfaces are no
     # longer the ones Suricata captures on (Wi-Fi to ethernet, a dock), restart
-    # it. VPN up/down changes only the tunnel, which is skipped, so nothing
-    # restarts then. Losing every interface leaves it on the old one (af-packet
+    # it, and likewise when a VPN tunnel comes up or goes, so the detector
+    # reads the tunnel's plain traffic rather than the link's ciphertext.
+    # Losing every interface leaves it on the old one (af-packet
     # just sees nothing) rather than failing; the next up moves it.
     networking.networkmanager.dispatcherScripts = lib.mkIf (cfg.interfaces == [ ]) [
       {
         type = "basic";
         source = pkgs.writeShellScript "suricata-follow-interface" ''
           case "$2" in
-            up | down | dhcp4-change | dhcp6-change) ;;
+            up | down | vpn-up | vpn-down | dhcp4-change | dhcp6-change) ;;
             *) exit 0 ;;
           esac
           now=$(${lib.getExe defaultIfaces})
