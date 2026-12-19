@@ -200,7 +200,29 @@
         ],
         "blocklist": "~/.local/share/criticality/firehol_level1.netset",
         "fanout": 60,
-        "resolve": true
+        "resolve": true,
+        "ids": {
+            "enabled": true,
+            "eve": "/var/log/suricata/eve.json",
+            "minSeverity": 2,
+            "hold": 30
+        },
+        "firewall": {
+            "enabled": true,
+            "burst": 10,
+            "window": 60,
+            "hold": 30,
+            "ignorePorts": [
+                67,
+                68,
+                137,
+                138,
+                139,
+                1900,
+                5353,
+                5355
+            ]
+        }
     },
     "polkit": {
         "enabled": true

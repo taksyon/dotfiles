@@ -19,6 +19,7 @@
     ../services/i2p.nix
     ../services/dashboard.nix
     ../services/netmon.nix
+    ../services/ids.nix
     ../hardware/upower.nix
     ../hardware/fwupd.nix
   ];

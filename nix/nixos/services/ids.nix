@@ -1,0 +1,166 @@
+{
+  config,
+  lib,
+  pkgs,
+  settings,
+  ...
+}:
+
+# Packet-level detector feed for the shell's effluent monitor, and firewall
+# logging for its annunciator.
+#
+# - Suricata in IDS mode (af-packet, nothing dropped) with the ET Open rules,
+#   refreshed daily by suricata-update. Alerts only, to
+#   /var/log/suricata/eve.json, readable by the "suricata" group (the owner is
+#   in it), rotated daily.
+# - Refused inbound connections logged by the firewall to the kernel log,
+#   prefix "refused connection: " (journalctl -k), one line per refused SYN.
+let
+  cfg = config.local.ids;
+  suricata = config.services.suricata.package;
+  logDir = config.services.suricata.settings."default-log-dir";
+
+  # The capture interfaces: the option's, or else every physical interface
+  # holding a default route when the service starts (Wi-Fi on the laptops).
+  # Tunnels (VPN, tailscale) have no /sys/class/net/<if>/device and are
+  # skipped: their traffic leaves through the physical one anyway.
+  start = pkgs.writeShellApplication {
+    name = "suricata-start";
+    runtimeInputs = [
+      pkgs.iproute2
+      pkgs.gawk
+      pkgs.coreutils
+    ];
+    text = ''
+      ifaces=(${lib.escapeShellArgs cfg.interfaces})
+      if [ ''${#ifaces[@]} -eq 0 ]; then
+        for _ in $(seq 60); do
+          mapfile -t ifaces < <(
+            ip -o route show default | awk '{for (i=1;i<NF;i++) if ($i=="dev") print $(i+1)}' |
+              sort -u | while read -r d; do [ -e "/sys/class/net/$d/device" ] && echo "$d"; done
+          )
+          [ ''${#ifaces[@]} -gt 0 ] && break
+          sleep 5
+        done
+      fi
+      if [ ''${#ifaces[@]} -eq 0 ]; then
+        echo "no default-route interface to capture on" >&2
+        exit 1
+      fi
+      # readable by the group, not the world (the module's tmpfiles make it
+      # 755 at boot; overriding tmpfiles.rules would need mkForce on the list
+      # every module shares)
+      chmod 0750 ${logDir}
+      args=()
+      for i in "''${ifaces[@]}"; do args+=("--af-packet=$i"); done
+      echo "capturing on: ''${ifaces[*]}"
+      exec ${suricata}/bin/suricata -c ${config.services.suricata.configFile} "''${args[@]}"
+    '';
+  };
+in
+{
+  options.local.ids = {
+    enable = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Suricata IDS (ET Open) and firewall refused-connection logging.";
+    };
+    interfaces = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      example = [ "wlp0s20f3" ];
+      description = "Interfaces Suricata captures on. Empty: the physical default-route ones at start.";
+    };
+    threads = lib.mkOption {
+      type = lib.types.ints.positive;
+      default = 2;
+      description = "af-packet capture/detect threads per interface.";
+    };
+  };
+
+  config = lib.mkIf cfg.enable {
+    networking.firewall = {
+      logRefusedConnections = true; # SYNs only: "refused connection: "
+      logRefusedPackets = false; # every packet floods the journal
+      logRefusedUnicastsOnly = true;
+    };
+
+    services.suricata = {
+      enable = true;
+      enabledSources = [ "et/open" ];
+      reloadOnRulesetUpdate = true;
+      settings = {
+        "host-mode" = "sniffer-only";
+        # "default" holds the settings; the interfaces come from suricata-start
+        af-packet = [
+          {
+            interface = "default";
+            threads = cfg.threads;
+            cluster-id = 99;
+            cluster-type = "cluster_flow";
+            defrag = "yes";
+            use-mmap = "yes";
+            tpacket-v3 = "yes";
+            ring-size = 2048;
+          }
+        ];
+        # pcre2 JIT, no unbounded flow tables: lean on a laptop
+        runmode = "workers";
+        max-pending-packets = 1024;
+        detect.profile = "low";
+        outputs = [
+          {
+            eve-log = {
+              enabled = true;
+              filetype = "regular";
+              filename = "eve.json";
+              community-id = true;
+              types = [
+                {
+                  alert = {
+                    payload = "no";
+                    packet = "no";
+                    metadata = true;
+                  };
+                }
+              ];
+            };
+          }
+        ];
+        logging.outputs = {
+          console.enable = true;
+          file.enable = false;
+          syslog.enable = false;
+        };
+      };
+    };
+
+    systemd.services.suricata.serviceConfig = {
+      ExecStart = lib.mkForce "!${lib.getExe start}";
+      RestartSec = 30;
+      UMask = "0027"; # eve.json 640 suricata:suricata
+      Nice = 10;
+      CPUWeight = 20;
+      IOSchedulingClass = "idle";
+    };
+
+    services.logrotate.settings.suricata = {
+      files = "${logDir}/*.json";
+      frequency = "daily";
+      rotate = 7;
+      compress = true;
+      delaycompress = true;
+      missingok = true;
+      notifempty = true;
+      su = "suricata suricata";
+      create = "0640 suricata suricata";
+      sharedscripts = true;
+      postrotate = "${pkgs.systemd}/bin/systemctl kill -s HUP --kill-whom=main suricata.service || true";
+    };
+
+    users.users.${settings.user.name}.extraGroups = [
+      "suricata" # eve.json
+      "systemd-journal" # journalctl -k, for the refused-connection lines
+    ];
+  };
+}
