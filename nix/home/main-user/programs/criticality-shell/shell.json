@@ -209,7 +209,7 @@
             "minSeverity": 2,
             "hold": 30,
             "quiet": [
-                "SSDP Amplification"
+                "SSDP Amplification", "D-Link SSDP ST Header"
             ]
         },
         "firewall": {

@@ -173,7 +173,11 @@ in
               types = [
                 {
                   alert = {
-                    payload = "no";
+                    # the bytes that tripped the rule, to tell a false positive
+                    # from the real thing (alerted packets only)
+                    payload = "yes";
+                    payload-printable = "yes";
+                    payload-buffer-size = "4kb";
                     packet = "no";
                     metadata = true;
                   };
