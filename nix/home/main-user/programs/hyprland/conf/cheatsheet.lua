@@ -81,6 +81,7 @@ local keybinds = {
         { "kbCalendar",                              "Calendar: entries and reminders" },
         { "kbClearNotifs",                           "Clear notifications" },
         { "kbTools",                                 "Tool rack: screenshot, text grab, colour, emoji, clipboard, cheatsheet" },
+        { "kbApps",                                  "Apparatus rack: every app the shell has" },
         { "kbClipboard",                             "Clipboard history (⇧Del erases an entry)" },
         { "kbClipboardPasteLatest",                  "Type out latest clipboard entry" },
         { "kbEmoji",                                 "Emoji picker" },

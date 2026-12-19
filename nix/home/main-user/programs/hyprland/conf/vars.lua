@@ -179,6 +179,7 @@ return {
     kbCalendar                 = "SUPER + SHIFT + K", -- the full calendar
     kbCheatsheet               = "SUPER + Slash", -- keybind/gesture cheatsheet
     kbTools                    = "SUPER + G",     -- the tool rack (and 4-finger spread)
+    kbApps                     = "SUPER + A",     -- the apparatus rack: every app the shell has
     kbLock                     = "SUPER + L",
     kbRestoreLock              = "SUPER + ALT + L",
     kbSleep                    = "SUPER + SHIFT + L",

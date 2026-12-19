@@ -78,6 +78,7 @@ crit.setup({
         calendar         = keys(vars.kbCalendar),
         cheatsheet       = keys(vars.kbCheatsheet),
         tools            = keys(vars.kbTools),
+        apps             = keys(vars.kbApps),
         clipboard        = keys(vars.kbClipboard),
         emoji            = keys(vars.kbEmoji),
         symbols          = keys(vars.kbSymbols),
