@@ -24,8 +24,17 @@ final: prev: {
   # pointer over an XWayland window reached the shell in that window's X11
   # pixels (x scale), so the shell saw it far from where it was. Drop once
   # upstream has it.
+  # And: screencopy sessions were never freed. One was kept for every client
+  # that had captured the screen, long after it exited, and at a fractional
+  # scale every frame of a region capture made a new one; the renderer walks
+  # them all for each texture, so the main thread ended up near a full core.
+  # Now a client's sessions stop when it disconnects, and a region's session
+  # is found again by the box that was asked for.
   hyprland = prev.hyprland.overrideAttrs (old: {
-    patches = (old.patches or [ ]) ++ [ ./hyprland-grab-x11-coords.patch ];
+    patches = (old.patches or [ ]) ++ [
+      ./hyprland-grab-x11-coords.patch
+      ./hyprland-screenshare-sessions.patch
+    ];
   });
 
   # Proton VPN: opening it while the tray copy runs shows the window, the

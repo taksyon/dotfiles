@@ -1,0 +1,102 @@
+diff --color -ru a/src/managers/screenshare/ScreenshareManager.cpp b/src/managers/screenshare/ScreenshareManager.cpp
+--- a/src/managers/screenshare/ScreenshareManager.cpp	2026-12-19 12:35:44.394188422 -0500
++++ b/src/managers/screenshare/ScreenshareManager.cpp	2026-12-19 12:35:44.434185415 -0500
+@@ -144,7 +144,8 @@
+             case SHARE_MONITOR: return session->m_session->m_monitor == monitor;
+             case SHARE_WINDOW: return session->m_session->m_window == window;
+             case SHARE_WORKSPACE: return session->m_session->m_workspace == ws;
+-            case SHARE_REGION: return session->m_session->m_monitor == monitor && session->m_session->m_captureBox == captureBox;
++            // (the box as requested: m_captureBox has been scaled to the monitor since)
++            case SHARE_REGION: return session->m_session->m_monitor == monitor && session->m_session->m_requestedCaptureBox == captureBox;
+             case SHARE_NONE:
+             default: return false;
+         }
+@@ -172,6 +173,7 @@
+         it = m_managedSessions.emplace(m_managedSessions.end(), makeUnique<SManagedSession>(std::move(session)));
+ 
+         auto& managed            = *it;
++        managed->watchClient(client);
+         managed->stoppedListener = managed->m_session->m_events.stopped.listen([managed = WP<SManagedSession>(managed)]() {
+             if (!managed)
+                 return;
+@@ -279,5 +281,28 @@
+ }
+ 
+ CScreenshareManager::SManagedSession::SManagedSession(UP<CScreenshareSession>&& session) : m_session(std::move(session)) {
+-    ;
++    wl_list_init(&m_clientDestroy.listener.link);
++    m_clientDestroy.listener.notify = &SManagedSession::onClientDestroy;
++    m_clientDestroy.parent          = this;
++}
++
++CScreenshareManager::SManagedSession::~SManagedSession() {
++    wl_list_remove(&m_clientDestroy.listener.link);
++    wl_list_init(&m_clientDestroy.listener.link);
++}
++
++void CScreenshareManager::SManagedSession::watchClient(wl_client* client) {
++    if (client)
++        wl_client_add_destroy_listener(client, &m_clientDestroy.listener);
++}
++
++void CScreenshareManager::SManagedSession::onClientDestroy(wl_listener* listener, void* data) {
++    SClientDestroy* wrap = wl_container_of(listener, wrap, listener);
++
++    // off the client's list first: stopping the session frees this
++    wl_list_remove(&wrap->listener.link);
++    wl_list_init(&wrap->listener.link);
++
++    if (wrap->parent && wrap->parent->m_session)
++        wrap->parent->m_session->stop();
+ }
+diff --color -ru a/src/managers/screenshare/ScreenshareManager.hpp b/src/managers/screenshare/ScreenshareManager.hpp
+--- a/src/managers/screenshare/ScreenshareManager.hpp	2026-12-19 12:35:44.394264397 -0500
++++ b/src/managers/screenshare/ScreenshareManager.hpp	2026-12-19 12:35:44.433717533 -0500
+@@ -6,6 +6,7 @@
+ }
+ 
+ #include <vector>
++#include <wayland-server-core.h>
+ #include "../../helpers/memory/Memory.hpp"
+ #include "../../protocols/types/Buffer.hpp"
+ #include "../../render/Framebuffer.hpp"
+@@ -80,6 +81,7 @@
+         PHLWINDOWREF                m_window;
+         SP<CWorkspaceCaptureSource> m_workspace;
+         CBox                        m_captureBox = {}; // given capture area in logical coordinates (see xdg_output)
++        CBox                        m_requestedCaptureBox = {}; // m_captureBox as the client gave it, before init() scales it
+ 
+         wl_client*                  m_client = nullptr;
+         std::string                 m_name   = "";
+@@ -255,9 +257,19 @@
+ 
+         struct SManagedSession {
+             SManagedSession(UP<CScreenshareSession>&& session);
++            ~SManagedSession();
++
++            // stop the session when its client disconnects
++            void                    watchClient(wl_client* client);
++            static void             onClientDestroy(wl_listener* listener, void* data);
+ 
+             UP<CScreenshareSession> m_session;
+             CHyprSignalListener     stoppedListener;
++
++            struct SClientDestroy {
++                wl_listener      listener;
++                SManagedSession* parent = nullptr;
++            } m_clientDestroy;
+         };
+ 
+         std::vector<UP<SManagedSession>> m_managedSessions;
+diff --color -ru a/src/managers/screenshare/ScreenshareSession.cpp b/src/managers/screenshare/ScreenshareSession.cpp
+--- a/src/managers/screenshare/ScreenshareSession.cpp	2026-12-19 12:35:44.394304151 -0500
++++ b/src/managers/screenshare/ScreenshareSession.cpp	2026-12-19 12:35:44.434404272 -0500
+@@ -47,6 +47,8 @@
+ 
+ CScreenshareSession::CScreenshareSession(PHLMONITOR monitor, CBox captureRegion, wl_client* client) :
+     m_type(SHARE_REGION), m_monitor(monitor), m_captureBox(captureRegion), m_client(client) {
++    m_requestedCaptureBox = captureRegion;
++
+     if UNLIKELY (!m_monitor)
+         return;
+ 
