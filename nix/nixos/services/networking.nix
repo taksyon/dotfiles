@@ -7,6 +7,9 @@
   # card from place to place. A profile can still say otherwise (its
   # cloned-mac-address: "permanent" for a router that knows the real one).
   networking.networkmanager.wifi.macAddress = "stable";
+  # OpenVPN profiles (an .ovpn imported from the shell's Network settings or
+  # nmcli); WireGuard needs no plugin
+  networking.networkmanager.plugins = [ pkgs.networkmanager-openvpn ];
 
   networking.useDHCP = false;
 
