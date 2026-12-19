@@ -277,7 +277,8 @@
         "directory": "",
         "autoSave": false,
         "editor": [],
-        "textLanguages": "eng"
+        "textLanguages": "eng",
+        "smartShapes": true
     },
     "controls": {
         "enabled": true,
@@ -341,6 +342,11 @@
                 "colour": "#a98bff",
                 "name": "Holidays",
                 "url": "webcal://api.worldpublicholiday.com/v1/holidays/calendar.ics?country=US&year=2026"
+            },
+            {
+                "colour": "#c8ced6",
+                "name": "Astronomical",
+                "url": "/home/dylan/.dotfiles/assets/calendars/astral-calendar.ics"
             }
         ],
         "refresh": 30
