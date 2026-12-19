@@ -80,6 +80,7 @@
     jdk25
     jq
 
+    kdePackages.kdenlive # video editor
     kitty
 
     lftp # FTP client
