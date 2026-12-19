@@ -143,7 +143,8 @@
             "preferred": [],
             "apps": [],
             "hidden": [],
-            "workspace": "music"
+            "workspace": "music",
+            "ciderToken": "~/.config/criticality/cider-token"
         }
     },
     "osd": {
