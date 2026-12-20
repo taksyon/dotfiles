@@ -33,6 +33,7 @@
         "persistent": true,
         "width": 100,
         "side": "left",
+        "height": 44,
         "entries": [
             "logo",
             "workspaces",
