@@ -16,7 +16,8 @@ hl.config({
         gaps_out        = vars.windowGapsOut,
         border_size     = vars.windowBorderSize,
 
-        col             = {
+
+        col = {
             active_border   = vars.activeWindowBorderColour,
             inactive_border = vars.inactiveWindowBorderColour,
         },
@@ -40,6 +41,7 @@ hl.config({
     decoration = {
         rounding       = vars.windowRounding,
         rounding_power = vars.windowRoundingPower,
+
 
         blur = {
             enabled           = vars.blurEnabled,
@@ -69,7 +71,7 @@ hl.config({
             border_locked_inactive = vars.inactiveWindowBorderColour,
         },
         groupbar = {
-            font_family               = "JetBrains Mono NF",
+            font_family               = "Hack Mono NF",
             font_size                 = 15,
             gradients                 = true,
             gradient_round_only_edges = false,
@@ -114,7 +116,8 @@ hl.config({
         -- installs it on every host). "none" would mute it.
         -- criticality-shell sets this to "none" at runtime and rings its own
         -- bell while its sounds have the floor (sounds.source = "shell").
-        bell_sound = "/etc/profiles/per-user/" .. (os.getenv("USER") or "") .. "/share/sounds/ocean/stereo/bell-window-system.oga",
+        bell_sound                   = "/etc/profiles/per-user/" ..
+            (os.getenv("USER") or "") .. "/share/sounds/ocean/stereo/bell-window-system.oga",
     },
 
     -- Let XWayland apps render at native resolution instead of being

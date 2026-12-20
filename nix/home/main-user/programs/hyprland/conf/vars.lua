@@ -11,75 +11,75 @@ return {
     ------------------
 
     -- Apps
-    terminal                   = "foot",
-    browser                    = "firefox",
-    editor                     = "code",
-    fileExplorer               = "thunar",
-    audioSettings              = "pavucontrol",
+    terminal                     = "foot",
+    browser                      = "firefox",
+    editor                       = "code",
+    fileExplorer                 = "thunar",
+    audioSettings                = "pavucontrol",
     -- What the star key at the bottom of the Yoga's side column starts
     -- (kbStarApp): any command
-    starApp                    = "foot",
+    starApp                      = "foot",
     -- What the star key by Insert presses in the active window (kbFavorites).
     -- No shortcut means "favourites" everywhere: this one opens the
     -- bookmarks in Firefox and the Chromium browsers. favoritesByClass
     -- overrides it for windows whose class contains the name.
-    favoritesShortcut          = { mods = "CTRL SHIFT", key = "O" },
-    favoritesByClass           = {
+    favoritesShortcut            = { mods = "CTRL SHIFT", key = "O" },
+    favoritesByClass             = {
         thunar = { mods = "CTRL", key = "B" }, -- the shortcuts side pane
     },
 
     -- Touchpad
-    touchpadDisableTyping      = true,
+    touchpadDisableTyping        = true,
     -- Global factor: only Quickshell's layer surfaces (criticality-shell)
     -- end up using it, since Qt scrolls 1:1 with what it gets. App windows
     -- get touchpadWindowScrollFactor instead (rule in conf/input.lua).
-    touchpadScrollFactor       = 1,
-    touchpadWindowScrollFactor = 0.3,
+    touchpadScrollFactor         = 1,
+    touchpadWindowScrollFactor   = 0.3,
     -- foot windows (foot, and the yazi/btop ones it's launched as): foot turns
     -- touchpad scroll into one wheel event per text line for TUI apps (yazi,
     -- btop, nvim), so 0.3 made them move one item per swipe. foot scales its
     -- own scrollback with scrollback.multiplier (shell.nix) instead.
     touchpadTerminalScrollFactor = 1,
-    gestureFingers             = 3,
-    workspaceSwipeFingers      = 3,
-    gestureFingersMore         = 4,
+    gestureFingers               = 3,
+    workspaceSwipeFingers        = 3,
+    gestureFingersMore           = 4,
 
     -- Blur
-    blurEnabled                = true,
-    blurSpecialWs              = false,
-    blurPopups                 = true,
-    blurInputMethods           = true,
-    blurSize                   = 8,
-    blurPasses                 = 2,
-    blurXray                   = false,
+    blurEnabled                  = true,
+    blurSpecialWs                = false,
+    blurPopups                   = true,
+    blurInputMethods             = true,
+    blurSize                     = 8,
+    blurPasses                   = 2,
+    blurXray                     = false,
 
     -- Shadow
-    shadowEnabled              = true,
-    shadowRange                = 15,
-    shadowRenderPower          = 4,
-    shadowColour               = "rgba(" .. scheme.inversePrimary .. "10)",
+    shadowEnabled                = true,
+    shadowRange                  = 15,
+    shadowRenderPower            = 4,
+    shadowColour                 = "rgba(" .. scheme.inversePrimary .. "10)",
 
     -- Gaps
-    workspaceGaps              = 20,
-    windowGapsIn               = 5,
-    windowGapsOut              = 10,
-    singleWindowGapsOut        = 20,
+    workspaceGaps                = 20,
+    windowGapsIn                 = 5,
+    windowGapsOut                = 10,
+    singleWindowGapsOut          = 20,
 
     -- Window styling
-    windowOpacity              = 0.95,
-    windowRounding             = 15,
-    windowRoundingPower        = 2,
-    windowBorderSize           = 1,
-    activeWindowBorderColour   = "rgba(" .. scheme.primary .. "e6)",
-    inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "11)",
+    windowOpacity                = 0.95,
+    windowRounding               = 15,
+    windowRoundingPower          = 2,
+    windowBorderSize             = 1,
+    activeWindowBorderColour     = "rgba(" .. scheme.primary .. "80)",
+    inactiveWindowBorderColour   = "rgba(" .. scheme.onSurfaceVariant .. "0A)",
 
     -- Misc
-    volumeStep                 = 5,
-    volumeMax                  = 150,
-    cursorTheme                = "Sweet-cursors",
-    cursorSize                 = 24,
-    sleepGestureCmd            = "systemctl suspend-then-hibernate",
-    specialWsCloseAny          = true,
+    volumeStep                   = 5,
+    volumeMax                    = 150,
+    cursorTheme                  = "Sweet-cursors",
+    cursorSize                   = 24,
+    sleepGestureCmd              = "systemctl suspend-then-hibernate",
+    specialWsCloseAny            = true,
 
     -- ━━━━━━━━━━━━━━━━━━
     --    ▖▖    ▌ ▘   ▌
@@ -89,120 +89,120 @@ return {
     -- ━━━━━━━━━━━━━━━━━━
 
     -- Modifier only, the actual binds will be mod + 0-9. These should be strings and not arrays.
-    kbGoToWs                   = "SUPER",
-    kbGoToWsGroup              = "CTRL + SUPER",
-    kbMoveWinToWs              = "SUPER + ALT",
-    kbMoveWinToWsSilent        = "SUPER + SHIFT",
-    kbMoveWinToWsGroup         = "CTRL + SUPER + ALT",
+    kbGoToWs                     = "SUPER",
+    kbGoToWsGroup                = "CTRL + SUPER",
+    kbMoveWinToWs                = "SUPER + ALT",
+    kbMoveWinToWsSilent          = "SUPER + SHIFT",
+    kbMoveWinToWsGroup           = "CTRL + SUPER + ALT",
 
     -- All the following binds can be either an array of binds to bind multiple keys, or a single string.
 
     -- Workspaces
-    kbMoveWinToWsSpecial       = { "SUPER + ALT + S", "CTRL + SUPER + SHIFT + Up" },
-    kbMoveWinFromWsSpecial     = "CTRL + SUPER + SHIFT + Down",
-    kbMoveWinToWsNext          = { "SUPER + ALT + mouse_down", "SUPER + ALT + Page_Down", "CTRL + SUPER + SHIFT + Right" },
-    kbMoveWinToWsPrev          = { "SUPER + ALT + mouse_up", "SUPER + ALT + Page_Up", "CTRL + SUPER + SHIFT + Left" },
-    kbNextWs                   = { "SUPER + mouse_down", "CTRL + SUPER + Right", "SUPER + Page_Down" },
-    kbPrevWs                   = { "SUPER + mouse_up", "CTRL + SUPER + Left", "SUPER + Page_Up" },
-    kbNextWsGroup              = "CTRL + SUPER + mouse_down",
-    kbPrevWsGroup              = "CTRL + SUPER + mouse_up",
+    kbMoveWinToWsSpecial         = { "SUPER + ALT + S", "CTRL + SUPER + SHIFT + Up" },
+    kbMoveWinFromWsSpecial       = "CTRL + SUPER + SHIFT + Down",
+    kbMoveWinToWsNext            = { "SUPER + ALT + mouse_down", "SUPER + ALT + Page_Down", "CTRL + SUPER + SHIFT + Right" },
+    kbMoveWinToWsPrev            = { "SUPER + ALT + mouse_up", "SUPER + ALT + Page_Up", "CTRL + SUPER + SHIFT + Left" },
+    kbNextWs                     = { "SUPER + mouse_down", "CTRL + SUPER + Right", "SUPER + Page_Down" },
+    kbPrevWs                     = { "SUPER + mouse_up", "CTRL + SUPER + Left", "SUPER + Page_Up" },
+    kbNextWsGroup                = "CTRL + SUPER + mouse_down",
+    kbPrevWsGroup                = "CTRL + SUPER + mouse_up",
 
     -- Window Group
-    kbWindowCycleNext          = "ALT + TAB",
-    kbWindowCyclePrev          = "SHIFT + ALT + TAB",
-    kbWindowGroupCycleNext     = "CTRL + ALT + TAB",
-    kbWindowGroupCyclePrev     = "CTRL + SHIFT + ALT + TAB",
-    kbUngroup                  = "SUPER + U",
-    kbToggleGroup              = "SUPER + Comma",
-    kbGroupLockActive          = "SUPER + SHIFT + Comma",
+    kbWindowCycleNext            = "ALT + TAB",
+    kbWindowCyclePrev            = "SHIFT + ALT + TAB",
+    kbWindowGroupCycleNext       = "CTRL + ALT + TAB",
+    kbWindowGroupCyclePrev       = "CTRL + SHIFT + ALT + TAB",
+    kbUngroup                    = "SUPER + U",
+    kbToggleGroup                = "SUPER + Comma",
+    kbGroupLockActive            = "SUPER + SHIFT + Comma",
 
     -- Window Actions
-    kbWindowDecreaseWidth      = { "SUPER + Minus", "SUPER + ALT + Left" },
-    kbWindowIncreaseWidth      = { "SUPER + Equal", "SUPER + ALT + Right" },
-    kbWindowDecreaseHeight     = { "SUPER + SHIFT + Minus", "SUPER + ALT + Up" },
-    kbWindowIncreaseHeight     = { "SUPER + SHIFT + Equal", "SUPER + ALT + Down" },
+    kbWindowDecreaseWidth        = { "SUPER + Minus", "SUPER + ALT + Left" },
+    kbWindowIncreaseWidth        = { "SUPER + Equal", "SUPER + ALT + Right" },
+    kbWindowDecreaseHeight       = { "SUPER + SHIFT + Minus", "SUPER + ALT + Up" },
+    kbWindowIncreaseHeight       = { "SUPER + SHIFT + Equal", "SUPER + ALT + Down" },
 
-    kbMoveWindow               = "SUPER + Z",
-    kbResizeWindow             = "SUPER + X",
-    kbCenterWindow             = "CTRL + SUPER + Backslash",
-    kbNormalizeWindow          = "CTRL + SUPER + ALT + Backslash",
-    kbWindowPip                = "SUPER + ALT + Backslash",
-    kbPinWindow                = "SUPER + P",
-    kbWindowFullscreen         = "SUPER + F",
-    kbWindowBorderedFullscreen = "SUPER + ALT + F",
-    kbToggleWindowFloating     = "SUPER + ALT + Space",
-    kbCloseWindow              = "SUPER + Q",
+    kbMoveWindow                 = "SUPER + Z",
+    kbResizeWindow               = "SUPER + X",
+    kbCenterWindow               = "CTRL + SUPER + Backslash",
+    kbNormalizeWindow            = "CTRL + SUPER + ALT + Backslash",
+    kbWindowPip                  = "SUPER + ALT + Backslash",
+    kbPinWindow                  = "SUPER + P",
+    kbWindowFullscreen           = "SUPER + F",
+    kbWindowBorderedFullscreen   = "SUPER + ALT + F",
+    kbToggleWindowFloating       = "SUPER + ALT + Space",
+    kbCloseWindow                = "SUPER + Q",
 
     -- Special workspaces toggles
-    kbSpecialWs                = "SUPER + S",
-    kbSystemMonitorWs          = "CTRL + SHIFT + Escape",
-    kbMusicWs                  = "SUPER + M",
-    kbCommunicationWs          = "SUPER + D",
-    kbTodoWs                   = "SUPER + R",
+    kbSpecialWs                  = "SUPER + S",
+    kbSystemMonitorWs            = "CTRL + SHIFT + Escape",
+    kbMusicWs                    = "SUPER + M",
+    kbCommunicationWs            = "SUPER + D",
+    kbTodoWs                     = "SUPER + R",
 
     -- Apps
-    kbTerminal                 = "SUPER + T",
-    kbBrowser                  = "SUPER + W",
-    kbEditor                   = "SUPER + C",
-    kbFileExplorer             = "SUPER + E",
-    kbAudioSettings            = { "CTRL + ALT + V", "XF86Launch2" }, -- and the speaker-with-a-gear key
-    kbStarApp                  = "XF86Launch1",   -- the star at the bottom of the side column (starApp)
-    kbFavorites                = "XF86Favorites", -- the star by Insert (favoritesShortcut)
+    kbTerminal                   = "SUPER + T",
+    kbBrowser                    = "SUPER + W",
+    kbEditor                     = "SUPER + C",
+    kbFileExplorer               = "SUPER + E",
+    kbAudioSettings              = { "CTRL + ALT + V", "XF86Launch2" }, -- and the speaker-with-a-gear key
+    kbStarApp                    = "XF86Launch1",                       -- the star at the bottom of the side column (starApp)
+    kbFavorites                  = "XF86Favorites",                     -- the star by Insert (favoritesShortcut)
 
     -- Utilities (screenshots: criticality-shell's shutter, then its preview)
-    kbScreenshotFreeze         = "Print",                   -- pick a region or window
-    kbScreenshotScreen         = "SUPER + Print",           -- the focused screen
-    kbScreenshotWindow         = "SUPER + SHIFT + S",       -- the active window
-    kbScreenshotRegion         = "SUPER + SHIFT + ALT + S", -- pick, like Print
-    kbRecord                   = "CTRL + ALT + R",
-    kbRecordSound              = "SUPER + ALT + R",
-    kbRecordRegion             = "SUPER + SHIFT + ALT + R",
-    kbColorPicker              = "SUPER + SHIFT + C",
+    kbScreenshotFreeze           = "Print",                   -- pick a region or window
+    kbScreenshotScreen           = "SUPER + Print",           -- the focused screen
+    kbScreenshotWindow           = "SUPER + SHIFT + S",       -- the active window
+    kbScreenshotRegion           = "SUPER + SHIFT + ALT + S", -- pick, like Print
+    kbRecord                     = "CTRL + ALT + R",
+    kbRecordSound                = "SUPER + ALT + R",
+    kbRecordRegion               = "SUPER + SHIFT + ALT + R",
+    kbColorPicker                = "SUPER + SHIFT + C",
 
     -- The scale of the screen under the pointer, a step at a time. Until
     -- Hyprland restarts or reloads its config: nothing is written down.
-    kbScreenZoomIn             = "CTRL + SUPER + Equal",
-    kbScreenZoomOut            = "CTRL + SUPER + Minus",
+    kbScreenZoomIn               = "CTRL + SUPER + Equal",
+    kbScreenZoomOut              = "CTRL + SUPER + Minus",
 
     -- Media
-    kbMediaToggle              = "CTRL + SUPER + Space",
-    kbMediaNext                = "CTRL + SUPER + SHIFT + Period", -- >
-    kbMediaPrev                = "CTRL + SUPER + SHIFT + Comma",  -- <
-    kbMediaStop                = "CTRL + SUPER + Backspace",
-    kbVolumeMute               = "SUPER + SHIFT + M",
+    kbMediaToggle                = "CTRL + SUPER + Space",
+    kbMediaNext                  = "CTRL + SUPER + SHIFT + Period", -- >
+    kbMediaPrev                  = "CTRL + SUPER + SHIFT + Comma",  -- <
+    kbMediaStop                  = "CTRL + SUPER + Backspace",
+    kbVolumeMute                 = "SUPER + SHIFT + M",
 
     -- Misc
-    kbLauncher                 = "SUPER + SUPER_L",
-    kbSession                  = "CTRL + ALT + Delete",
-    kbShowSidebar              = "SUPER + N",
-    kbClearNotifs              = "CTRL + ALT + C",
-    kbShowPanels               = "SUPER + K",     -- the dashboard
-    kbCalendar                 = "SUPER + SHIFT + K", -- the full calendar
-    kbCheatsheet               = "SUPER + Slash", -- keybind/gesture cheatsheet
-    kbTools                    = "SUPER + G",     -- the tool rack (and 4-finger spread)
-    kbApps                     = "SUPER + A",     -- the apparatus rack: every app the shell has
-    kbLock                     = "SUPER + L",
-    kbRestoreLock              = "SUPER + ALT + L",
-    kbSleep                    = "SUPER + SHIFT + L",
-    kbNightLight               = "XF86Launch3",   -- the eye key: the blue-light filter (gammastep) off / on
+    kbLauncher                   = "SUPER + SUPER_L",
+    kbSession                    = "CTRL + ALT + Delete",
+    kbShowSidebar                = "SUPER + N",
+    kbClearNotifs                = "CTRL + ALT + C",
+    kbShowPanels                 = "SUPER + K",         -- the dashboard
+    kbCalendar                   = "SUPER + SHIFT + K", -- the full calendar
+    kbCheatsheet                 = "SUPER + Slash",     -- keybind/gesture cheatsheet
+    kbTools                      = "SUPER + G",         -- the tool rack (and 4-finger spread)
+    kbApps                       = "SUPER + A",         -- the apparatus rack: every app the shell has
+    kbLock                       = "SUPER + L",
+    kbRestoreLock                = "SUPER + ALT + L",
+    kbSleep                      = "SUPER + SHIFT + L",
+    kbNightLight                 = "XF86Launch3", -- the eye key: the blue-light filter (gammastep) off / on
 
     -- The mode layer: this key locks it on, and the same key or Escape lets
     -- go (the bar shows a lamp meanwhile). While it is on, plain keys move
     -- around without Super; conf/keybinds.lua has the list. "code:248" is
     -- the Yoga's Fn+F9 "mode" key, which the kernel has no name for.
-    kbModeLayer                = "code:248",
-    modeLayerName              = "MODE",
+    kbModeLayer                  = "code:248",
+    modeLayerName                = "MODE",
 
     -- Clipboard (the shell's history; Shift+Delete there erases) and emoji picker
-    kbClipboard                = "SUPER + V",
-    kbClipboardPasteLatest     = "CTRL + SHIFT + ALT + V",
-    kbEmoji                    = "SUPER + Period",
-    kbSymbols                  = "SUPER + SHIFT + Period",
+    kbClipboard                  = "SUPER + V",
+    kbClipboardPasteLatest       = "CTRL + SHIFT + ALT + V",
+    kbEmoji                      = "SUPER + Period",
+    kbSymbols                    = "SUPER + SHIFT + Period",
 
     -- The special workspaces' apps (kbMusicWs and the rest): opening one
     -- starts what isn't running and fetches stray windows there (move).
     -- match: window fields that must contain these strings.
-    specialApps                = {
+    specialApps                  = {
         communication = {
             discord  = { match = { { class = "discord" } }, command = { "discord" }, move = true },
             whatsapp = { match = { { class = "whatsapp" } }, move = true },
