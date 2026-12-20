@@ -32,7 +32,7 @@
     "bar": {
         "persistent": true,
         "width": 100,
-        "side": "left",
+        "side": "right",
         "height": 59,
         "clickToOpen": true,
         "entries": [
@@ -335,6 +335,15 @@
     "calculator": {
         "enabled": true,
         "handle": true
+    },
+    "assistant": {
+        "enabled": true,
+        "handle": true,
+        "width": 520,
+        "command": "claude",
+        "model": "",
+        "codeModel": "",
+        "directory": "~"
     },
     "timer": {
         "enabled": true,
