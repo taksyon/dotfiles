@@ -170,6 +170,7 @@ local gestures = {
         { "",          3, "swipe ← →",       "…with a special workspace open: ← next / → previous special workspace" .. special_cycle },
         { "",          3, "swipe ↑",         "Toggle scratchpad / close open special workspace" },
         { "",          3, "swipe ↓",         "Screenshot region to clipboard" },
+        { "",          3, "swipe",           "…with a floating window in front: move it (the swipes above then need a tiled window or the desktop in front)" },
         { "",          3, "pinch",           "Toggle fullscreen" },
         { "",          3, "spread + twist",  "Volume knob (clockwise = louder)" },
         { "",          3, "spread + slide",  "Next track (right) / previous (left)" },

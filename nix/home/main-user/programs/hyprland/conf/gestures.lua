@@ -262,19 +262,36 @@ local function cycle_special(step)
     if step < 0 then special_anim("bottom") end
 end
 
-local special_swipe_mode = false
-local function set_special_swipe(on)
-    if on == special_swipe_mode then return end
-    special_swipe_mode = on
-    if on then
-        hl.gesture({ fingers = 3, direction = "horizontal", action = "unset" })
-        hl.gesture({ fingers = 3, direction = "left", action = function() cycle_special(1) end })
-        hl.gesture({ fingers = 3, direction = "right", action = function() cycle_special(-1) end })
-    else
-        hl.gesture({ fingers = 3, direction = "left", action = "unset" })
-        hl.gesture({ fingers = 3, direction = "right", action = "unset" })
-        hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+-- What a plain 3-finger swipe does depends on what is in front of you:
+--   "normal"   left/right the live workspace swipe, up the scratchpad, down
+--              a region screenshot (registered as this file loads)
+--   "special"  a special workspace is open: left/right walk the specials
+--   "float"    the active window floats: a swipe any way drags it about
+--              (the built-in "move", as SUPER + 3 fingers does for any
+--              window). Workspaces, the scratchpad and the screenshot are a
+--              tiled window or the desktop away (or their keys).
+-- A built-in gesture can't be conditional, so the bindings are swapped when
+-- the state changes. swipe_bindings is filled in further down, once every
+-- action it names exists; until then the bindings are the file's own.
+local swipe_mode, special_open = "normal", false
+local swipe_bindings = nil
+local function refresh_swipes()
+    if not swipe_bindings then return end
+    local win = hl.get_active_window()
+    local mode = (win and win.floating and win.mapped ~= false) and "float"
+        or special_open and "special" or "normal"
+    if mode == swipe_mode then return end
+    for _, b in ipairs(swipe_bindings[swipe_mode]) do
+        hl.gesture({ fingers = 3, direction = b[1], action = "unset" })
     end
+    for _, b in ipairs(swipe_bindings[mode]) do
+        hl.gesture({ fingers = 3, direction = b[1], action = b[2] })
+    end
+    swipe_mode = mode
+end
+local function set_special_swipe(on)
+    special_open = on
+    refresh_swipes()
 end
 
 hl.on("workspace.special_active", function(ws)
@@ -378,6 +395,42 @@ local function region_screenshot()
     sh([[crit-shell ipc call screenshot clip || grim -g "$(slurp)" - | wl-copy]])
 end
 hl.gesture({ fingers = 3, direction = "down", action = region_screenshot })
+
+-- The three sets of plain 3-finger swipes (see refresh_swipes above), and
+-- the events that can change which one is wanted: another window in front,
+-- or the one in front put to float or tile.
+swipe_bindings = {
+    normal = {
+        { "horizontal", "workspace" },
+        { "up",         toggle_special },
+        { "down",       region_screenshot },
+    },
+    special = {
+        { "left",  function() cycle_special(1) end },
+        { "right", function() cycle_special(-1) end },
+        { "up",    toggle_special },
+        { "down",  region_screenshot },
+    },
+    float = {
+        { "swipe", "move" },
+    },
+}
+-- (after the event has settled: the window list still has the old state
+-- inside the handler)
+local swipes_pending = false
+local function schedule_swipes()
+    if swipes_pending then return end
+    swipes_pending = true
+    hl.timer(function()
+        swipes_pending = false
+        refresh_swipes()
+    end, { timeout = 30, type = "oneshot" })
+end
+for _, event in ipairs({ "window.active", "window.update_rules", "window.update_state", "window.open",
+    "window.close", "window.move_to_workspace", "workspace.active" }) do
+    hl.on(event, schedule_swipes)
+end
+refresh_swipes()
 
 ---------------------------------------------------------------------------
 -- 3. Live Lua gestures (react continuously while your fingers move)
