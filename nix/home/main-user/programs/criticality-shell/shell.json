@@ -254,6 +254,8 @@
             "systemctl",
             "suspend-then-hibernate"
         ],
+        "holdOnAudio": true,
+        "holdOnVideo": true,
         "hosts": {
             "vengeance": {
                 "dim": 0,
