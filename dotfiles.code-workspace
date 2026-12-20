@@ -15,5 +15,15 @@
         "Lua.runtime.version": "Lua 5.4",
         "Lua.workspace.library": ["/run/current-system/sw/share/hypr/stubs"],
         "Lua.workspace.checkThirdParty": false,
+        // CMake Tools configures criticality-shell inside its flake's
+        // devShell (nix-env-selector loads it): Qt from the system or user
+        // profile isn't whole (no libexec tools, no GL headers), and a
+        // configure against it fails with Qt6::qmlaotstats missing and
+        // Qt6Quick NOT FOUND. The same is in .vscode/settings.json (not in
+        // git) for the folder opened on its own.
+        "cmake.sourceDirectory": "/home/dylan/.dotfiles/nix/pkgs/criticality-shell",
+        "cmake.buildDirectory": "/home/dylan/.dotfiles/nix/pkgs/criticality-shell/build",
+        "nixEnvSelector.nixFile": "/home/dylan/.dotfiles/nix/pkgs/criticality-shell/flake.nix",
+        "nixEnvSelector.useFlakes": true,
     },
 }
