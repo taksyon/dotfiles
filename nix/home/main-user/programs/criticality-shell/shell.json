@@ -32,7 +32,7 @@
     "bar": {
         "persistent": true,
         "width": 100,
-        "side": "left",
+        "side": "right",
         "entries": [
             "logo",
             "workspaces",
@@ -214,7 +214,8 @@
             "minSeverity": 2,
             "hold": 30,
             "quiet": [
-                "SSDP Amplification", "D-Link SSDP ST Header"
+                "SSDP Amplification",
+                "D-Link SSDP ST Header"
             ]
         },
         "firewall": {
