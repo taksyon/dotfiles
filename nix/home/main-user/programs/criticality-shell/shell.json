@@ -36,14 +36,14 @@
         "height": 59,
         "entries": [
             "launcher",
-            "logo",
             "workspaces",
             "activeWindow",
             "spacer",
             "tray",
             "status",
             "clock",
-            "power"
+            "power",
+            "logo"
         ],
         "excludedScreens": [],
         "workspaces": {
