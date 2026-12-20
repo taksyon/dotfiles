@@ -198,6 +198,13 @@ in
     # own: only the boot-time service did
     systemd.timers.suricata-update.wantedBy = [ "timers.target" ];
 
+    # The reload fires (OnSuccess of the rule update) while Suricata is still
+    # loading ~54k rules, which takes ~15 s after systemd calls it active
+    # (Type=simple). Its command socket isn't there yet, suricatasc fails and
+    # the unit stays "failed". Wait for the socket first.
+    systemd.services.suricata-blocking-reload.serviceConfig.ExecStartPre =
+      "${pkgs.runtimeShell} -c 'for _ in $(seq 120); do [ -S /var/run/suricata/suricata-command.socket ] && exit 0; sleep 1; done; exit 1'";
+
     systemd.services.suricata.serviceConfig = {
       ExecStart = lib.mkForce "!${lib.getExe start}";
       RestartSec = 30;
