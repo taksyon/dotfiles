@@ -27,7 +27,9 @@
     "border": {
         "thickness": 8,
         "rounding": 14,
-        "brackets": true
+        "brackets": true,
+        "tools": "bay",
+        "toolsDwell": 180
     },
     "bar": {
         "persistent": true,
