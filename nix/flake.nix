@@ -26,13 +26,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Every VS Code Marketplace / Open VSX extension as a package, for the
-    # ones nixpkgs' vscode-extensions doesn't have (home/main-user/programs/vscode.nix).
-    nix-vscode-extensions = {
-      url = "github:nix-community/nix-vscode-extensions";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Zen Browser, which nixpkgs doesn't package: the community flake's
     # build of the upstream releases (home/main-user/programs/zen-browser.nix).
     zen-browser = {
