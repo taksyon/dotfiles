@@ -51,7 +51,7 @@ lib.mkIf (screen != null) {
   # focus (the text-input protocol: GTK, Qt 6, Firefox, foot) if the screen
   # was the last thing used: touch-gestures writes "touch" or "keys" to
   # $XDG_RUNTIME_DIR/criticality-input, the file the shell watches. By hand:
-  # `crit-shell ipc call osk toggle`, or a swipe up from the bottom edge.
+  # `crit-shell ipc call osk toggle` (no edge swipe brings it up).
   # No other input method may run beside it (squeekboard, fcitx5, ibus):
   # Wayland gives a seat one.
 }

@@ -605,14 +605,14 @@ local touch = {
 -- bar.side): on the top or bottom, what that edge did moves to the left
 -- edge the bar has left. So a top bar gives top = launcher, left =
 -- dashboard (it also comes down at a stroke down from the bar's lower edge,
--- the shell's own); a bottom bar gives bottom = launcher, left = keyboard.
--- A right bar keeps the plain set.
+-- the shell's own); a bottom bar gives bottom = launcher, left = nothing.
+-- A right bar keeps the plain set. The bottom edge does nothing: the
+-- on-screen keyboard comes up by itself in a text field (and by hand with
+-- `crit-shell ipc call osk toggle`).
 local edge_actions = {
     top    = { "dashboard toggle", "Dashboard" },
     left   = { "launcher toggle", "Launcher" },
     right  = { "notifs toggle", "Event log" },
-    -- the shell's on-screen keyboard, for when it didn't come up by itself
-    bottom = { "osk toggle", "On-screen keyboard" },
 }
 
 -- The shell's bar.side, read from its shell.json at each swipe (a change
@@ -672,5 +672,9 @@ end
 -- cheatsheet is written, at a config load).
 return {
     special_order = special_order,
-    edge_name = function(edge) return edge_action(edge)[2] end,
+    -- nil for an edge that does nothing
+    edge_name = function(edge)
+        local e = edge_action(edge)
+        return e and e[2]
+    end,
 }
