@@ -13,8 +13,9 @@
 let
   screen = lib.findFirst (s: s.touch or false) null (settings.monitors.${host} or [ ]);
 
-  # Multi-finger swipes and pinches, and one-finger swipes in from an edge
-  # (Hyprland has gestures for touchpads only), passed to touch_gesture() in
+  # Multi-finger swipes and pinches (Hyprland has gestures for touchpads
+  # only; one finger at the screen's edges is criticality-shell's), passed
+  # to touch_gesture() in
   # programs/hyprland/conf/gestures.lua, which says what each one does. It
   # also tells the shell's on-screen keyboard whether the screen or a
   # hardware keyboard was used last (see below). See touch-gestures.py;

@@ -138,16 +138,6 @@ local keybinds = {
 -- loaded module).
 local ok_g, g = pcall(require, "conf.gestures")
 local special_order = ok_g and type(g) == "table" and g.special_order or {}
--- the edge swipes follow the bar (bar.side); the plain set if it can't say
-local plain_edges = { top = "Dashboard", left = "Launcher", right = "Event log" }
--- nil for an edge that does nothing
-local function edge_name(edge)
-    if ok_g and type(g) == "table" and g.edge_name then
-        local ok, name = pcall(g.edge_name, edge)
-        if ok then return name end
-    end
-    return plain_edges[edge]
-end
 local special_labels = {}
 for i, n in ipairs(special_order) do
     special_labels[i] = n == "special" and "scratchpad" or n
@@ -200,16 +190,9 @@ if has_touch then
         { "", 4, "swipe ← →",        "Carry window to next / previous workspace" },
         { "", 4, "pinch",            "Close window" },
         { "", 4, "spread",           "Tool rack" },
+        { "", 1, "tap / stroke at a drawer's edge", "Bring that drawer out (the shell's frame)" },
         { "", 2, "drag on its keys", "Move the on-screen keyboard" },
     } })
-    -- the edges that do something, with the bar where it is now
-    local rows = gestures[2][2]
-    for _, edge in ipairs({ "top", "left", "right", "bottom" }) do
-        local name = edge_name(edge)
-        if name then
-            table.insert(rows, #rows, { "", 1, "from " .. edge .. " edge", name })
-        end
-    end
 end
 
 ---------------------------------------------------------------------------

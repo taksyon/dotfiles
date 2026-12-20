@@ -567,10 +567,11 @@ hl.gesture({
 -- through `hyprctl eval`, once per gesture, when it's clear which one it is:
 --   touch_gesture("swipe", fingers, "left" | "right" | "up" | "down")   3+ fingers
 --   touch_gesture("pinch", fingers, "in" | "out")                       3+ fingers
---   touch_gesture("edge", 1, "left" | "right" | "top" | "bottom")       one finger in from that edge
 -- Directions are as seen on screen, whichever way it's turned. The same set
 -- as the touchpad's where there is one; nothing here follows the fingers.
--- One and two fingers are left to the apps (tap, scroll, pinch to zoom).
+-- One and two fingers are left to the apps (tap, scroll, pinch to zoom),
+-- and one at the screen's edges to criticality-shell, whose frame takes a
+-- tap or a stroke at a drawer's place there and brings that drawer out.
 local function shell(call)
     return function() sh("crit-shell ipc call " .. call) end
 end
@@ -599,58 +600,8 @@ local touch = {
     ["pinch:4:out"]   = shell("tools toggle"),
 }
 
--- One finger in from an edge: what lives on that side, as laid out for the
--- bar on the left, where a swipe in across the bar brings the launcher. The
--- bar's edge keeps the launcher wherever the bar stands (criticality-shell's
--- bar.side): on the top or bottom, what that edge did moves to the left
--- edge the bar has left. So a top bar gives top = launcher, left =
--- dashboard (it also comes down at a stroke down from the bar's lower edge,
--- the shell's own); a bottom bar gives bottom = launcher, left = nothing.
--- A right bar keeps the plain set. The bottom edge does nothing: the
--- on-screen keyboard comes up by itself in a text field (and by hand with
--- `crit-shell ipc call osk toggle`).
-local edge_actions = {
-    top    = { "dashboard toggle", "Dashboard" },
-    left   = { "launcher toggle", "Launcher" },
-    right  = { "notifs toggle", "Event log" },
-}
-
--- The shell's bar.side, read from its shell.json at each swipe (a change
--- there needs no reload here): the path the shell reads, the setting
--- found with a pattern rather than a JSON parser.
-local function bar_side()
-    local path = os.getenv("CRITICALITY_CONFIG")
-    if not path or path == "" then
-        path = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/criticality/shell.json"
-    end
-    local f = io.open(path, "r")
-    if not f then return "left" end
-    local text = f:read("a")
-    f:close()
-    local side = text:match('"bar"%s*:%s*{.-"side"%s*:%s*"(%a+)"')
-    if side == "right" or side == "top" or side == "bottom" then return side end
-    return "left"
-end
-
-local function edge_action(edge)
-    local side = bar_side()
-    if side == "top" or side == "bottom" then
-        if edge == side then
-            edge = "left"
-        elseif edge == "left" then
-            edge = side
-        end
-    end
-    return edge_actions[edge]
-end
-
 -- A global, so `hyprctl eval` finds it.
 function touch_gesture(kind, fingers, direction)
-    if kind == "edge" then
-        local e = edge_action(direction)
-        if e then sh("crit-shell ipc call " .. e[1]) end
-        return
-    end
     local action = touch[kind .. ":" .. fingers .. ":" .. direction]
     if action then action() end
 end
@@ -667,14 +618,7 @@ end
 -- } })
 
 -- For cheatsheet.lua (require("conf.gestures") returns this): the special
--- workspace cycle order, so the cheatsheet shows it without its own copy,
--- and what each edge swipe does with the bar where it is now (read when the
--- cheatsheet is written, at a config load).
+-- workspace cycle order, so the cheatsheet shows it without its own copy.
 return {
     special_order = special_order,
-    -- nil for an edge that does nothing
-    edge_name = function(edge)
-        local e = edge_action(edge)
-        return e and e[2]
-    end,
 }

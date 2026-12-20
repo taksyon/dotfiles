@@ -2,8 +2,9 @@
 """Touchscreen gestures, and the on-screen keyboard's cue, for Hyprland.
 
 Hyprland has gestures for touchpads only (hl.gesture), so this watches the
-touchscreen itself: several fingers swiping or pinching, and one finger
-swiping in from an edge. What each one does is in Hyprland's config
+touchscreen itself: several fingers swiping or pinching. (One finger is
+left alone: the apps have it, and the shell's own frame takes taps and
+strokes at its edges.) What each one does is in Hyprland's config
 (conf/gestures.lua, the touch table): a recognised gesture is passed on as
 
     hyprctl eval 'touch_gesture("swipe", 3, "up")'
@@ -22,7 +23,6 @@ and read, while the last thing used was the screen.
 
     TOUCH_OUTPUT    output the touchscreen is on (default: the first one)
     TOUCH_SWIPE_MM  how far the fingers travel for a swipe (default 15)
-    TOUCH_EDGE_MM   how close to the edge an edge swipe starts (default 5)
     TOUCH_OSK       0 to leave the keyboard's cue alone
     TOUCH_INPUT_FILE  where the cue goes (default:
                     $XDG_RUNTIME_DIR/criticality-input, the shell's osk.inputFile)
@@ -47,7 +47,6 @@ import time
 
 OUTPUT = os.environ.get("TOUCH_OUTPUT", "")
 SWIPE_MM = float(os.environ.get("TOUCH_SWIPE_MM", "15"))
-EDGE_MM = float(os.environ.get("TOUCH_EDGE_MM", "5"))
 OSK = os.environ.get("TOUCH_OSK", "1") != "0"
 DRY_RUN = bool(os.environ.get("TOUCH_DRY_RUN"))
 
@@ -94,20 +93,16 @@ class Recogniser:
 
         ("swipe", fingers, "left" | "right" | "up" | "down")   3+ fingers
         ("pinch", fingers, "in" | "out")                       3+ fingers
-        ("edge", 1, "left" | "right" | "top" | "bottom")       the edge it came from
         ("tap", 1, "")
 
     One gesture at most per touch: from the first finger down to the last
-    one up. Swipes, pinches and edge swipes fire as soon as they are clear;
+    one up. Swipes and pinches fire as soon as they are clear;
     a finger lifting first settles it on where the fingers had got to.
     """
 
-    def __init__(self, width, height, swipe=15.0, edge=5.0):
+    def __init__(self, width, height, swipe=15.0):
         self.width, self.height = width, height
         self.swipe = swipe  # mm the fingers' centre travels
-        self.edge = edge  # mm from an edge an edge swipe starts within
-        self.edge_travel = 18.0  # mm inwards
-        self.edge_time = 0.8  # s
         self.tap = 5.0  # mm a tap may wander
         self.tap_time = 0.6  # s
         # Fingers land a few ms apart: wait this long after the last one
@@ -158,29 +153,17 @@ class Recogniser:
         self.last = dict(points)
         result = None
         if n == 1:
-            result = self.edge_swipe(points[next(iter(points))], now)
+            self.wander(points[next(iter(points))])
         elif n >= 3 and now - self.since >= self.settle:
             result = self.classify(self.origin, points)
         if result:
             self.done = True
         return result
 
-    def edge_swipe(self, p, now):
+    def wander(self, p):
+        """How far one finger has got from where it landed (a tap stays put)."""
         x0, y0 = self.start
-        dx, dy = p[0] - x0, p[1] - y0
-        self.travel = max(self.travel, math.hypot(dx, dy))
-        if now - self.began > self.edge_time:
-            return None
-        far, straight = self.edge_travel, 1.5
-        if x0 <= self.edge and dx >= far and dx >= straight * abs(dy):
-            return ("edge", 1, "left")
-        if x0 >= self.width - self.edge and -dx >= far and -dx >= straight * abs(dy):
-            return ("edge", 1, "right")
-        if y0 <= self.edge and dy >= far and dy >= straight * abs(dx):
-            return ("edge", 1, "top")
-        if y0 >= self.height - self.edge and -dy >= far and -dy >= straight * abs(dx):
-            return ("edge", 1, "bottom")
-        return None
+        self.travel = max(self.travel, math.hypot(p[0] - x0, p[1] - y0))
 
     @staticmethod
     def spread(points):
@@ -226,21 +209,18 @@ ROTATIONS = [
     (0, -1, -1, 0),  # flipped 270°
 ]
 VECTORS = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
-EDGES = {"top": "up", "bottom": "down", "left": "left", "right": "right"}
 
 
 def on_screen(gesture, transform):
     """The gesture with its direction as seen on a screen with this transform."""
     kind, fingers, where = gesture
-    name = EDGES[where] if kind == "edge" else where
+    name = where
     if name not in VECTORS:
         return gesture
     a, b, c, d = ROTATIONS[transform if 0 <= transform < len(ROTATIONS) else 0]
     x, y = VECTORS[name]
     turned = (a * x + b * y, c * x + d * y)
     name = next(k for k, v in VECTORS.items() if v == turned)
-    if kind == "edge":
-        name = next(k for k, v in EDGES.items() if v == name)
     return (kind, fingers, name)
 
 
@@ -541,7 +521,7 @@ def main():
             pointing[dev.fd] = dev
             poller.register(dev.fd, select.EPOLLIN)
             if dev.kind == "touch":
-                recognisers[dev.fd] = Recogniser(dev.width, dev.height, SWIPE_MM, EDGE_MM)
+                recognisers[dev.fd] = Recogniser(dev.width, dev.height, SWIPE_MM)
                 log(f"touchscreen: {dev.name} ({dev.path}), {dev.width:.0f}x{dev.height:.0f} mm")
             else:
                 log(f"pen: {dev.name} ({dev.path})")

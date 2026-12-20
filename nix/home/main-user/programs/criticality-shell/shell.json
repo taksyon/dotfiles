@@ -34,12 +34,11 @@
     "bar": {
         "persistent": true,
         "width": 100,
-        "side": "top",
+        "side": "left",
         "height": 59,
         "clickToOpen": true,
         "entries": [
             "launcher",
-            "dashboard",
             "workspaces",
             "activeWindow",
             "spacer",
@@ -66,7 +65,8 @@
             "specialSign": true
         },
         "activeWindow": {
-            "maxLength": 180
+            "maxLength": 180,
+            "title": false
         },
         "tray": {
             "hidden": [
