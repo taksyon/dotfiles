@@ -179,7 +179,7 @@ hl.window_rule({
     size  = "(monitor_w*0.7) (monitor_h*0.75)",
 })
 
--- Don't go idle (lock, screens off, sleep: hypridle) while visual media is
+-- Don't go idle (lock, screens off, sleep: the shell's idle timeouts) while visual media is
 -- up. The game tag already inhibits for Steam, Lutris and gamescope games,
 -- and Firefox/mpv inhibit on their own while video plays. Here: any
 -- fullscreen window (fullscreen video, games launched some other way), and

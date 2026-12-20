@@ -48,23 +48,9 @@ in
     hyprpicker # kbColorPicker
   ];
 
-  # Lock before sleep, reliably. The shell locks on logind's Lock signal and
-  # holds sleep with a delay inhibitor of its own until its doors have shut
-  # (lock.beforeSleep); this is the belt to those braces, from before it
-  # did. hypridle holds a delay inhibitor, sends `loginctl
-  # lock-session`, and with inhibit_sleep = 3 lets sleep go ahead only once
-  # Hyprland reports the session locked.
-  #
-  # No idle timeouts here any more: the shell counts them itself (dim, the
-  # vigilance count, lock, screens off, sleep), per host under idle.hosts in
-  # programs/criticality-shell/shell.json.
-  services.hypridle = {
-    enable = true;
-    settings = {
-      general = {
-        before_sleep_cmd = "loginctl lock-session";
-        inhibit_sleep = 3;
-      };
-    };
-  };
+  # Lock before sleep and the idle timeouts (dim, the vigilance count, lock,
+  # screens off, sleep) are the shell's own: lock.beforeSleep holds sleep
+  # with a delay inhibitor until its doors have shut, and idle.* counts the
+  # timeouts, per host under idle.hosts, in
+  # programs/criticality-shell/shell.json. No hypridle.
 }

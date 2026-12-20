@@ -93,7 +93,6 @@
     criticality-boot-theme.sddm
     sweet-cursors # system-wide so both SDDM and Hyprland can find it (pkgs/)
     foot
-    hypridle
     hyprlock
     kdePackages.qt6ct
     wl-clipboard

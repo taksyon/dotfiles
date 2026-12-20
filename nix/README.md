@@ -192,7 +192,7 @@ nix/
 │   ├── default.nix      imports, plus the livePath/liveSource helpers (see below)
 │   ├── *.nix            git, shell, packages, theme, night light
 │   └── programs/        one module per app; app folders hold their config files
-│       ├── hyprland/    Hyprland's Lua config (hyprland.lua, conf/, monitors/), hypridle
+│       ├── hyprland/    Hyprland's Lua config (hyprland.lua, conf/, monitors/)
 │       ├── criticality-shell/   the shell's shell.json and config.md
 │       ├── caelestia/   the Caelestia CLI (GTK/Qt/terminal colours) and its colour schemes
 │       ├── neovim/      LazyVim config in nvim/
