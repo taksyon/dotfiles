@@ -166,7 +166,7 @@ local gestures = {
         { "",          3, "spread + twist",  "Volume knob (clockwise = louder)" },
         { "",          3, "spread + slide",  "Next track (right) / previous (left)" },
         { "",          4, "swipe ← →",       "Carry window to next / previous workspace" },
-        { "",          4, "swipe ↑ (then ← →)", "Fuel map: the line of workspaces; carry on sideways to pick one, let go to go there" },
+        { "",          4, "swipe ↑ (then ← →)", "Fuel map: the line of workspaces; carry on sideways to pick one, let go to go there (back down: no change)" },
         { "",          4, "pinch",           "Close window" },
         { "",          4, "spread",          "Tool rack" },
         { "",          2, "swipe on the OSK", "Move the on-screen keyboard (pointer over it)" },

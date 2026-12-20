@@ -478,23 +478,27 @@ hl.gesture({
     }
 })
 
--- 4-finger swipe up: criticality-shell's fuel map, the line of workspaces
--- zoomed out to at once. Carry on sideways (the gesture is still the same
--- one) to run along the line, and let go to zoom into the workspace picked.
--- The shell reads the swipe from fuelmap_file: "<id> live <x>" while the
--- fingers are down and "<id> done <x>" when they lift, x the sideways travel
--- since they landed (left negative). It turns x into workspaces itself
--- (fuelmap.swipeDistance in shell.json).
+-- 4-finger swipe up: criticality-shell's fuel map, the line of workspaces,
+-- drawn out of the screen as the fingers go up (and back in as they come
+-- down). Carry on sideways (the gesture is still the same one) to run along
+-- the line, and let go to zoom into the workspace picked, or with the
+-- fingers brought back down, into the one you were on. The shell reads the
+-- swipe from fuelmap_file: "<id> live <x> <y>" while the fingers are down
+-- and "<id> done <x> <y>" when they lift, x and y the travel since they
+-- landed (left and up negative). It turns them into workspaces and zoom
+-- itself (fuelmap.swipeDistance in shell.json).
 local fuelmap_file = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/criticality-fuelmap"
-local fuelmap_x, fuelmap_sent, fuelmap_id, fuelmap_n = 0, nil, "", 0
+local fuelmap_x, fuelmap_y, fuelmap_sx, fuelmap_sy, fuelmap_id, fuelmap_n = 0, 0, nil, nil, "", 0
 local function fuelmap_write(state)
-    local x = math.floor(fuelmap_x + 0.5)
-    if state == "live" and fuelmap_sent and math.abs(x - fuelmap_sent) < 4 then return end
+    local x, y = math.floor(fuelmap_x + 0.5), math.floor(fuelmap_y + 0.5)
+    if state == "live" and fuelmap_sx and math.abs(x - fuelmap_sx) < 3 and math.abs(y - fuelmap_sy) < 3 then
+        return
+    end
     local f = io.open(fuelmap_file, "w")
     if not f then return end
-    f:write(fuelmap_id .. " " .. state .. " " .. x .. "\n")
+    f:write(fuelmap_id .. " " .. state .. " " .. x .. " " .. y .. "\n")
     f:close()
-    fuelmap_sent = x
+    fuelmap_sx, fuelmap_sy = x, y
 end
 hl.gesture({
     fingers = 4,
@@ -504,11 +508,12 @@ hl.gesture({
         start  = function()
             fuelmap_n = fuelmap_n + 1
             fuelmap_id = os.time() .. "." .. fuelmap_n
-            fuelmap_x, fuelmap_sent = 0, nil
+            fuelmap_x, fuelmap_y, fuelmap_sx, fuelmap_sy = 0, 0, nil, nil
             fuelmap_write("live")
         end,
         update = function(e)
             fuelmap_x = fuelmap_x + ((e.delta and e.delta.x) or 0)
+            fuelmap_y = fuelmap_y + ((e.delta and e.delta.y) or 0)
             fuelmap_write("live")
         end,
         finish = function() fuelmap_write("done") end,
