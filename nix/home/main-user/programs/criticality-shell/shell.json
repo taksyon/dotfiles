@@ -34,7 +34,7 @@
     "bar": {
         "persistent": true,
         "width": 100,
-        "side": "left",
+        "side": "bottom",
         "height": 59,
         "clickToOpen": true,
         "entries": [
@@ -299,6 +299,10 @@
         "editor": [],
         "textLanguages": "eng",
         "smartShapes": true
+    },
+    "fuelmap": {
+        "enabled": true,
+        "swipeDistance": 200
     },
     "controls": {
         "enabled": true,

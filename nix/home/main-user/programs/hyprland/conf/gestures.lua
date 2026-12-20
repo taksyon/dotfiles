@@ -478,10 +478,48 @@ hl.gesture({
     }
 })
 
--- 4-finger slide up/down: screen brightness dimmer
+-- 4-finger swipe up: criticality-shell's fuel map, the line of workspaces
+-- zoomed out to at once. Carry on sideways (the gesture is still the same
+-- one) to run along the line, and let go to zoom into the workspace picked.
+-- The shell reads the swipe from fuelmap_file: "<id> live <x>" while the
+-- fingers are down and "<id> done <x>" when they lift, x the sideways travel
+-- since they landed (left negative). It turns x into workspaces itself
+-- (fuelmap.swipeDistance in shell.json).
+local fuelmap_file = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/criticality-fuelmap"
+local fuelmap_x, fuelmap_sent, fuelmap_id, fuelmap_n = 0, nil, "", 0
+local function fuelmap_write(state)
+    local x = math.floor(fuelmap_x + 0.5)
+    if state == "live" and fuelmap_sent and math.abs(x - fuelmap_sent) < 4 then return end
+    local f = io.open(fuelmap_file, "w")
+    if not f then return end
+    f:write(fuelmap_id .. " " .. state .. " " .. x .. "\n")
+    f:close()
+    fuelmap_sent = x
+end
+hl.gesture({
+    fingers = 4,
+    direction = "up",
+    action = {
+        -- start gets the same event as the first update, so only reset here
+        start  = function()
+            fuelmap_n = fuelmap_n + 1
+            fuelmap_id = os.time() .. "." .. fuelmap_n
+            fuelmap_x, fuelmap_sent = 0, nil
+            fuelmap_write("live")
+        end,
+        update = function(e)
+            fuelmap_x = fuelmap_x + ((e.delta and e.delta.x) or 0)
+            fuelmap_write("live")
+        end,
+        finish = function() fuelmap_write("done") end,
+    }
+})
+
+-- SUPER + 4-finger slide up/down: screen brightness dimmer
 hl.gesture({
     fingers = 4,
     direction = "vertical",
+    mods = "SUPER",
     action = live_steps(
         function(e) return -e.delta.y end, 12, -- up is negative y, so flip it
         function(dir) sh("brightnessctl -q set 3%" .. (dir > 0 and "+" or "-")) end
@@ -596,6 +634,7 @@ local touch = {
     ["pinch:3:in"]    = function() hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen" })) end,
     ["swipe:4:left"]  = carry_window("r+1"),
     ["swipe:4:right"] = carry_window("r-1"),
+    ["swipe:4:up"]    = shell("fuelmap open"),
     ["pinch:4:in"]    = function() hl.dispatch(hl.dsp.window.close()) end,
     ["pinch:4:out"]   = shell("tools toggle"),
 }
