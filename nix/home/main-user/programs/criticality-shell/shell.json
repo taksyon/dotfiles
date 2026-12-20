@@ -34,6 +34,7 @@
         "width": 100,
         "side": "bottom",
         "height": 59,
+        "clickToOpen": true,
         "entries": [
             "launcher",
             "workspaces",
