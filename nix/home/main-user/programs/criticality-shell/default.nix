@@ -33,6 +33,14 @@ in
     # settings left empty: shell.json is linked below so it hot-reloads
   };
 
+  # The assistant's dictation: whisper.cpp's base English model, where
+  # shell.json's assistant.dictation looks for it (whisper-cli itself comes
+  # with the shell package).
+  home.file.".local/share/whisper/ggml-base.en.bin".source = pkgs.fetchurl {
+    url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin";
+    hash = "sha256-oDd5yG3zMjB19eeWyyzlAp8A7Ihp7uP9+4l6/jbG0AI=";
+  };
+
   # The effluent monitor's blocklist (netmon.blocklist in shell.json):
   # FireHOL's level 1 set, known-bad addresses from several feeds merged,
   # fetched once a day (and at login if a day was missed). A download that
