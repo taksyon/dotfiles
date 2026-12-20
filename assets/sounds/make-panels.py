@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# assets/sounds/make-panels.py
 """Each panel's own opening and closing sound, cut and mixed from the
 recordings in industrial/ into criticality/:
 

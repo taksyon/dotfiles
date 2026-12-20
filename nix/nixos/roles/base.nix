@@ -1,3 +1,4 @@
+# nix/nixos/roles/base.nix
 {
   config,
   pkgs,

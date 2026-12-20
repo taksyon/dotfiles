@@ -1,3 +1,4 @@
+# nix/nixos/hardware/fwupd.nix
 { config, pkgs, ... }:
 
 {

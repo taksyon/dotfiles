@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/btop/default.nix
 { ... }:
 
 {

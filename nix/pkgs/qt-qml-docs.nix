@@ -1,3 +1,4 @@
+# nix/pkgs/qt-qml-docs.nix
 # Qt's QML documentation as .qch files, for qmlls's hover docs (see
 # qml-tools.nix). nixpkgs doesn't build the module docs (kdePackages.qtdoc
 # only has the overview pages), so these are Qt's own prebuilt docs from

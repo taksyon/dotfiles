@@ -1,3 +1,4 @@
+# nix/nixos/system/boot.nix
 { config, lib, pkgs, ... }:
 
 let

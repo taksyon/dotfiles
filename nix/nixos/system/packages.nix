@@ -1,3 +1,4 @@
+# nix/nixos/system/packages.nix
 { pkgs, ... }:
 
 # System-wide packages: hardware, audio and system administration tools, plus

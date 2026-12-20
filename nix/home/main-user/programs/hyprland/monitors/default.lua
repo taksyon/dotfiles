@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/monitors/default.lua
 -- Hosts without their own monitors/<host>.lua get this one: no extra monitor
 -- rules (the catch-all in hyprland.lua applies).
 return {

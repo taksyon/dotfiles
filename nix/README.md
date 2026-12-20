@@ -1,3 +1,4 @@
+<!-- nix/README.md -->
 # NixOS configuration
 
 One flake for all my machines: NixOS for the system, home-manager for my

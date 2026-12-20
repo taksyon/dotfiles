@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# assets/sounds/cut-machine.py
 """Cut the disc-tray recordings in industrial/machine/ into the shell's
 panel sounds in criticality/, by the size of the panel.
 

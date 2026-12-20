@@ -1,3 +1,4 @@
+# nix/home/main-user/sounds/default.nix
 { pkgs, ... }:
 
 let

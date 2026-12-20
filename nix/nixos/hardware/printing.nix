@@ -1,3 +1,4 @@
+# nix/nixos/hardware/printing.nix
 { pkgs, settings, ... }:
 
 {

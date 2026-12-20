@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/monitors/legion7a.lua
 -- Lenovo Legion 7a (16AGP11): Samsung ATNA60HU02 16" OLED, 2560x1600, up to 240Hz.
 -- Linked to ~/.config/hypr/monitors.lua on this host only (programs/hyprland).
 -- Don't force the Yoga's 2880x1800 here: it isn't a mode this panel has, so it

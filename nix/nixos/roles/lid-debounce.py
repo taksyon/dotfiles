@@ -1,3 +1,4 @@
+# nix/nixos/roles/lid-debounce.py
 """Suspend when the lid closes, but only if it stays closed.
 
 logind acts on the first "lid closed" event. On legion7a the lid sensor

@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/i2p-browser.nix
 { pkgs, ... }:
 
 # "I2P Browser": Firefox launched in its own isolated profile that sends ALL

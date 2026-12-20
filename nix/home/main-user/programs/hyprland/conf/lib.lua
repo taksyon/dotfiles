@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/lib.lua
 -- Helpers for the binds and rules: numbered workspace actions, resizing by
 -- screen size, picture-in-picture placement, and the special workspace
 -- toggles. From Caelestia's hypr/utils/functions.lua; the toggles' apps now

@@ -1,3 +1,4 @@
+# nix/.shellcheckrc
 # ShellCheck configuration — https://www.shellcheck.net/wiki/Directive
 #
 # Applies to every script under this directory. Override per-file or

@@ -1,3 +1,4 @@
+# nix/nixos/desktop/audio.nix
 { config, pkgs, ... }:
 
 {

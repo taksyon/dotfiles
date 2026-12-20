@@ -1,3 +1,4 @@
+<!-- assets/sounds/README.md -->
 # Sounds
 
 `criticality/` holds the sounds criticality-shell plays in place of its own

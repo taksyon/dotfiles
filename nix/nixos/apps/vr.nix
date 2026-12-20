@@ -1,3 +1,4 @@
+# nix/nixos/apps/vr.nix
 { pkgs, ... }:
 
 {

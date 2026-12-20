@@ -1,3 +1,4 @@
+# nix/home/main-user/touchscreen/touch-gestures.py
 """Touchscreen gestures, and the on-screen keyboard's cue, for Hyprland.
 
 Hyprland has gestures for touchpads only (hl.gesture), so this watches the

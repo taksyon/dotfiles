@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/autostart.lua
 -- Started with Hyprland. (criticality-shell itself is started by
 -- criticality.lua's setup, in conf/keybinds.lua.)
 

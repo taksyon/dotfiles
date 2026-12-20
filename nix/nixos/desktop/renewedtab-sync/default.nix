@@ -1,3 +1,4 @@
+# nix/nixos/desktop/renewedtab-sync/default.nix
 { settings, ... }:
 
 # Two-way sync of the Renewed Tab new-tab extension's state with

@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/zen-browser.nix
 { pkgs, inputs, ... }:
 
 # Zen Browser (a Firefox fork), from the community flake, as nixpkgs has no

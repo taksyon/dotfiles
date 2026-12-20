@@ -1,3 +1,4 @@
+# nix/nixos/services/networking.nix
 { config, pkgs, ... }:
 
 {

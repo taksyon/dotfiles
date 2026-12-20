@@ -1,3 +1,4 @@
+# nix/nixos/hardware/fingerprint.nix
 { pkgs, ... }:
 
 {

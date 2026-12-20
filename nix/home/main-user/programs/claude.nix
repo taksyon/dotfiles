@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/claude.nix
 {
   config,
   lib,

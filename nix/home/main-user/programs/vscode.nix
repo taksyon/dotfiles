@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/vscode.nix
 { pkgs, ... }:
 let
   # Qt's QML extension looks for qmlls in the Qt kit's bin dir, but nixpkgs

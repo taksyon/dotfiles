@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# assets/sounds/make-panel-out.py
 """One sound, made as well as code can make it: a steel panel sliding out
 on its runners and meeting its stop. Written to
 industrial/drawers/panel-slide-out.wav (48 kHz mono 16-bit, what

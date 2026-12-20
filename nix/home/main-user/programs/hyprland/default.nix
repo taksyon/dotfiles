@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/hyprland/default.nix
 {
   host,
   liveSource,

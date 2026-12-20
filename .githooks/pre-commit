@@ -1,3 +1,4 @@
 #!/bin/sh
+# .githooks/pre-commit
 # keep settings-files/ in step with the tree, and in the commit
 exec "$(dirname "$0")/link-settings-files" --stage

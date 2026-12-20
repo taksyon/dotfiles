@@ -1,4 +1,5 @@
 #!/bin/sh
+# .githooks/link-settings-files
 # settings-files/: one place to find every settings file in the repo and
 # the notes that go with it, as relative links. Run by the git hooks next
 # to this file (after a checkout or a merge, and before a commit) and by

@@ -1,3 +1,4 @@
+# nix/hosts/yoga9i/default.nix
 { config, pkgs, ... }:
 
 {

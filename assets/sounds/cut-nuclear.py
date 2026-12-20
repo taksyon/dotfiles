@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# assets/sounds/cut-nuclear.py
 """Cut the recordings in nuclear-power-plant/ into shell sounds in
 criticality/: the horn, the radiation alert, the hold buttons, power-on,
 the charger, USB, a refused password and the lamp test.

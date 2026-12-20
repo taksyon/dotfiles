@@ -1,3 +1,4 @@
+# nix/home/other-users/example.nix
 # A person's own additions on top of home/main-user, which every user gets
 # (the desktop, Hyprland, the shell, apps, theme). Copy this file to
 # <name>.nix, <name> as in settings.json's otherUsers, and it's imported for

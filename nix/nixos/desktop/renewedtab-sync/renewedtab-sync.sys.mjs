@@ -1,3 +1,4 @@
+// nix/nixos/desktop/renewedtab-sync/renewedtab-sync.sys.mjs
 /* Two-way sync between the Renewed Tab extension's storage.local and a JSON
  * file in the dotfiles repo (~/.dotfiles/backups/renewedtab/renewedtab.json).
  *

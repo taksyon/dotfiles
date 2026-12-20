@@ -1,3 +1,4 @@
+# nix/nixos/hardware/upower.nix
 { config, pkgs, ... }:
 
 {

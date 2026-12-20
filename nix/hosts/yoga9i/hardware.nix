@@ -1,3 +1,4 @@
+# nix/hosts/yoga9i/hardware.nix
 { config, pkgs, ... }:
 
 {

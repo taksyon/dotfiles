@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# assets/sounds/cut-ui.py
 """Cut the recordings in UI/ into the shell's announcement sounds in
 criticality/: toasts, notifications, the annunciator's pings and horn, and
 the battery's.

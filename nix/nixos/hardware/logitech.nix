@@ -1,3 +1,4 @@
+# nix/nixos/hardware/logitech.nix
 { ... }:
 
 # Logitech wireless receivers and mice: Solaar (GUI + CLI). Also turns on

@@ -1,3 +1,4 @@
+# nix/home/main-user/sounds/event-sounds.py
 """Play sound-theme events for things nothing else on Hyprland/Caelestia
 makes a sound for: charger plugged/unplugged, battery low/critical, and USB
 devices connected/disconnected.

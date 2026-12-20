@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# assets/sounds/make-samples.py
 """Make sample UI sounds to choose from: ten each of drawers, gears and
 locks under industrial/, ten digital ones in cyber/. All synthesised here (noise,
 damped partials, tones), nothing cut from a file: 48 kHz mono 16-bit WAV,

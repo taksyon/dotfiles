@@ -1,3 +1,4 @@
+<!-- README.md -->
 # dotfiles
 
 | Folder               | What's in it                                                     |

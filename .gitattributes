@@ -1,3 +1,4 @@
+# .gitattributes
 # git-crypt: encrypted in the repo, plaintext in an unlocked checkout.
 # Key: ~/.config/git-crypt/dotfiles.key (not in the repo).
 claude/memory/** filter=git-crypt diff=git-crypt

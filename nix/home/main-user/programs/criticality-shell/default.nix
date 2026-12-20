@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/criticality-shell/default.nix
 {
   liveSource,
   config,

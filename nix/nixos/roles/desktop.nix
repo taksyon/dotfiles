@@ -1,3 +1,4 @@
+# nix/nixos/roles/desktop.nix
 { ... }:
 
 {

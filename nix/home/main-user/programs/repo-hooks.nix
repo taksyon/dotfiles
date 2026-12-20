@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/repo-hooks.nix
 {
   lib,
   pkgs,

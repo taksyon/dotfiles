@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/input.lua
 -- Keyboard, touchpad and gestures settings. The gestures themselves are in
 -- conf/gestures.lua.
 

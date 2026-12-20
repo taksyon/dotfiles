@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/monitors/vengeance.lua
 -- Vengeance desktop: two LG UltraGear 4K panels side by side. The screens
 -- themselves (modes, positions, scale, which is primary) and their workspace
 -- groups are in settings.json (monitors.vengeance), applied by hyprland.lua.

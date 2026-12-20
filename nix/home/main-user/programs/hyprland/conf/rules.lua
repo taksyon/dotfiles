@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/rules.lua
 -- Window, workspace and layer rules. Most of these are Caelestia's (its
 -- hypr/hyprland/rules.lua, and the resizer from execs.lua), plus our own at
 -- the end.

@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/firefox/default.nix
 {
   config,
   lib,

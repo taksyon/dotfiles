@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/colours.lua
 -- The colour scheme, as hex strings without '#' (e.g. "ff474c").
 --
 -- The Caelestia CLI writes the current scheme to ~/.config/hypr/scheme/

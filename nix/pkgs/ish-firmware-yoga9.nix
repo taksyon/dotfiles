@@ -1,3 +1,4 @@
+# nix/pkgs/ish-firmware-yoga9.nix
 # Intel Integrated Sensor Hub firmware for the Lenovo Yoga 9 2-in-1 14ILL10
 # (83LC): the accelerometers behind auto-rotate. linux-firmware has only the
 # generic Lunar Lake image and a few ThinkPad ones, and this board refuses

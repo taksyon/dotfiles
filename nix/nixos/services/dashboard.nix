@@ -1,3 +1,4 @@
+# nix/nixos/services/dashboard.nix
 {
   config,
   lib,

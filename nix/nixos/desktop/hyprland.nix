@@ -1,3 +1,4 @@
+# nix/nixos/desktop/hyprland.nix
 {
   config,
   pkgs,

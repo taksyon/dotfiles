@@ -1,3 +1,4 @@
+<!-- CLAUDE.md -->
 # Dotfiles
 
 NixOS + Home Manager flake in `nix/` (see `nix/README.md`), one config per

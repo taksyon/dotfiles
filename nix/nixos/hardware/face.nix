@@ -1,3 +1,4 @@
+# nix/nixos/hardware/face.nix
 { config, ... }:
 
 {

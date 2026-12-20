@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/vars.lua
 -- Your Hyprland settings in one place: apps, touchpad, looks, and every key.
 -- The rest of conf/ reads these; edit and save, and Hyprland reloads.
 -- Keys are "MODS + Key", or a list of them; "" or false binds nothing.

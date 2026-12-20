@@ -1,3 +1,4 @@
+# nix/nixos/system/fonts.nix
 { pkgs, ... }:
 
 {

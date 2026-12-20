@@ -1,3 +1,4 @@
+# nix/hosts/legion7a/hardware.nix
 { config, lib, pkgs, ... }:
 
 {

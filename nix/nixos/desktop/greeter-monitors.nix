@@ -1,3 +1,4 @@
+# nix/nixos/desktop/greeter-monitors.nix
 {
   config,
   lib,

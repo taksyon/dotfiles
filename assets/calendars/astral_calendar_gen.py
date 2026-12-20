@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# assets/calendars/astral_calendar_gen.py
 """Generate an iCalendar .ics file of astronomical events.
 
 All events are computed locally with the astronomy-engine library

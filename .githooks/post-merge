@@ -1,3 +1,4 @@
 #!/bin/sh
+# .githooks/post-merge
 # keep settings-files/ in step with the tree (link-settings-files)
 exec "$(dirname "$0")/link-settings-files"

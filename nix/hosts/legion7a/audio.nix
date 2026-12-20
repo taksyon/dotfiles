@@ -1,3 +1,4 @@
+# nix/hosts/legion7a/audio.nix
 { pkgs, ... }:
 
 # Internal speakers: ALC287 codec (tweeters) + two CS35L41 amps (woofers).

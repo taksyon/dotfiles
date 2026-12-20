@@ -1,3 +1,4 @@
+# nix/nixos/system/nix.nix
 { inputs, ... }:
 
 {

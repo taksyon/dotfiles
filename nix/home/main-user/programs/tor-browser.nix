@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/tor-browser.nix
 { pkgs, ... }:
 {
   # Tor Browser: the official Tor Project build, repackaged by nixpkgs.

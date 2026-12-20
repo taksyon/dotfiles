@@ -1,3 +1,4 @@
+# nix/nixos/desktop/openrgb.nix
 { pkgs, ... }:
 
 # RGB lighting control. Off on legion7a (hosts/legion7a/hardware.nix).

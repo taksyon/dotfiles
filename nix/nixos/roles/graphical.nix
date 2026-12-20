@@ -1,3 +1,4 @@
+# nix/nixos/roles/graphical.nix
 { pkgs, ... }:
 
 # Shared by every machine with a screen (desktop + laptop roles).

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# nix/scripts/nix-update.sh
 # Update all flake inputs.
 # Usage: nix-update.sh [flake-dir]   (defaults to ~/.dotfiles/nix)
 set -euo pipefail

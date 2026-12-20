@@ -1,3 +1,4 @@
+# nix/nixos/apps/star-citizen.nix
 { inputs, ... }:
 
 # Star Citizen through nix-citizen's RSI Launcher module. Besides the

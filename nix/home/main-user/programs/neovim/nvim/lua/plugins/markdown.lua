@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/neovim/nvim/lua/plugins/markdown.lua
 -- render-markdown.nvim: renders headings, code blocks, tables, checkboxes etc.
 -- in the buffer while in normal mode; raw markdown shows on the cursor line
 -- and in insert mode. Terminal nvim only: vscode-neovim doesn't display

@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/gestures.lua
 -- conf/gestures.lua  —  touchpad gesture set for Hyprland 0.55+ (Lua config),
 -- and the touchscreen's (section 4)
 -- Loaded from hyprland.lua with require("conf.gestures")

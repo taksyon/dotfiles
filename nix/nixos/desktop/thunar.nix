@@ -1,3 +1,4 @@
+# nix/nixos/desktop/thunar.nix
 { pkgs, ... }:
 
 {

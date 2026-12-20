@@ -1,3 +1,4 @@
+# nix/hosts/legion7a/default.nix
 { config, pkgs, ... }:
 
 # Lenovo Legion 7a Gen 11 — AMD Ryzen (Radeon iGPU) + NVIDIA RTX 5070 Laptop

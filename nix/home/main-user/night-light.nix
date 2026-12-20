@@ -1,3 +1,4 @@
+# nix/home/main-user/night-light.nix
 { ... }:
 
 # The night light is criticality-shell's now: nightLight in shell.json warms

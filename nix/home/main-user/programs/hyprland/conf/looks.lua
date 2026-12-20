@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/looks.lua
 -- Layout, gaps, borders, blur, shadows, groups and animations. The values
 -- are in conf/vars.lua; the colours come from the scheme (conf/colours.lua).
 

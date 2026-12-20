@@ -1,3 +1,4 @@
+# nix/pkgs/proton-vpn.nix
 # Proton VPN's GTK app with three fixes (proton-vpn.patch) for opening it while
 # the copy that autostart launched minimized (hyprland/conf/autostart.lua) is
 # in the tray.

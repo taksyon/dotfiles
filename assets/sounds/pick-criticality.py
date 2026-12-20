@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# assets/sounds/pick-criticality.py
 """Cut the sounds picked from wav_industrial/ into criticality/, named for
 the criticality-shell sounds they stand in for (sounds.directory in
 shell.json points there; a file of the same name replaces a bundled sound).

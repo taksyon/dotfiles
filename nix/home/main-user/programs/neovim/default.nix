@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/neovim/default.nix
 {
   config,
   pkgs,

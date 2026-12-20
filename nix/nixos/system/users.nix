@@ -1,3 +1,4 @@
+# nix/nixos/system/users.nix
 {
   lib,
   pkgs,

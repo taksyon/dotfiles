@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/hyprland.lua
 -- Hyprland, with criticality-shell. Lua config (Hyprland 0.57+).
 --
 -- Everything here is linked from the dotfiles (nix/home/main-user/programs/

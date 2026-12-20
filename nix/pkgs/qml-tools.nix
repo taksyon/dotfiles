@@ -1,3 +1,4 @@
+# nix/pkgs/qml-tools.nix
 # qtdeclarative's QML tools (qmlls, qmlformat, qmllint) with hover docs
 # working in qmlls.
 #

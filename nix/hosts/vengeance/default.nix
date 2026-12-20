@@ -1,3 +1,4 @@
+# nix/hosts/vengeance/default.nix
 {
   config,
   pkgs,

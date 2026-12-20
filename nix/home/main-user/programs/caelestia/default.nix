@@ -1,3 +1,4 @@
+# nix/home/main-user/programs/caelestia/default.nix
 {
   inputs,
   pkgs,

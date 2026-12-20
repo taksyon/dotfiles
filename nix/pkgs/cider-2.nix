@@ -1,3 +1,4 @@
+# nix/pkgs/cider-2.nix
 { appimageTools, requireFile }:
 let
   pname = "cider-2";

@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/cheatsheet.lua
 -- conf/cheatsheet.lua  —  data for the keybind/gesture cheatsheet
 -- Loaded from hyprland.lua with require("conf.cheatsheet").
 --

@@ -1,3 +1,4 @@
+# nix/nixos/services/i2p.nix
 { lib, settings, ... }:
 
 # I2P router (i2pd, the C++ implementation). Browse .i2p sites with the

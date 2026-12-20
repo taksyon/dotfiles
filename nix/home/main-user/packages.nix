@@ -1,3 +1,4 @@
+# nix/home/main-user/packages.nix
 { config, pkgs, ... }:
 
 {

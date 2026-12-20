@@ -1,3 +1,4 @@
+# nix/nixos/apps/gaming.nix
 { pkgs, ... }:
 
 {

@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/keybinds.lua
 -- Every keybind. The keys themselves are in conf/vars.lua (kb*); the
 -- cheatsheet (conf/cheatsheet.lua) lists them from there too.
 

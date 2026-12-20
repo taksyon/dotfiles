@@ -1,3 +1,4 @@
+# nix/hosts/vengeance/hardware.nix
 {
   host,
   inputs,

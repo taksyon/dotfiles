@@ -1,3 +1,4 @@
+# nix/home/main-user/touchscreen/default.nix
 {
   host,
   settings,

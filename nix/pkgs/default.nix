@@ -1,3 +1,4 @@
+# nix/pkgs/default.nix
 # Our own packages and package tweaks, as one overlay. Added for every host
 # in nixos/system/nix.nix; home-manager shares the system pkgs.
 final: prev: {

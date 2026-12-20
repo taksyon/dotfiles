@@ -1,3 +1,4 @@
+# nix/home/main-user/git.nix
 { lib, user, ... }:
 
 {

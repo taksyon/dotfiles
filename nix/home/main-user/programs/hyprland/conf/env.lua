@@ -1,3 +1,4 @@
+-- nix/home/main-user/programs/hyprland/conf/env.lua
 -- Environment for everything Hyprland starts
 
 local vars = require("conf.vars")

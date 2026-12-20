@@ -1,3 +1,4 @@
+# nix/pkgs/sweet-cursors.nix
 # Only the cursor theme out of sweet-nova (which also ships an SDDM theme,
 # Kvantum, Plasma look-and-feel, etc. that we don't want installed).
 # Installed system-wide (nixos/desktop/hyprland.nix) for SDDM and Hyprland,

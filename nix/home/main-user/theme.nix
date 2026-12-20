@@ -1,3 +1,4 @@
+# nix/home/main-user/theme.nix
 { config, pkgs, ... }:
 
 {
