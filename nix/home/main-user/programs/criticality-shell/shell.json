@@ -68,7 +68,8 @@
         },
         "tray": {
             "hidden": [
-                "blueman"
+                "blueman",
+                "proton vpn"
             ]
         },
         "status": {

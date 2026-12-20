@@ -26,6 +26,16 @@
     auth required ${pkgs.fprintd}/lib/security/pam_fprintd.so max-tries=-1 timeout=-1
   '';
 
+  # A scan still running when the machine goes to sleep (the lock screen's,
+  # with the lid shut on it) is cancelled by fprintd, but the release that
+  # follows is refused while the reader counts as suspended. fprintd then
+  # holds the reader open, and after the wake every claim fails ("already
+  # open") until fprintd exits, which it only does after 30 s unused. So it
+  # is stopped on waking; the next scan starts a fresh one over D-Bus.
+  powerManagement.resumeCommands = ''
+    ${pkgs.systemd}/bin/systemctl stop fprintd.service || true
+  '';
+
   # SDDM is left password-only: its PAM stack is built with
   # useDefaultRules = false (just `auth substack login`), so fprintd never
   # gets added there.
