@@ -544,16 +544,60 @@ local touch = {
     ["swipe:4:right"] = carry_window("r-1"),
     ["pinch:4:in"]    = function() hl.dispatch(hl.dsp.window.close()) end,
     ["pinch:4:out"]   = shell("tools toggle"),
-    -- one finger in from an edge: what lives on that side
-    ["edge:1:top"]    = shell("dashboard toggle"),
-    ["edge:1:left"]   = shell("launcher toggle"),
-    ["edge:1:right"]  = shell("notifs toggle"),
-    -- the shell's on-screen keyboard, for when it didn't come up by itself
-    ["edge:1:bottom"] = shell("osk toggle"),
 }
+
+-- One finger in from an edge: what lives on that side, as laid out for the
+-- bar on the left, where a swipe in across the bar brings the launcher. The
+-- bar's edge keeps the launcher wherever the bar stands (criticality-shell's
+-- bar.side): on the top or bottom, what that edge did moves to the left
+-- edge the bar has left. So a top bar gives top = launcher, left =
+-- dashboard (it also comes down at a stroke down from the bar's lower edge,
+-- the shell's own); a bottom bar gives bottom = launcher, left = keyboard.
+-- A right bar keeps the plain set.
+local edge_actions = {
+    top    = { "dashboard toggle", "Dashboard" },
+    left   = { "launcher toggle", "Launcher" },
+    right  = { "notifs toggle", "Event log" },
+    -- the shell's on-screen keyboard, for when it didn't come up by itself
+    bottom = { "osk toggle", "On-screen keyboard" },
+}
+
+-- The shell's bar.side, read from its shell.json at each swipe (a change
+-- there needs no reload here): the path the shell reads, the setting
+-- found with a pattern rather than a JSON parser.
+local function bar_side()
+    local path = os.getenv("CRITICALITY_CONFIG")
+    if not path or path == "" then
+        path = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/criticality/shell.json"
+    end
+    local f = io.open(path, "r")
+    if not f then return "left" end
+    local text = f:read("a")
+    f:close()
+    local side = text:match('"bar"%s*:%s*{.-"side"%s*:%s*"(%a+)"')
+    if side == "right" or side == "top" or side == "bottom" then return side end
+    return "left"
+end
+
+local function edge_action(edge)
+    local side = bar_side()
+    if side == "top" or side == "bottom" then
+        if edge == side then
+            edge = "left"
+        elseif edge == "left" then
+            edge = side
+        end
+    end
+    return edge_actions[edge]
+end
 
 -- A global, so `hyprctl eval` finds it.
 function touch_gesture(kind, fingers, direction)
+    if kind == "edge" then
+        local e = edge_action(direction)
+        if e then sh("crit-shell ipc call " .. e[1]) end
+        return
+    end
     local action = touch[kind .. ":" .. fingers .. ":" .. direction]
     if action then action() end
 end
@@ -570,5 +614,10 @@ end
 -- } })
 
 -- For cheatsheet.lua (require("conf.gestures") returns this): the special
--- workspace cycle order, so the cheatsheet shows it without its own copy.
-return { special_order = special_order }
+-- workspace cycle order, so the cheatsheet shows it without its own copy,
+-- and what each edge swipe does with the bar where it is now (read when the
+-- cheatsheet is written, at a config load).
+return {
+    special_order = special_order,
+    edge_name = function(edge) return edge_action(edge)[2] end,
+}
