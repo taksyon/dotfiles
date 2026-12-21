@@ -538,7 +538,8 @@
         "hidden": true,
         "formatOnSave": true,
         "vim": true,
-        "engine": "nvim",
-        "treeSingleClick": false
+        "engine": "builtin",
+        "treeSingleClick": false,
+        "fontSize": 14
     }
 }
