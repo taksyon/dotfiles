@@ -39,7 +39,7 @@ SRC = os.path.join(HERE, "nuclear-power-plant")
 OUT = os.path.join(HERE, "criticality")
 SR = 48000
 
-KLAXON = "882935__qvantor__nuclear-alarm.wav"            # a blast every 1.16 s, 365 Hz
+HORN = "654509__krokulator__alarm2.wav"                  # three 440 Hz beeps, one every 0.4377 s
 WARBLE = "56778__rene__nuclear-alarm.wav"                # a 2.5 kHz two-tone warble
 ARC = "881280__qvantor__jacobs-ladder-climbing-arc.wav"  # an arc climbing for a second, then breaking
 SWITCH = "778443__blondpanda__electric_switch_hit_04.wav"
@@ -49,9 +49,10 @@ CRACKLE = "582631__ironcross32__long-crackle-04.wav"
 GROUND = "156351__dayvonjersen_groundloop.wav"           # mains hum, 43 Hz and its harmonics
 
 CUTS = {
-    # the annunciator's horn: one blast of the klaxon to each flash of the
-    # lamps (1.04 s a cycle; the recording's own is 1.16 s, so its tail is cut)
-    "alarm": (KLAXON, 0.0, 1.04, 0.28, {"fade": 0.06}),
+    # the annunciator's horn: one beep and the gap after it, looped. The
+    # shell flashes the lamps to the loop: once round it is a flash, lit
+    # while the beep sounds (SoundBoard.firstSound)
+    "alarm": (HORN, 0.0, 0.4377, 0.28, {"fade": 0.01}),
     # the radiation monitor going up a level
     "rad-alert": (WARBLE, 0.0, 0.8, 0.30, {"fade": 0.12}),
     # LAMP TEST: every lamp on, and the hum of it
