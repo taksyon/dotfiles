@@ -17,11 +17,10 @@ merge step.
 - Exception: criticality-shell. Commit and push shell changes (and the
   pointer bump here, with whatever dotfiles changes go with it) once they
   build and check out, without waiting to be asked.
-
-- Outside criticality-shell: if a change deserves a branch (large or experimental, e.g. a kernel/driver
-  swap, a big Hyprland rework, something to trial on one host first), say so
-  and recommend one before starting, rather than silently branching or
-  silently using main.
+- Outside criticality-shell: if a change deserves a branch (large or
+  experimental, e.g. a kernel/driver swap, a big Hyprland rework, something
+  to trial on one host first), say so and recommend one before starting,
+  rather than silently branching or silently using main.
 
 ### criticality-shell: main for quick edits, branches for long ones
 
