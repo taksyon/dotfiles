@@ -532,5 +532,8 @@
     },
     "files": {
         "inShell": false
+    },
+    "editor": {
+        "hidden": true
     }
 }
