@@ -47,13 +47,13 @@
     },
     "bar": {
         "persistent": true,
-        "width": 89,
-        "side": "right",
-        "height": 59,
+        "width": 100,
+        "side": "left",
+        "height": 50,
         "sideSizes": {
             "left": 100,
             "right": 89,
-            "top": 59,
+            "top": 50,
             "bottom": 0
         },
         "clickToOpen": true,

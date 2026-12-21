@@ -8,3 +8,5 @@ allow the cursor being outside of any floating window to register the window as 
 better palm-rejection for touchscreens
 
 make it so that panels open in correct z-order. So if the claude panel is open and then they hover over the apparatus tray actuator in the corner of the screen, whatever was the last panel actuated goes on top so that they can actually see. apply this for all panels.
+
+hyprland plugin that allows windows to be different shapes (like a cross shape for the screenshot editor)
