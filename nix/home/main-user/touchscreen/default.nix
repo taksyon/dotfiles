@@ -21,7 +21,11 @@ let
   # hardware keyboard was used last (see below). See touch-gestures.py;
   # `journalctl --user -u touch-gestures` logs what it found, and
   # `touch-gestures --probe` lists the devices it would use. hyprctl comes
-  # from the session's PATH: it has to be the running Hyprland's.
+  # from the session's PATH: it has to be the running Hyprland's. A hand
+  # resting on the screen (a grip at the edge, the pen hand) is left out of
+  # the finger counts, by criticality-shell's `touch` settings, which it
+  # reads from the shell's shell.json (re-read when that changes) rather
+  # than taking them from here: the settings window changes them live.
   touchGestures = pkgs.writeShellApplication {
     name = "touch-gestures";
     text = ''
