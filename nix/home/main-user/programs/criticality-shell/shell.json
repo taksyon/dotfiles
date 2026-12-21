@@ -130,7 +130,7 @@
         "channels": 8,
         "hosts": {
             "yoga9i": {
-                "tempWarn": 98
+                "tempWarn": 100
             }
         }
     },
