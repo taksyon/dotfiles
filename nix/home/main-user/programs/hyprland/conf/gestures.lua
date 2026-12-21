@@ -486,7 +486,7 @@ hl.gesture({
 -- swipe from fuelmap_file: "<id> live <x> <y>" while the fingers are down
 -- and "<id> done <x> <y>" when they lift, x and y the travel since they
 -- landed (left and up negative). It turns them into workspaces and zoom
--- itself (fuelmap.swipeDistance in shell.json).
+-- itself (fuelmap.swipeDistance and riseDistance in shell.json).
 local fuelmap_file = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/criticality-fuelmap"
 local fuelmap_x, fuelmap_y, fuelmap_sx, fuelmap_sy, fuelmap_id, fuelmap_n = 0, 0, nil, nil, "", 0
 local function fuelmap_write(state)
