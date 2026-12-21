@@ -14,10 +14,32 @@ merge step.
 - Commit only when asked, never unprompted, even when a change is finished
   and verified. After a change evaluates/builds successfully, offer to commit
   and push it to main.
-- Exception: criticality-shell. The flake builds it from the submodule's
-  committed tree, so commit and push shell changes (and the pointer bump
-  here, with whatever dotfiles changes go with it) once they build and
-  check out, without waiting to be asked.
+- Exception: criticality-shell. Commit and push shell changes (and the
+  pointer bump here, with whatever dotfiles changes go with it) once they
+  build and check out, without waiting to be asked.
+
+### criticality-shell: main for quick edits, branches for long ones
+
+A rebuild installs the submodule checkout (`nix/pkgs/criticality-shell`)
+as its tracked files stand on disk, uncommitted edits included, and the
+user rebuilds whenever they like. So that checkout stays on `main` and
+stays buildable at every moment.
+
+- Quick edits (a few files, made, checked and committed in one go) go
+  straight on `main` in the submodule checkout.
+- Anything that leaves the tree mid-change for longer (a workflow, several
+  agents, a feature built in layers, anything experimental) goes on its own
+  branch in a worktree at `~/Dev/criticality-shell-<branch>`, made with
+  `git -C nix/pkgs/criticality-shell worktree add ~/Dev/criticality-shell-<branch> -b <branch>`.
+  Point every agent at that worktree, never at the submodule checkout.
+  Commit and push the branch as it goes.
+- When the branch builds and checks out: rebase it on `main`, fast-forward
+  `main` to it, push, bump the pointer here, then remove the worktree and
+  delete the branch. History stays linear.
+- Experimental branches, or ones the user wants to try first, wait for the
+  user before merging. To let them try one, put the submodule checkout on
+  it with `git switch --detach <branch>` (only while nothing else is
+  mid-change there), let them rebuild, then `git switch main` again.
 - If a change deserves a branch (large or experimental, e.g. a kernel/driver
   swap, a big Hyprland rework, something to trial on one host first), say so
   and recommend one before starting, rather than silently branching or
