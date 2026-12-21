@@ -34,7 +34,7 @@ return {
     -- end up using it, since Qt scrolls 1:1 with what it gets. App windows
     -- get touchpadWindowScrollFactor instead (rule in conf/input.lua).
     touchpadScrollFactor         = 1,
-    touchpadWindowScrollFactor   = 0.3,
+    touchpadWindowScrollFactor   = 0.6,
     -- foot windows (foot, and the yazi/btop ones it's launched as): foot turns
     -- touchpad scroll into one wheel event per text line for TUI apps (yazi,
     -- btop, nvim), so 0.3 made them move one item per swipe. foot scales its
@@ -54,7 +54,7 @@ return {
     blurXray                     = false,
 
     -- Shadow
-    shadowEnabled                = true,
+    shadowEnabled                = false,
     shadowRange                  = 15,
     shadowRenderPower            = 4,
     shadowColour                 = "rgba(" .. scheme.inversePrimary .. "10)",

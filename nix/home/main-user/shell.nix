@@ -95,6 +95,13 @@
     initContent = ''
       remote-poweroff() { ssh -t "''${1:?usage: remote-poweroff <host>}" systemctl poweroff; }
       remote-reboot() { ssh -t "''${1:?usage: remote-reboot <host>}" systemctl reboot; }
+
+      # Starship skips the Linux console (TERM=linux), so draw the same
+      # prompt by hand there: bold cyan directory (last 4 parts), newline,
+      # bold "$" in green, or red after a failed command.
+      if [[ "$TERM" == "linux" ]]; then
+        PROMPT="%B%F{cyan}%4~%f%b"$'\n'"%B%(?.%F{green}.%F{red})\$%f%b "
+      fi
     '';
   };
 
