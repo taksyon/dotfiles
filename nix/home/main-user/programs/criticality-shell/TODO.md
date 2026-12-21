@@ -1,12 +1,12 @@
 <!-- nix/home/main-user/programs/criticality-shell/TODO.md -->
 
-
-new app: basic text editor with syntax highlighting that can interact with installed language servers and formatters. we have code for the shell's native file manager and vty, lets add those into the text editor as well (file tree to the left and vty on bottom like vscode). make them toggleable with buttons. add a button at the edge of the assistant panel that opens this text editor as well but as a slide out panel from the assistant panel (this will be a wide slide out that covers most of the screen but same height as as assistant panel)
-
-allow the cursor being outside of any floating window to register the window as inactive
-
-better palm-rejection for touchscreens
-
-make it so that panels open in correct z-order. So if the claude panel is open and then they hover over the apparatus tray actuator in the corner of the screen, whatever was the last panel actuated goes on top so that they can actually see. apply this for all panels.
+editor {
+    file tree blinks when clicking items. it seems like it refreshes or something; the cyan selector rectangle doesn't move to the clicked item either.
+    rust-analyzer failed when opening a .rs file, not sure why. and when i opened a c++ file, it said there were too many errors so it stopped at the first line which might be a side effect of which directory the language server is looking at the file from? i'm not sure
+    can't seem to find the editor-expand-button in the assistant panel
+    vim/neovim native, allow for vim keys to traverse through the file explorer and have native neovim key bindings in the editor itself. maybe consider allowing for plugging in system neovim/vim into the text editor so users preserve their keybindings
+    add a hover effect for errors/warnings under the cursor
+    implement format on save for files
+}
 
 hyprland plugin that allows windows to be different shapes (like a cross shape for the screenshot editor)
