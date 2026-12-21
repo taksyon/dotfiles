@@ -47,14 +47,14 @@
     },
     "bar": {
         "persistent": true,
-        "width": 89,
-        "side": "bottom",
-        "height": 63,
+        "width": 100,
+        "side": "left",
+        "height": 50,
         "sideSizes": {
             "left": 100,
             "right": 89,
             "top": 50,
-            "bottom": 64
+            "bottom": 63
         },
         "clickToOpen": true,
         "entries": [
@@ -532,8 +532,5 @@
     },
     "files": {
         "inShell": false
-    },
-    "editor": {
-        "hidden": true
     }
 }
