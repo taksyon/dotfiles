@@ -24,10 +24,13 @@ merge step.
 
 ### criticality-shell: main for quick edits, branches for long ones
 
-A rebuild installs the submodule checkout (`nix/pkgs/criticality-shell`)
-as its tracked files stand on disk, uncommitted edits included, and the
-user rebuilds whenever they like. So that checkout stays on `main` and
-stays buildable at every moment.
+What a rebuild installs depends on the dotfiles tree: if any tracked file
+here has uncommitted changes, Nix copies the working tree, the submodule
+checkout (`nix/pkgs/criticality-shell`) as its files stand on disk with
+uncommitted edits; if the only change is the submodule pointer, the tree
+counts as clean and Nix takes the shell at the commit the dotfiles' HEAD
+records. The user rebuilds whenever they like, so that checkout stays on
+`main` and stays buildable at every moment.
 
 - Quick edits (a few files, made, checked and committed in one go) go
   straight on `main` in the submodule checkout.
@@ -43,7 +46,9 @@ stays buildable at every moment.
 - Experimental branches, or ones the user wants to try first, wait for the
   user before merging. To let them try one, put the submodule checkout on
   it with `git switch --detach <branch>` (only while nothing else is
-  mid-change there), let them rebuild, then `git switch main` again.
+  mid-change there) and commit the pointer here ("trial"), since a
+  pointer-only change is invisible to a rebuild; afterwards merge, or
+  `git switch main` and commit the pointer back.
 
 ## Settings files
 
