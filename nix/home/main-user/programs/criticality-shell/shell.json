@@ -305,7 +305,7 @@
         "enabled": true,
         "swipeDistance": 110,
         "riseDistance": 80,
-        "holdDistance": 50
+        "cancelHeight": 16
     },
     "controls": {
         "enabled": true,
