@@ -16,13 +16,20 @@ A cut is  name: (file, from, length, peak)  and, optionally, a dict:
     repeat   (times, every): the cut that many times, `every` seconds apart
     hum      seconds: a steady hum is repeated, whole cycles at a time, to
              that length
+    swell    "up" or "down": the hum comes up from nothing, or starts full
+             and dies away
     bus      (seconds, level): the mains hum comes up under the cut and
              dies away over that long, at that level against the cut's peak
 `length` None keeps it to the end.
 
+Name cuts after the script to make only those (cut-nuclear.py charger-in
+charger-out): some of the recordings above are no longer kept here, so a
+full run wants them put back first (git log -- nuclear-power-plant).
+
 To go back to the sounds these replace:  git checkout -- criticality/
 """
 import os
+import sys
 import wave
 import numpy as np
 import soundfile as sf
@@ -36,7 +43,6 @@ KLAXON = "882935__qvantor__nuclear-alarm.wav"            # a blast every 1.16 s,
 WARBLE = "56778__rene__nuclear-alarm.wav"                # a 2.5 kHz two-tone warble
 ARC = "881280__qvantor__jacobs-ladder-climbing-arc.wav"  # an arc climbing for a second, then breaking
 SWITCH = "778443__blondpanda__electric_switch_hit_04.wav"
-CHARGE = "483883__samsterbirdies__charge-up.ogg"         # half a second, rising
 STUN = "265247__anthonychan0__civilian-stun-gun-12-second-zap.wav"
 SPARK = "341666__jeremysykes__electricity00.wav"
 CRACKLE = "582631__ironcross32__long-crackle-04.wav"
@@ -57,9 +63,10 @@ CUTS = {
     # the shell coming up: the breaker thrown, and the bus humming as it
     # takes the load
     "power-on": (SWITCH, 0, None, 0.36, {"bus": (0.8, 0.45)}),
-    # the charger: charging up, and the same let go
-    "charger-in": (CHARGE, 0, None, 0.26),
-    "charger-out": (CHARGE, 0, None, 0.24, {"reverse": True, "fade": 0.08}),
+    # the charger: the mains hum coming up on the bus, and dying away off
+    # it (PowerMode plays the same when the power mode follows the charger)
+    "charger-in": (GROUND, 0, None, 0.26, {"hum": 0.7, "swell": "up", "fade": 0.05}),
+    "charger-out": (GROUND, 0, None, 0.26, {"hum": 0.7, "swell": "down", "fade": 0.1}),
     # USB: a spark going in, a crackle coming out
     "usb-in": (SPARK, 0.0, 0.30, 0.26, {"fade": 0.12}),
     "usb-out": (CRACKLE, 0.16, 0.30, 0.24, {"fade": 0.12}),
@@ -94,6 +101,8 @@ def hum(x, seconds):
 
 
 for name, (file, start, length, peak, *more) in CUTS.items():
+    if sys.argv[1:] and name not in sys.argv[1:]:
+        continue
     edits = more[0] if more else {}
     x, sr = sf.read(os.path.join(SRC, file), always_2d=True)
     x = x.mean(axis=1)[int(start * sr):int((start + length) * sr) if length else None]
@@ -103,6 +112,9 @@ for name, (file, start, length, peak, *more) in CUTS.items():
     elif length is None:
         loud = np.nonzero(np.abs(x) > np.max(np.abs(x)) * 0.01)[0]
         x = x[max(0, loud[0] - 48):loud[-1] + 1]
+    if "swell" in edits:
+        t = np.arange(len(x)) / len(x)
+        x = x * (t ** 2 if edits["swell"] == "up" else np.exp(-t * 4))
     if edits.get("reverse"):
         x = x[::-1].copy()
     a, r = min(96, len(x) // 4), min(int(SR * edits.get("fade", 0.04)), len(x) // 2)
