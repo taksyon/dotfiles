@@ -47,8 +47,8 @@
     },
     "bar": {
         "persistent": true,
-        "width": 100,
-        "side": "left",
+        "width": 89,
+        "side": "bottom",
         "height": 50,
         "sideSizes": {
             "left": 100,
