@@ -45,7 +45,7 @@
     "bar": {
         "persistent": true,
         "width": 100,
-        "side": "right",
+        "side": "left",
         "height": 59,
         "clickToOpen": true,
         "entries": [
