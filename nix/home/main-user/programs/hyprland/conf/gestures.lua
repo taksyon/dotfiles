@@ -262,32 +262,48 @@ local function cycle_special(step)
     if step < 0 then special_anim("bottom") end
 end
 
--- What a plain 3-finger swipe does depends on what is in front of you:
+-- What a plain swipe does depends on what is in front of you.
+-- 3 fingers:
 --   "normal"   left/right the live workspace swipe, up the scratchpad, down
 --              a region screenshot (registered as this file loads)
 --   "special"  a special workspace is open: left/right walk the specials
+-- 4 fingers:
+--   "normal"   left/right carry the window a workspace over, up the fuel map
 --   "float"    the active window floats: a swipe any way drags it about
 --              (the built-in "move", as SUPER + 3 fingers does for any
---              window). Workspaces, the scratchpad and the screenshot are a
---              tiled window or the desktop away (or their keys).
+--              window). Carrying and the fuel map are a tiled window or the
+--              desktop away (or their keys); the 3-finger swipes stay.
 -- A built-in gesture can't be conditional, so the bindings are swapped when
--- the state changes. swipe_bindings is filled in further down, once every
--- action it names exists; until then the bindings are the file's own.
+-- the state changes. swipe_bindings and carry_bindings are filled in further
+-- down, once every action they name exists; until then the bindings are the
+-- file's own.
 local swipe_mode, special_open = "normal", false
-local swipe_bindings = nil
+local carry_mode = "normal"
+local swipe_bindings, carry_bindings = nil, nil
+local function swap_swipes(fingers, sets, from, to)
+    for _, b in ipairs(sets[from]) do
+        hl.gesture({ fingers = fingers, direction = b[1], action = "unset" })
+    end
+    for _, b in ipairs(sets[to]) do
+        hl.gesture({ fingers = fingers, direction = b[1], action = b[2] })
+    end
+end
 local function refresh_swipes()
-    if not swipe_bindings then return end
-    local win = hl.get_active_window()
-    local mode = (win and win.floating and win.mapped ~= false) and "float"
-        or special_open and "special" or "normal"
-    if mode == swipe_mode then return end
-    for _, b in ipairs(swipe_bindings[swipe_mode]) do
-        hl.gesture({ fingers = 3, direction = b[1], action = "unset" })
+    if swipe_bindings then
+        local mode = special_open and "special" or "normal"
+        if mode ~= swipe_mode then
+            swap_swipes(3, swipe_bindings, swipe_mode, mode)
+            swipe_mode = mode
+        end
     end
-    for _, b in ipairs(swipe_bindings[mode]) do
-        hl.gesture({ fingers = 3, direction = b[1], action = b[2] })
+    if carry_bindings then
+        local win = hl.get_active_window()
+        local mode = (win and win.floating and win.mapped ~= false) and "float" or "normal"
+        if mode ~= carry_mode then
+            swap_swipes(4, carry_bindings, carry_mode, mode)
+            carry_mode = mode
+        end
     end
-    swipe_mode = mode
 end
 local function set_special_swipe(on)
     special_open = on
@@ -386,8 +402,9 @@ local function carry_window(step)
         hl.dispatch(hl.dsp.window.move({ workspace = step, follow = true }))
     end
 end
-hl.gesture({ fingers = 4, direction = "left", action = carry_window("r+1") })
-hl.gesture({ fingers = 4, direction = "right", action = carry_window("r-1") })
+local carry_next, carry_prev = carry_window("r+1"), carry_window("r-1")
+hl.gesture({ fingers = 4, direction = "left", action = carry_next })
+hl.gesture({ fingers = 4, direction = "right", action = carry_prev })
 
 -- 3-finger swipe down: region screenshot straight to the clipboard, nothing
 -- saved. criticality-shell's frozen shutter when it's running, else grim+slurp.
@@ -396,9 +413,10 @@ local function region_screenshot()
 end
 hl.gesture({ fingers = 3, direction = "down", action = region_screenshot })
 
--- The three sets of plain 3-finger swipes (see refresh_swipes above), and
--- the events that can change which one is wanted: another window in front,
--- or the one in front put to float or tile.
+-- The two sets of plain 3-finger swipes (see refresh_swipes above; the
+-- 4-finger sets follow the fuel map below), and the events that can change
+-- which one is wanted: another window in front, or the one in front put to
+-- float or tile.
 swipe_bindings = {
     normal = {
         { "horizontal", "workspace" },
@@ -410,9 +428,6 @@ swipe_bindings = {
         { "right", function() cycle_special(-1) end },
         { "up",    toggle_special },
         { "down",  region_screenshot },
-    },
-    float = {
-        { "swipe", "move" },
     },
 }
 -- (after the event has settled: the window list still has the old state
@@ -501,25 +516,36 @@ local function fuelmap_write(state)
     f:close()
     fuelmap_sx, fuelmap_sy = x, y
 end
-hl.gesture({
-    fingers = 4,
-    direction = "up",
-    action = {
-        -- start gets the same event as the first update, so only reset here
-        start  = function()
-            fuelmap_n = fuelmap_n + 1
-            fuelmap_id = os.time() .. "." .. fuelmap_n
-            fuelmap_x, fuelmap_y, fuelmap_sx, fuelmap_sy = 0, 0, nil, nil
-            fuelmap_write("live")
-        end,
-        update = function(e)
-            fuelmap_x = fuelmap_x + ((e.delta and e.delta.x) or 0)
-            fuelmap_y = fuelmap_y + ((e.delta and e.delta.y) or 0)
-            fuelmap_write("live")
-        end,
-        finish = function() fuelmap_write("done") end,
-    }
-})
+local fuelmap_swipe = {
+    -- start gets the same event as the first update, so only reset here
+    start  = function()
+        fuelmap_n = fuelmap_n + 1
+        fuelmap_id = os.time() .. "." .. fuelmap_n
+        fuelmap_x, fuelmap_y, fuelmap_sx, fuelmap_sy = 0, 0, nil, nil
+        fuelmap_write("live")
+    end,
+    update = function(e)
+        fuelmap_x = fuelmap_x + ((e.delta and e.delta.x) or 0)
+        fuelmap_y = fuelmap_y + ((e.delta and e.delta.y) or 0)
+        fuelmap_write("live")
+    end,
+    finish = function() fuelmap_write("done") end,
+}
+hl.gesture({ fingers = 4, direction = "up", action = fuelmap_swipe })
+
+-- The two sets of plain 4-finger swipes (see refresh_swipes above): with a
+-- floating window in front a 4-finger swipe moves it.
+carry_bindings = {
+    normal = {
+        { "left",  carry_next },
+        { "right", carry_prev },
+        { "up",    fuelmap_swipe },
+    },
+    float = {
+        { "swipe", "move" },
+    },
+}
+refresh_swipes()
 
 -- SUPER + 4-finger slide up/down: screen brightness dimmer
 hl.gesture({
