@@ -17,9 +17,10 @@ fingers (only the compositor could withhold them).
 The on-screen keyboard (criticality-shell's) opens by itself for a focused
 text field when the touchscreen was the last thing used. That is written to
 a file the shell watches: "touch" with a tap on the screen (or the pen
-touching it), "keys" with a key on a hardware keyboard. So it opens for a
-touched field and stays away while typing. The keyboards are only opened,
-and read, while the last thing used was the screen.
+touching it), "keys" with a key on a hardware keyboard, a finger on the
+touchpad, or a mouse moving or clicking. So it opens for a touched field
+and stays away while typing or pointing. The keyboards, touchpads and mice
+are only opened, and read, while the last thing used was the screen.
 
     TOUCH_OUTPUT    output the touchscreen is on (default: the first one)
     TOUCH_SWIPE_MM  how far the fingers travel for a swipe (default 15)
@@ -55,10 +56,13 @@ INPUT_FILE = os.environ.get("TOUCH_INPUT_FILE") or os.path.join(
 )
 
 # linux/input-event-codes.h
-EV_SYN, EV_KEY, EV_ABS = 0x00, 0x01, 0x03
+EV_SYN, EV_KEY, EV_REL, EV_ABS = 0x00, 0x01, 0x02, 0x03
 SYN_REPORT, SYN_DROPPED = 0, 3
 ABS_MT_SLOT, ABS_MT_POSITION_X, ABS_MT_POSITION_Y, ABS_MT_TRACKING_ID = 0x2F, 0x35, 0x36, 0x39
 BTN_TOOL_PEN, BTN_TOUCH = 0x140, 0x14A
+# a mouse's (or a touchpad's) buttons: left, right, middle, side, extra,
+# forward, back, task
+POINTER_BUTTONS = range(0x110, 0x118)
 INPUT_PROP_DIRECT = 1
 # a keyboard has these; a power button or a lid switch doesn't
 KEY_Q, KEY_P, KEY_SPACE = 16, 25, 57
@@ -249,7 +253,7 @@ def absinfo(fd, code):
 
 
 class Device:
-    """An open /dev/input/event* node. kind: "touch", "pen", "keyboard" or None."""
+    """An open /dev/input/event* node. kind: "touch", "pen", "keyboard", "pointer" or None."""
 
     def __init__(self, path):
         self.path = path
@@ -268,6 +272,9 @@ class Device:
             self.kind = "pen"
         elif all(has_bit(keys, k) for k in (KEY_Q, KEY_P, KEY_SPACE)):
             self.kind = "keyboard"
+        elif not direct and (has_bit(keys, BTN_TOUCH) or any(has_bit(keys, b) for b in POINTER_BUTTONS)):
+            # a touchpad, a mouse, a trackpoint
+            self.kind = "pointer"
 
     def setup_touch(self):
         _, x0, x1, _, _, xres = absinfo(self.fd, ABS_MT_POSITION_X)
@@ -394,7 +401,8 @@ def send(gesture):
 
 
 class Keyboard:
-    """Whether the on-screen keyboard may open: yes after a touch, no after a hardware key."""
+    """Whether the on-screen keyboard may open: yes after a touch, no after a
+    hardware key, a finger on the touchpad or a mouse button."""
 
     def __init__(self, poller):
         self.poller = poller
@@ -417,7 +425,7 @@ class Keyboard:
     def rescan(self):
         if not self.armed:
             return
-        for dev in scan({"keyboard"}, {d.path for d in self.devices.values()}):
+        for dev in scan({"keyboard", "pointer"}, {d.path for d in self.devices.values()}):
             dev.drain()
             self.devices[dev.fd] = dev
             self.poller.register(dev.fd, select.EPOLLIN)
@@ -449,7 +457,12 @@ class Keyboard:
         events = dev.read()
         if events is None:
             self.drop(dev)
-        elif any(t == EV_KEY and v == 1 and c in TYPING_KEYS for t, c, v in events):
+        elif any(
+            t == EV_KEY and v == 1 and (c in TYPING_KEYS or c in POINTER_BUTTONS or c == BTN_TOUCH)
+            # a mouse moving: a touchpad says BTN_TOUCH first
+            or t == EV_REL and dev.kind == "pointer"
+            for t, c, v in events
+        ):
             self.disarm()
 
 
@@ -496,7 +509,7 @@ def watch_dev_input():
 
 
 def probe():
-    for dev in scan({"touch", "pen", "keyboard"}):
+    for dev in scan({"touch", "pen", "keyboard", "pointer"}):
         line = f"{dev.kind:8} {dev.path:22} {dev.name}"
         if dev.kind == "touch":
             line += f"  {dev.width:.0f}x{dev.height:.0f} mm, {dev.slots} slots"

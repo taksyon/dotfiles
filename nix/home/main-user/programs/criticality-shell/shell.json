@@ -94,7 +94,7 @@
         "clock": {
             "twentyFourHour": true,
             "showSeconds": false,
-            "showDate": true
+            "showDate": false
         },
         "scroll": {
             "workspaces": true,
