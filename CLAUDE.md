@@ -18,6 +18,11 @@ merge step.
   pointer bump here, with whatever dotfiles changes go with it) once they
   build and check out, without waiting to be asked.
 
+- Outside criticality-shell: if a change deserves a branch (large or experimental, e.g. a kernel/driver
+  swap, a big Hyprland rework, something to trial on one host first), say so
+  and recommend one before starting, rather than silently branching or
+  silently using main.
+
 ### criticality-shell: main for quick edits, branches for long ones
 
 A rebuild installs the submodule checkout (`nix/pkgs/criticality-shell`)
@@ -40,10 +45,6 @@ stays buildable at every moment.
   user before merging. To let them try one, put the submodule checkout on
   it with `git switch --detach <branch>` (only while nothing else is
   mid-change there), let them rebuild, then `git switch main` again.
-- If a change deserves a branch (large or experimental, e.g. a kernel/driver
-  swap, a big Hyprland rework, something to trial on one host first), say so
-  and recommend one before starting, rather than silently branching or
-  silently using main.
 
 ## Settings files
 
