@@ -491,7 +491,8 @@ local fuelmap_file = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/criticality-f
 local fuelmap_x, fuelmap_y, fuelmap_sx, fuelmap_sy, fuelmap_id, fuelmap_n = 0, 0, nil, nil, "", 0
 local function fuelmap_write(state)
     local x, y = math.floor(fuelmap_x + 0.5), math.floor(fuelmap_y + 0.5)
-    if state == "live" and fuelmap_sx and math.abs(x - fuelmap_sx) < 3 and math.abs(y - fuelmap_sy) < 3 then
+    -- the rise (y) drives the zoom: every unit counts; sideways skips jitter
+    if state == "live" and fuelmap_sx and math.abs(x - fuelmap_sx) < 3 and math.abs(y - fuelmap_sy) < 1 then
         return
     end
     local f = io.open(fuelmap_file, "w")
