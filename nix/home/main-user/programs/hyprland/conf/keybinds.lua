@@ -273,10 +273,11 @@ create_bind(vars.kbWindowBorderedFullscreen, hl.dsp.window.fullscreen({ mode = "
 create_bind(vars.kbToggleWindowFloating, hl.dsp.window.float())
 -- A shell panel that is out (the calendar, the dashboard, the tool rack,
 -- the screenshot preview, ...) is what closes; with none out, or no shell
--- to ask, the window.
+-- to ask, the window: through crit.close, so the shell's SCRAM plugin (when
+-- loaded) plays over it first. An older criticality.lua has no close().
 create_bind(vars.kbCloseWindow, hl.dsp.exec_cmd(
     "crit-shell ipc call panels dismiss 2>/dev/null | grep -q closed"
-    .. " || hyprctl eval 'hl.dispatch(hl.dsp.window.close())'"))
+    .. " || hyprctl eval 'local c = require(\"criticality\"); if c.close then c.close() else hl.dispatch(hl.dsp.window.close()) end'"))
 
 
 --------------
@@ -398,7 +399,7 @@ if #keys(vars.kbModeLayer) > 0 then
         create_bind("M", hl.dsp.window.fullscreen({ mode = "maximized" }))
         create_bind("Space", hl.dsp.window.float())
         create_bind("C", hl.dsp.window.center())
-        create_bind("Q", hl.dsp.window.close())
+        create_bind("Q", crit.close and function() crit.close() end or hl.dsp.window.close())
     end)
 
     create_bind(vars.kbModeLayer, hl.dsp.submap(layer))

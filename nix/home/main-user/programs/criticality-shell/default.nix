@@ -30,6 +30,9 @@ in
     systemd.enable = false;
     # ~/.config/hypr/criticality.lua, for that require("criticality")
     hyprland.enable = true;
+    # the SCRAM window close (a Hyprland plugin, built against our patched
+    # Hyprland from the same pkgs); shell.json's closeEffect drives it
+    hyprland.plugin.enable = true;
     # settings left empty: shell.json is linked below so it hot-reloads
   };
 
