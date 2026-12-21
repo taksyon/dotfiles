@@ -531,6 +531,14 @@
         "zones": []
     },
     "files": {
-        "inShell": false
+        "inShell": false,
+        "vimKeys": true
+    },
+    "editor": {
+        "hidden": true,
+        "formatOnSave": true,
+        "vim": true,
+        "engine": "nvim",
+        "treeSingleClick": false
     }
 }

@@ -385,11 +385,58 @@ and its panel. See [Removable drives](../README.md#removable-drives).
 ## files
 
 The shell's own file manager, FUEL HANDLING (`crit-shell ipc call files
-toggle | open [dir] | close`): two panes, places, drag to copy.
+toggle | open [dir] | close`): two panes, places, drag to copy, a
+right-click menu, the trash, jobs that ask before replacing anything
+([manual](manual.md#fuel-handling)). What the window was showing (each
+pane's folder, list or grid, the sort, hidden files) and the recent
+folders are kept in `$XDG_STATE_HOME/criticality/files.json`, not here.
 
 | Key | Default | What it does |
 |---|---|---|
 | `inShell` | `false` | Open folders in it wherever the shell opens one (drives, the spent fuel pool, the launcher's file search). `false`: `xdg-open`, the desktop's own file manager. |
+| `vimKeys` | `false` | Vim's keys in its panes, beside the usual ones: `j k` down and up, `h` up a folder and `l` into one (or open a file), `gg G` the ends, Ctrl+D/Ctrl+U half pages, `/` to search then `n N` through the matches, `yy` copy, `dd` cut, `p` paste, `yp` copy the path, `v` a range, Space picks a row, `V` all, `r` rename, `a` a new file, `A` a new folder, `D` to the trash, `u` undo (restore in the trash), `.` hidden files, `o` open with, `i` properties, `e` the editor, `t` a terminal, `m` the menu, `?` the list of keys, `q` closes. Typing then no longer starts a search. |
+
+## editor
+
+PROCEDURES, the shell's text editor: a file tree, tabs, a vty along the
+bottom, syntax colours, language servers and formatters (`:edit` in the
+launcher, `criticality:editor`, or `crit-shell ipc call editor toggle |
+open <path> | openAt <path> <line> | close | unsaved`), or on the bench
+out of the assistant plate (its slot, `criticality:editorBench`, or
+`crit-shell ipc call editor bench <path>`, `""` to bring it out or put it
+back). IPC paths start from `/` or `~`. See the
+[manual](manual.md#procedures-text-editor) for its keys and the built-in
+server and formatter tables. The vty follows `terminal.fontSize`,
+`terminal.shell` and `terminal.scrollback`.
+
+| Key | Default | What it does |
+|---|---|---|
+| `enabled` | `true` | `false` leaves it out: no launcher or rack entry, no EDIT key in Fuel handling, and the shortcut and IPC do nothing. |
+| `bench` | `true` | The EDITOR key beside the assistant plate's tabs, and the slot on the plate's free edge, that slide the editor out from under it, as tall as the plate and across the rest of the screen ([the bench](manual.md#the-bench)). `false` takes both away; the shortcut and IPC still bring it out. The bench needs the assistant (`assistant.enabled`): with that off, the shortcut and IPC open the window instead. |
+| `fontSize` | `13` | The code's size in px, before `appearance.fontScale`. The font is `appearance.font`. |
+| `tabWidth` | `4` | Columns to a tab stop and to an indent (1 to 16). |
+| `insertSpaces` | `true` | Indent with spaces; `false` with tabs. A file's own indentation wins with `detectIndent`. |
+| `detectIndent` | `true` | Follow the indentation a file already has (tabs or spaces, and how many). |
+| `wrap` | `false` | Wrap long lines at the edge. |
+| `lineNumbers` | `true` | Line numbers in the gutter. The fault marks show either way. |
+| `highlight` | `true` | Syntax colours (KDE's KSyntaxHighlighting definitions, coloured from the scheme). |
+| `maxFileMiB` | `4` | Files bigger than this many MiB aren't opened (1 to 64). |
+| `tree` | `true` | The file tree is out when the editor first opens; TREE and Ctrl+B change it after. |
+| `vty` | `false` | The vty is up when the editor first opens; VTY and F4 change it after. |
+| `hidden` | `true` | Dot files in the tree (Ctrl+H there flips it for now). |
+| `ignore` | `[".git", "node_modules", "result", ".direnv", "__pycache__"]` | Names left out of the tree. |
+| `treeSingleClick` | `false` | A click in the tree opens the file, or opens and shuts the folder. `false`: a click picks the row and a double click opens, as in Fuel handling (a folder's chevron takes one click either way). |
+| `directory` | `""` | The folder it opens on with nothing else to go on. Empty is the home directory; `~` works. |
+| `lsp` | `true` | Language servers. `false` edits every file without one. |
+| `servers` | `{}` | Language id to server command, over the built-in table: `{ "python": "pyright-langserver --stdio" }`. `""` turns a language's server off. Quotes group words; nothing is expanded. A server that needs a project's own shell can be run in it: `{ "cpp": "nix develop -c clangd" }`. |
+| `formatters` | `{}` | Language id to formatter command, over the built-in table, with `{file}`, `{ext}`, `{dir}` and `{temp}` (a temporary copy of the text; without it the text goes on stdin). `""` turns one off. |
+| `formatOnSave` | `false` | Format each file before it is saved, with its server or formatter (the editor's ON SAVE key flips this). The save waits at most 4 s and is never lost to it: a file that can't be formatted is saved as it is, with a note. |
+| `openText` | `false` | Text files opened from Fuel handling (Enter, a double click) and the launcher's file search go to the editor instead of `xdg-open`. |
+| `restore` | `true` | Reopen the last session's folder, files, tree and vty when it starts. |
+| `recovery` | `true` | Keep copies of unsaved edits in `$XDG_STATE_HOME/criticality/procedures`, so a crash or restart doesn't lose them; the file comes back with them and asks whether to keep them. |
+| `vim` | `false` | Vim's keys in the text and the tree: normal, insert, replace and visual modes (characters and lines), counts, registers (`a`–`z`, `"+`/`"*` the clipboard, `0`, `_`), `.`, the motions, operators and text objects, the `:` commands (`:w :q :e :s :set` and more), macros, the jump list, and the language server's `gd K ]d [d gl`. The mode, what is typed so far and the recording show in the status strip; the cursor is a block outside insert mode. See [the manual](manual.md#vim-keys). |
+| `vimMaps` | `{}` | Maps for the Vim keys, Vim's notation on both sides: `{ "i jk": "<Esc>", "nv H": "^" }`. The modes before the space (`n` normal, `i` insert, `v`/`x` visual) default to normal. A key that starts a map waits a second for the rest. Not recursive. |
+| `engine` | `"builtin"` | What edits the files: `"builtin"` (the editor's own text), `"nvim"`, `"vim"`, or a command of your own (`"nvim -u ~/.config/nvim/lean.lua"`, `"hx"`). Anything but `"builtin"` runs in a terminal tab with your own config and keys: nvim gets a socket of its own and every file goes into the one nvim, the tab and the unsaved count follow it, and closing the tab asks about its unsaved buffers; Vim and other commands get a tab a file. One that isn't installed falls back to the built-in editor, with a note. See [the manual](manual.md#nvim-or-vim-instead). |
 
 ## network
 
@@ -645,14 +692,15 @@ A keypad out of the right frame that works sums out with `bc -l`
 Claude on a tall plate out of the right frame, through the Claude Code CLI
 and the account it is signed in to (`criticality:assistant`, or
 `crit-shell ipc call assistant toggle`). Two tabs: CLAUDE only talks;
-CLAUDE CODE reads files and runs commands, and asks first. See the
-[manual](manual.md#assistant).
+CLAUDE CODE reads files and runs commands, and asks first. The EDITOR key
+beside the tabs slides the text editor out beside it (`editor.bench`).
+See the [manual](manual.md#assistant).
 
 | Key | Default | What it does |
 |---|---|---|
 | `enabled` | `true` | `false` leaves it out: no slot, and the shortcut and IPC do nothing. |
 | `handle` | `true` | A lit slot in the right frame, between the event log's and the gauges, that opens and closes it. It glows while a reply is coming and flashes red while leave is asked. |
-| `width` | `520` | How wide the plate's text is, in px before the shell's own scaling. Never more than half the screen. |
+| `width` | `520` | How wide the plate's text is, in px before the shell's own scaling. Never more than half the screen. The editor's bench takes the room left beside it. |
 | `command` | `"claude"` | The Claude Code CLI: a name on `PATH`, or a path. |
 | `model` | `""` | The model on the CLAUDE tab: `"sonnet"`, `"opus"`, `"haiku"` or a model's full name. Empty leaves it to the CLI. |
 | `codeModel` | `""` | The same, for the CLAUDE CODE tab. |
