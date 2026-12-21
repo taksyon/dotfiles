@@ -267,19 +267,14 @@ end
 --   "normal"   left/right the live workspace swipe, up the scratchpad, down
 --              a region screenshot (registered as this file loads)
 --   "special"  a special workspace is open: left/right walk the specials
--- 4 fingers:
---   "normal"   left/right carry the window a workspace over, up the fuel map
---   "float"    the active window floats: a swipe any way drags it about
---              (the built-in "move", as SUPER + 3 fingers does for any
---              window). Carrying and the fuel map are a tiled window or the
---              desktop away (or their keys); the 3-finger swipes stay.
+-- (4 fingers are the same whatever is in front: left/right carry the
+-- window a workspace over, up the fuel map. A window is dragged about with
+-- SUPER + 3 fingers, floating or not.)
 -- A built-in gesture can't be conditional, so the bindings are swapped when
--- the state changes. swipe_bindings and carry_bindings are filled in further
--- down, once every action they name exists; until then the bindings are the
--- file's own.
+-- the state changes. swipe_bindings is filled in further down, once every
+-- action it names exists; until then the bindings are the file's own.
 local swipe_mode, special_open = "normal", false
-local carry_mode = "normal"
-local swipe_bindings, carry_bindings = nil, nil
+local swipe_bindings = nil
 local function swap_swipes(fingers, sets, from, to)
     for _, b in ipairs(sets[from]) do
         hl.gesture({ fingers = fingers, direction = b[1], action = "unset" })
@@ -294,14 +289,6 @@ local function refresh_swipes()
         if mode ~= swipe_mode then
             swap_swipes(3, swipe_bindings, swipe_mode, mode)
             swipe_mode = mode
-        end
-    end
-    if carry_bindings then
-        local win = hl.get_active_window()
-        local mode = (win and win.floating and win.mapped ~= false) and "float" or "normal"
-        if mode ~= carry_mode then
-            swap_swipes(4, carry_bindings, carry_mode, mode)
-            carry_mode = mode
         end
     end
 end
@@ -366,7 +353,8 @@ hl.gesture({
     end
 })
 
--- SUPER + 3-finger swipe: drag the active window around, no clicking
+-- SUPER + 3-finger swipe: drag the active window around, no clicking (the
+-- one way to move a window by gesture, floating or tiled)
 hl.gesture({ fingers = 3, direction = "swipe", mods = "SUPER", action = "move" })
 
 -- SUPER + ALT + 3-finger swipe: resize the active window
@@ -413,10 +401,7 @@ local function region_screenshot()
 end
 hl.gesture({ fingers = 3, direction = "down", action = region_screenshot })
 
--- The two sets of plain 3-finger swipes (see refresh_swipes above; the
--- 4-finger sets follow the fuel map below), and the events that can change
--- which one is wanted: another window in front, or the one in front put to
--- float or tile.
+-- The two sets of plain 3-finger swipes (see refresh_swipes above).
 swipe_bindings = {
     normal = {
         { "horizontal", "workspace" },
@@ -430,21 +415,6 @@ swipe_bindings = {
         { "down",  region_screenshot },
     },
 }
--- (after the event has settled: the window list still has the old state
--- inside the handler)
-local swipes_pending = false
-local function schedule_swipes()
-    if swipes_pending then return end
-    swipes_pending = true
-    hl.timer(function()
-        swipes_pending = false
-        refresh_swipes()
-    end, { timeout = 30, type = "oneshot" })
-end
-for _, event in ipairs({ "window.active", "window.update_rules", "window.update_state", "window.open",
-    "window.close", "window.move_to_workspace", "workspace.active" }) do
-    hl.on(event, schedule_swipes)
-end
 refresh_swipes()
 
 ---------------------------------------------------------------------------
@@ -532,20 +502,6 @@ local fuelmap_swipe = {
     finish = function() fuelmap_write("done") end,
 }
 hl.gesture({ fingers = 4, direction = "up", action = fuelmap_swipe })
-
--- The two sets of plain 4-finger swipes (see refresh_swipes above): with a
--- floating window in front a 4-finger swipe moves it.
-carry_bindings = {
-    normal = {
-        { "left",  carry_next },
-        { "right", carry_prev },
-        { "up",    fuelmap_swipe },
-    },
-    float = {
-        { "swipe", "move" },
-    },
-}
-refresh_swipes()
 
 -- SUPER + 4-finger slide up/down: screen brightness dimmer
 hl.gesture({
