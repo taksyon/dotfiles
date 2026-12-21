@@ -50,6 +50,12 @@
         "width": 89,
         "side": "right",
         "height": 59,
+        "sideSizes": {
+            "left": 100,
+            "right": 89,
+            "top": 59,
+            "bottom": 0
+        },
         "clickToOpen": true,
         "entries": [
             "launcher",
