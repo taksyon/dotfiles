@@ -383,7 +383,7 @@
     "assistant": {
         "enabled": true,
         "handle": true,
-        "width": 520,
+        "width": 540,
         "command": "claude",
         "model": "",
         "codeModel": "",
@@ -397,7 +397,7 @@
             "~/.local/share/whisper/ggml-base.en.bin",
             "-f"
         ],
-        "messageFont": "",
+        "messageFont": "Noto Sans",
         "messageFontSize": 0,
         "codeFont": "",
         "codeFontSize": 0,
