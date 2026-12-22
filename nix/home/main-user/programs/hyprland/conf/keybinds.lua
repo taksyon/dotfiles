@@ -94,17 +94,9 @@ crit.setup({
         mediaPrev        = keys(vars.kbMediaPrev, "XF86AudioPrev"),
         mediaStop        = keys(vars.kbMediaStop, "XF86AudioStop"),
     },
+    -- can turn off shapes plugin here with plugin = false
+    -- plugin = false,
 })
-
--- TRIAL (shapes branch, 2026-12-21): the screenshot preview's shape shown
--- as a 1 px magenta line along its outline, so the plugin's work can be
--- seen. The shell's own rule is "input nodraw" (the plugin draws nothing);
--- this later rule wins. Does nothing without the plugin or on a shell
--- without shapes. Remove after the trial.
-if crit.shaped_rule then
-    crit.shaped_rule({ class = "^(org\\.quickshell)$", title = "^(Exposure)$" }, "input debug")
-end
-
 
 ----------------
 ---- Screen ----
