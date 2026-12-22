@@ -342,7 +342,7 @@ hl.gesture({
 })
 
 -- 4-finger pinch, fingers together: close the window
-hl.gesture({ fingers = 4, direction = "zoomout", action = "close" })
+hl.gesture({ fingers = 4, mods = "SUPER", direction = "zoomout", action = "close" })
 
 -- 4-finger spread, fingers apart: criticality-shell's tool rack (screenshot,
 -- text grab, colour pick, emoji, clipboard, cheatsheet); again to put it away
@@ -433,7 +433,7 @@ refresh_swipes()
 -- the other. A pinch event's delta is the fingers' centre moving (libinput,
 -- not affected by natural scrolling), its rotation the twist since the last.
 local knob_step, slide_lock, slide_skip = 6, 60, 160 -- degrees, px, px
-local knob_rot, slide_x, spread_mode = 0, 0, nil      -- mode: nil, "knob", "done"
+local knob_rot, slide_x, spread_mode = 0, 0, nil     -- mode: nil, "knob", "done"
 local function spread_feed(e)
     if spread_mode == "done" then return end
     slide_x = slide_x + ((e.delta and e.delta.x) or 0)
@@ -534,7 +534,7 @@ hl.gesture({
 -- conf/rules.lua
 -- makes every window ignore decoration.active_opacity.
 -- Hyprland can't report a window's opacity back, so remember what we set.
-local glass = {}         -- stable_id → opacity this dial last set
+local glass = {} -- stable_id → opacity this dial last set
 local glass_win, glass_base, glass_s0
 hl.gesture({
     fingers = 3,
@@ -552,7 +552,8 @@ hl.gesture({
             local v = clamp(glass_base + (e.scale - glass_s0) * 0.8, 0.2, 1.0)
             glass[glass_win.stable_id] = v
             hl.dispatch(hl.dsp.window.set_prop({
-                prop = "opacity", value = string.format("%.2f override", v),
+                prop = "opacity",
+                value = string.format("%.2f override", v),
                 window = "address:" .. glass_win.address,
             }))
         end,
