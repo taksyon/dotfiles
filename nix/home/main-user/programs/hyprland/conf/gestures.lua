@@ -6,6 +6,7 @@
 -- External tools used: wpctl (WirePlumber), brightnessctl, playerctl, grim, slurp, wl-copy (wl-clipboard)
 
 local vars = require("conf.vars")
+local fn = require("conf.lib")
 
 ---------------------------------------------------------------------------
 -- Helpers
@@ -366,8 +367,9 @@ hl.gesture({
     "resize"
 })
 
--- ALT + 3-finger swipe up: toggle floating
-hl.gesture({ fingers = 3, direction = "up", mods = "ALT", action = "float" })
+-- ALT + 3-finger swipe up: toggle floating; a window coming off the tiles
+-- lands at a quarter of the screen, centred (as the keybind does)
+hl.gesture({ fingers = 3, direction = "up", mods = "ALT", action = fn.toggle_float })
 
 -- SUPER + 2-finger pinch: live magnifier anchored at the cursor
 -- (mod-gated so normal pinch-to-zoom in browsers/PDF viewers still works)

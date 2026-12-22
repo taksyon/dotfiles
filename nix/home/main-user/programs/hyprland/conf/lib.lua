@@ -84,6 +84,26 @@ function M.resizer(window, val_fn, x_percent, y_percent, actions)
     end
 end
 
+-- Toggle floating on the active window. A window taken off the tiles comes
+-- out at a quarter of the screen's area (half its width, half its height),
+-- centred on its screen; one going back onto the tiles toggles plainly.
+function M.toggle_float()
+    local a = hl.get_active_window()
+    hl.dispatch(hl.dsp.window.float())
+    if not a or a.floating then return end
+    local mon = a.monitor or hl.get_active_monitor()
+    local mode = mon and mon.mode
+    if not (mode and type(mode.width) == "number" and type(mode.height) == "number") then return end
+    local scale = (type(mon.scale) == "number" and mon.scale > 0) and mon.scale or 1
+    hl.dispatch(hl.dsp.window.resize({
+        x = math.floor(mode.width / scale / 2),
+        y = math.floor(mode.height / scale / 2),
+        relative = false,
+        window = a,
+    }))
+    hl.dispatch(hl.dsp.window.center({ window = a }))
+end
+
 -- Picture-in-picture: a quarter of the screen's height, in its bottom
 -- right corner, keeping its shape
 function M.move_actions(win)
