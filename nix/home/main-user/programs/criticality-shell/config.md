@@ -98,7 +98,8 @@ See [the manual](manual.md#scram-close) for which closes it plays on.
 
 ## windows
 
-How windows take and lose focus, where Hyprland's own settings leave a gap.
+How windows take and lose focus, where Hyprland's own settings leave a gap,
+and windows of other shapes than a rectangle.
 Done by the shell's Hyprland plugin, the same one as the
 [SCRAM close](#closeeffect): these keys reach it over `hyprctl eval`, and
 again after each config reload. Without the plugin (or with a
@@ -107,6 +108,10 @@ again after each config reload. Without the plugin (or with a
 | Key | Default | What it does |
 |---|---|---|
 | `unfocusOnLeave` | `true` | A focused floating window loses keyboard focus, and shows as inactive, when the pointer leaves it for the bare desktop (the wallpaper, or no surface). Coming back over it focuses it again. Only a pointer that was over the window and then left counts: a window focused from the keyboard, the switcher, or by opening while the pointer was out on the desktop keeps focus until the pointer has been in and out, and a pointer that doesn't move never unfocuses. Passing over the bar, the frame or a popout on the way is not leaving, and moving onto another window is Hyprland's own follow-mouse. Never while a button is held, a window is dragged, a menu is open or the window is fullscreen, and not from touch. Needs Hyprland's `input:follow_mouse` at `1` (its default). `false`: focus stays until another window takes it. |
+| `shapes.enabled` | `true` | Windows given a shape (a `crit_shape` window rule, `require("criticality").shaped_rule(...)`, or `hl.plugin.shape.set`) have it, as their border and pointer area: [the manual](manual.md#window-shapes). It is for windows that draw themselves in that shape; a window's picture is never cut. `false`: every window is a rectangle again, at once. |
+| `shapes.border` | `true` | A border along a shaped window's outline, `general:border_size` wide in Hyprland's border colours (the frame's line colour with `appearance.windowBorders`), and its shadow while Hyprland's `decoration:shadow:enabled` is on. `false`: no outline (the window has no border at all, since Hyprland's own is hidden for it). |
+| `shapes.passThrough` | `false` | The pointer goes through the empty parts of a shaped window to what is underneath: hover, clicks, scrolling, touch and focus-follows-mouse reach the window or desktop below. Not while a button is held (it stays with the window it was pressed on), nor for where a dragged window is dropped (the shaped window's whole box counts). Sent again after every config reload; until then the empty parts take the pointer as a rectangle's would. With `unfocusOnLeave`, the pointer in an empty part of the focused window's own shape hasn't left it: the window keeps focus until the pointer leaves its box. |
+| `shapes.darkroom` | `true` | The screenshot preview is the shape of its plate and trays (its input and visible regions follow them as they slide): with `passThrough`, the clear room round them doesn't take the pointer, and blur stays behind the plates. `false`: the whole window is its box again, and nothing is blurred behind it. |
 
 ## scroll
 
@@ -233,7 +238,7 @@ Each key turns one status lamp on or off.
 | `vpn` | `true` | VPN lamp: shown while NetworkManager has a VPN profile; lit while one is up, flashing red when one dropped. Hover for the network panel. |
 | `bluetooth` | `true` | Bluetooth. |
 | `battery` | `true` | The battery, drawn as a control rod. It is hidden on machines without a battery. |
-| `notifications` | `true` | Notifications: lit while some wait unread, flashing red for a critical one. Hover for the latest few, click for the event log, right-click to silence popups. Hidden when `notifications.enabled` is `false`. |
+| `notifications` | `true` | Notifications: lit while some wait unread, flashing red for a critical one. Hover for the latest seven and a CLEAR ALL key, click for the event log, right-click to silence popups. Hidden when `notifications.enabled` is `false`. |
 | `updates` | `true` | NixOS [update status](#updates): lit amber while a rebuild (or a restart for a new kernel) is pending. Hover for the flake's inputs and the REBUILD key, click to pin it, right-click to check again. Hidden off NixOS, and when `updates.enabled` is `false`. |
 | `drives` | `true` | [Removable drives](#drives): shown while one is in, lit while one of its volumes is mounted, with the count. Hover for the panel (mount, unmount, unlock, open, eject), click to pin it, right-click to read the drives again. Hidden when `drives.enabled` is `false`. |
 | `lamps` | `true` | Lamps lit by scripts (`crit-shell ipc call lamps set <key> <icon> <level> <text>`), one each, coloured by level and flashing for `error`. Hover for the list, right-click one to put it out. See [Lamps for your scripts](../README.md#lamps-for-your-scripts). |

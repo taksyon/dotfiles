@@ -23,7 +23,13 @@
         "themed": true
     },
     "windows": {
-        "unfocusOnLeave": true
+        "unfocusOnLeave": true,
+        "shapes": {
+            "enabled": true,
+            "border": true,
+            "passThrough": false,
+            "darkroom": true
+        }
     },
     "scroll": {
         "speed": 1,
@@ -49,7 +55,7 @@
         "persistent": true,
         "width": 100,
         "side": "top",
-        "height": 50,
+        "height": 60,
         "sideSizes": {
             "left": 100,
             "right": 89,
@@ -497,7 +503,7 @@
         "live": false
     },
     "settings": {
-        "size": 0.35
+        "size": 0.25
     },
     "logging": {
         "enabled": true,
