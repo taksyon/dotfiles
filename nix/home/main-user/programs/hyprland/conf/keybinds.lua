@@ -271,7 +271,25 @@ end)
 create_bind(vars.kbPinWindow, hl.dsp.window.pin())
 create_bind(vars.kbWindowFullscreen, hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 create_bind(vars.kbWindowBorderedFullscreen, hl.dsp.window.fullscreen({ mode = "maximized" }))
-create_bind(vars.kbToggleWindowFloating, hl.dsp.window.float())
+-- A terminal (foot) taken off the tiles comes out at a quarter of the
+-- screen (half its width, half its height), centred; everything else, and
+-- foot going back onto the tiles, toggles plainly.
+create_bind(vars.kbToggleWindowFloating, function()
+    local a = hl.get_active_window()
+    hl.dispatch(hl.dsp.window.float())
+    if not (a and a.class == "foot" and not a.floating) then return end
+    local mon = a.monitor or hl.get_active_monitor()
+    local mode = mon and mon.mode
+    if not (mode and type(mode.width) == "number" and type(mode.height) == "number") then return end
+    local scale = (type(mon.scale) == "number" and mon.scale > 0) and mon.scale or 1
+    hl.dispatch(hl.dsp.window.resize({
+        x = math.floor(mode.width / scale / 2),
+        y = math.floor(mode.height / scale / 2),
+        relative = false,
+        window = a,
+    }))
+    hl.dispatch(hl.dsp.window.center({ window = a }))
+end)
 -- A shell panel that is out (the calendar, the dashboard, the tool rack,
 -- the screenshot preview, ...) is what closes; with none out, or no shell
 -- to ask, the window: through crit.close, so the shell's SCRAM plugin (when
