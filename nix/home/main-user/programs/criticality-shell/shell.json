@@ -27,7 +27,7 @@
         "shapes": {
             "enabled": true,
             "border": true,
-            "passThrough": false,
+            "passThrough": true,
             "darkroom": true
         }
     },
