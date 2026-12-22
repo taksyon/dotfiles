@@ -89,15 +89,19 @@ end
 -- centred on its screen; one going back onto the tiles toggles plainly.
 function M.toggle_float()
     local a = hl.get_active_window()
-    hl.dispatch(hl.dsp.window.float())
-    if not a or a.floating then return end
+    if not a then return end
+    -- Read before the toggle: the handle is live, so a.floating read
+    -- afterwards is already the new state.
+    local was_floating = a.floating
+    hl.dispatch(hl.dsp.window.float({ window = a }))
+    if was_floating then return end
     local mon = a.monitor or hl.get_active_monitor()
     local mode = mon and mon.mode
     if not (mode and type(mode.width) == "number" and type(mode.height) == "number") then return end
-    local scale = (type(mon.scale) == "number" and mon.scale > 0) and mon.scale or 1
+    -- mode is already in layout pixels (the monitor's scale applied)
     hl.dispatch(hl.dsp.window.resize({
-        x = math.floor(mode.width / scale / 2),
-        y = math.floor(mode.height / scale / 2),
+        x = math.floor(mode.width / 2),
+        y = math.floor(mode.height / 2),
         relative = false,
         window = a,
     }))
