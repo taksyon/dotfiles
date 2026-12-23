@@ -438,7 +438,7 @@ server and formatter tables. The vty follows `terminal.fontSize`,
 | `lsp` | `true` | Language servers. `false` edits every file without one. |
 | `servers` | `{}` | Language id to server command, over the built-in table: `{ "python": "pyright-langserver --stdio" }`. `""` turns a language's server off. Quotes group words; nothing is expanded. A server that needs a project's own shell can be run in it: `{ "cpp": "nix develop -c clangd" }`. |
 | `formatters` | `{}` | Language id to formatter command, over the built-in table, with `{file}`, `{ext}`, `{dir}` and `{temp}` (a temporary copy of the text; without it the text goes on stdin). `""` turns one off. |
-| `formatOnSave` | `false` | Format each file before it is saved, with its server or formatter (the editor's ON SAVE key flips this). The save waits at most 4 s and is never lost to it: a file that can't be formatted is saved as it is, with a note. |
+| `formatOnSave` | `false` | Format each file before it is saved, with its server or formatter (*Format on save* in the editor's EDIT menu flips this). The save waits at most 4 s and is never lost to it: a file that can't be formatted is saved as it is, with a note. |
 | `openText` | `false` | Text files opened from Fuel handling (Enter, a double click) and the launcher's file search go to the editor instead of `xdg-open`. |
 | `restore` | `true` | Reopen the last session's folder, files, tree and vty when it starts. |
 | `recovery` | `true` | Keep copies of unsaved edits in `$XDG_STATE_HOME/criticality/procedures`, so a crash or restart doesn't lose them; the file comes back with them and asks whether to keep them. |
@@ -744,15 +744,15 @@ calculator (`criticality:timer`, `criticality:stopwatch`, or
 
 ## calendar
 
-The full calendar: it grows out of the dashboard's month (the key in that
-panel's header, `criticality:calendar`, or `crit-shell ipc call calendar
-toggle`), with entries and their reminders. Entries are kept in
-`$XDG_STATE_HOME/criticality/calendar.json`.
+The full calendar: a window of its own (the key in the dashboard's month,
+the bar clock's panel, `criticality:calendar`, `:calendar` in the
+launcher, or `crit-shell ipc call calendar toggle`), with entries and their
+reminders. Entries are kept in `$XDG_STATE_HOME/criticality/calendar.json`.
 
 | Key | Default | What it does |
 |---|---|---|
-| `enabled` | `true` | `false` leaves it out: no key on the month panels, the shortcut and IPC do nothing, and no reminders. |
-| `size` | `0.5` | The share of the screen's area it takes, 0.2 to 0.9. |
+| `enabled` | `true` | `false` leaves it out: its window shuts, no key on the month panels, the rack or the launcher, the shortcut and IPC do nothing, and no reminders. |
+| `size` | `0.5` | The share of the screen's area its window opens at, 0.2 to 0.9, in the screen's shape. Once you resize the window it opens at your size. |
 | `reminders` | `true` | Send a notification when an entry's reminder falls due. `false` keeps the entries and says nothing. |
 | `subscriptions` | `[]` | Read-only calendars shown beside your entries: `{ "name", "url", "colour" }` each. The `url` is a feed's (`webcal://` is read as `https://`; CalDAV through its ICS export URL) or an `.ics` file's path (`~` is home), read again at every refresh. The calendar's import key (`I`) adds and drops them. Times are converted to local time. Fetched with curl and cached in `$XDG_CACHE_HOME/criticality/calendar`. They never remind and can't be edited. |
 | `refresh` | `30` | Minutes between fetches of the subscriptions (5 at the least). |
@@ -909,9 +909,10 @@ the gear in the control panel).
 |---|---|---|
 | `size` | `0.25` | The share of the screen's area the window opens at, 0.1 to 0.9, in the screen's shape: `0.25` is half its width and half its height. It's a window, so you can resize it from there. |
 
-Other panels' sizes: `launcher.width` and `launcher.shown`, `calendar.size`,
+Other panels' sizes: `launcher.width` and `launcher.shown`,
 `terminal.columns` and `terminal.rows`, `osk.width`, `notifications.logWidth`,
-`emoji.columns` and `emoji.rows`, `bar.width`. The dashboard, control panel,
+`emoji.columns` and `emoji.rows`, `bar.width`; the calendar's window opens
+at `calendar.size`. The dashboard, control panel,
 calculator and tool rack are as large as the instruments on them, and follow
 `appearance.fontScale`.
 
