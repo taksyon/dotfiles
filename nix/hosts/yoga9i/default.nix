@@ -1,5 +1,5 @@
 # nix/hosts/yoga9i/default.nix
-{ config, pkgs, ... }:
+{ config, pkgs, settings, ... }:
 
 {
   imports = [
@@ -33,6 +33,37 @@
     # (Alternative: boot.initrd.kernelModules = [ "xe" ], a mode switch first.)
     "plymouth.use-simpledrm"
   ];
+
+  # Automatic screen brightness: wluma sets the backlight from the ambient
+  # light sensor (the "als" iio device) and how bright the screen's contents
+  # are, and learns from every change you make by hand (keys, the shell's
+  # slider), so it settles on your taste over a few days. It sets the
+  # brightness through logind, as brightnessctl does, so it needs no udev
+  # rule. What it has learnt is in ~/.local/share/wluma; delete that to start
+  # over. Only this laptop has the sensor.
+  home-manager.users.${settings.user.name}.services.wluma = {
+    enable = true;
+    settings = {
+      als.iio = {
+        path = "/sys/bus/iio/devices";
+        thresholds = {
+          "0" = "night";
+          "20" = "dark";
+          "80" = "dim";
+          "250" = "normal";
+          "500" = "bright";
+          "800" = "outdoors";
+        };
+      };
+      output.backlight = [
+        {
+          name = "eDP-1";
+          path = "/sys/class/backlight/intel_backlight";
+          capturer = "wayland";
+        }
+      ];
+    };
+  };
 
   hardware.enableAllFirmware = true;
 
