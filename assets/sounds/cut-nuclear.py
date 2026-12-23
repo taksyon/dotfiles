@@ -66,8 +66,6 @@ CUTS = {
     "power-on": (SWITCH, 0, None, 0.36, {"bus": (0.8, 0.45)}),
     # the charger: the mains hum coming up on the bus, and dying away off
     # it (PowerMode plays the same when the power mode follows the charger)
-    "charger-in": (GROUND, 0, None, 0.26, {"hum": 0.7, "swell": "up", "fade": 0.05}),
-    "charger-out": (GROUND, 0, None, 0.26, {"hum": 0.7, "swell": "down", "fade": 0.1}),
     # USB: a spark going in, a crackle coming out
     "usb-in": (SPARK, 0.0, 0.30, 0.26, {"fade": 0.12}),
     "usb-out": (CRACKLE, 0.16, 0.30, 0.24, {"fade": 0.12}),

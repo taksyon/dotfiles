@@ -9,9 +9,11 @@ cut the sounds again, put them back first:
 
     git checkout 676c735 -- assets/sounds/wav_industrial assets/sounds/wav_cyber
 
-The charger's two (`charger-in`, `charger-out`) are the mains hum from
-`nuclear-power-plant/` coming up and dying away (`cut-nuclear.py`); the
-shell plays the same when the power mode changes with the charger.
+Recorded by hand, not cut by a script (so the scripts leave them alone):
+the charger's two (`charger-in`, `charger-out`), the power modes'
+(`power-saver`, `power-balanced`, `peaking-boost`) and the toasts'
+(`toast-info`, `toast-ok`, `toast-warn`). The shell plays the charger's
+when the power mode changes with the charger.
 
 ## Sources
 

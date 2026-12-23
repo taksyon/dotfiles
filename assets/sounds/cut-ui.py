@@ -37,9 +37,6 @@ R4 = "UI_4-credit-Rescopic-Sound.mp3"
 
 CUTS = {
     # toasts: lightest for information, harshest for an error
-    "toast-info": (INSPECT_B, 0, 0.32, 0.22),
-    "toast-ok": (SELECT, 0, 0.36, 0.24),
-    "toast-warn": (HT_CANCEL, 0, 0.46, 0.30),
     "toast-error": (CANCEL, 0, 0.30, 0.30),
     # notifications: a clear single tone in, a small fall out
     "notify": (INSPECT_A, 0, 0.45, 0.28),

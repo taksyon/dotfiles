@@ -79,9 +79,6 @@ PICKS = {
     "auth-fail": (M + "buzzerr-01.flac", 0, None, 0.3),
     # the information layer, from the cyber packs: toasts, notifications,
     # the annunciator's sounders
-    "toast-info": (U + "08.wav", 0, None, 0.24),
-    "toast-ok": (K + "scifi-ui-confirm.wav", 0, 0.4, 0.26),
-    "toast-warn": (K + "glitch-transitions-data-scramble.wav", 0, None, 0.3),
     "toast-error": (K + "mobile-app-ui-error.wav", 0, None, 0.36),
     "notify": (U + "05.wav", 0, None, 0.28),
     "dismiss": (U + "07.wav", 0, None, 0.2),
@@ -192,8 +189,6 @@ def charger_out():
 
 #        name: (maker, peak)
 SYNTH = {
-    "charger-in": (charger_in, 0.3),
-    "charger-out": (charger_out, 0.28),
 }
 
 os.makedirs(OUT, exist_ok=True)
