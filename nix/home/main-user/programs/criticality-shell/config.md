@@ -104,7 +104,7 @@ See [the manual](manual.md#scram-close) for which closes it plays on.
 | `caption` | `"SCRAM"` | The annunciator plate lit over the picture until the tube folds. `""` for none. |
 | `flash` | `true` | The plate flashes; `false` burns it steady. |
 | `sound` | `"glitch"` | Played as an effect starts, a name from `assets/sounds` (or your own sounds directory). `""` for none. The window panel's CLOSE key then skips its own click. |
-| `themed` | `true` | The scheme's colours: the phosphor in `tertiary` (amber), the split fringes in `red` and `teal`, the dead screen in `background`, a `red` plate lettered in `onPrimary`. They follow the scheme as it changes. `false` leaves the plugin's own (or what your Hyprland config sets). |
+| `themed` | `true` | The scheme's colours: the phosphor in `tertiary` (amber), the split fringes in `red` and `teal`, a `red` plate lettered in `onPrimary`, and the dead screen in `background` (drawn only if you turn on the plugin's `backdrop_alpha`; by default nothing is drawn round the folding window). They follow the scheme as it changes. `false` leaves the plugin's own (or what your Hyprland config sets). |
 
 <!-- /keys -->
 
@@ -1117,6 +1117,7 @@ behaves.
 | `disabled` | `[]` | Windows to leave out of service, by key. See the table after this one. |
 | `diskPercent` | `90` | A filesystem at or over this percentage full trips `volume`. |
 | `memoryPercent` | `92` | Memory at or over this percentage in use trips `pressure`. |
+| `loadPerCore` | `1` | The 5 minute load average at or over the core count times this trips `load`: `1` trips at 8 on 8 cores, `1.5` at 12. Builds and test runs keep the load over the core count for minutes on end; raise this if they trip it. |
 | `journalPriority` | `2` | Journal messages at this priority or worse trip `journal`. `2` is critical. `3` takes in errors, which some kernels and services write constantly, so pair it with `journalIgnore`. |
 | `journalMinutes` | `15` | How far back the journal check looks, in minutes. The alarm clears once the messages are older than this, or as soon as you ACK it: messages you have seen are done with, and only new ones raise it again. |
 | `journalIgnore` | `[]` | Journal messages containing any of these strings are passed over. |
