@@ -16,6 +16,8 @@
 #   in it), rotated daily.
 # - Refused inbound connections logged by the firewall to the kernel log,
 #   prefix "refused connection: " (journalctl -k), one line per refused SYN.
+# - Local rules (localRules below) that pass known-harmless packets the ET
+#   rules mistake for attacks, each matched byte for byte.
 let
   cfg = config.local.ids;
   suricata = config.services.suricata.package;
@@ -46,6 +48,25 @@ let
         done
     '';
   };
+
+  # Packets of our own that ET Open rules take for attacks. A pass rule stops
+  # every other rule on the packet it matches, so each one matches a single
+  # exact payload (dsize, startswith, endswith): a byte more or different
+  # and the ET rules see it as before. sids 1000000-1999999 are the local
+  # range.
+  #
+  # 1000001: Tailscale's port mapper asks the router for UPnP with one
+  # fixed M-SEARCH (net/portmapper's uPnPPacket), unicast to the gateway's
+  # UDP 1900, ~50 times an hour. "ET DOS Possible SSDP Amplification Scan"
+  # (2019102, severity 2) and "ET WEB_SPECIFIC_APPS D-Link SSDP ST Header
+  # Command Injection" (2064797, severity 1) both fired on it: 1078 of them
+  # on 2026-12-22, every one this packet. The address of this machine
+  # changes per network, so it can't be named: the pass covers this exact
+  # request from any private address to another (multicast discovery, to
+  # 239.255.255.250, is not a $HOME_NET address and is not passed).
+  localRules = pkgs.writeText "local.rules" ''
+    pass udp $HOME_NET any -> $HOME_NET 1900 (msg:"LOCAL Tailscale port mapper UPnP probe (M-SEARCH ssdp:all to the gateway)"; dsize:94; content:"M-SEARCH * HTTP/1.1|0d 0a|HOST: 239.255.255.250:1900|0d 0a|ST: ssdp:all|0d 0a|MAN: |22|ssdp:discover|22 0d 0a|MX: 2|0d 0a 0d 0a|"; startswith; endswith; classtype:not-suspicious; sid:1000001; rev:1;)
+  '';
 
   # What the running Suricata captures on, for the dispatcher to compare.
   capturing = "/run/suricata-capture";
@@ -137,6 +158,12 @@ in
       reloadOnRulesetUpdate = true;
       settings = {
         "host-mode" = "sniffer-only";
+        # ET Open (suricata-update's file, under default-rule-path) and the
+        # local passes (an absolute path is taken as it is)
+        "rule-files" = [
+          "suricata.rules"
+          "${localRules}"
+        ];
         # "default" holds the settings; the interfaces come from suricata-start
         af-packet = [
           {
