@@ -287,13 +287,21 @@ create_bind(vars.kbCloseWindow, hl.dsp.exec_cmd(
 ---- Apps ----
 --------------
 
-create_bind(vars.kbTerminal, hl.dsp.exec_cmd(vars.terminal))
-create_bind(vars.kbBrowser, hl.dsp.exec_cmd(vars.browser))
-create_bind(vars.kbEditor, hl.dsp.exec_cmd(vars.editor))
-create_bind(vars.kbFileExplorer, hl.dsp.exec_cmd(vars.fileExplorer))
-create_bind(vars.kbAudioSettings, hl.dsp.exec_cmd(vars.audioSettings))
+-- An app started from a key counts toward the launcher's "most used", as
+-- one started from the launcher does: the shell is told on the side (no
+-- wait, and nothing lost without a shell), then the app starts.
+local function counted(cmd)
+    local quoted = "'" .. (cmd:gsub("'", "'\\''")) .. "'"
+    return hl.dsp.exec_cmd("(crit-shell ipc call launcher launched " .. quoted .. " >/dev/null 2>&1 &); " .. cmd)
+end
+
+create_bind(vars.kbTerminal, counted(vars.terminal))
+create_bind(vars.kbBrowser, counted(vars.browser))
+create_bind(vars.kbEditor, counted(vars.editor))
+create_bind(vars.kbFileExplorer, counted(vars.fileExplorer))
+create_bind(vars.kbAudioSettings, counted(vars.audioSettings))
 if valid_keybind(vars.starApp) then
-    create_bind(vars.kbStarApp, hl.dsp.exec_cmd(vars.starApp))
+    create_bind(vars.kbStarApp, counted(vars.starApp))
 end
 
 -- The favourites key: a shortcut pressed in the active window, since apps
