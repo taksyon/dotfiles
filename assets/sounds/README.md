@@ -15,6 +15,14 @@ the charger's two (`charger-in`, `charger-out`), the power modes'
 (`toast-info`, `toast-ok`, `toast-warn`). The shell plays the charger's
 when the power mode changes with the charger.
 
+The recorded sounds that go with a motion (drawers, panels, trays, the bar
+popouts' glitch, the special workspace's flap, the SCRAM guard's lift and
+drop, the lock's doors, levers, the shutter) are cut from the full takes
+in `recorded/` by `trim-motion.py`, so that what each hits lands where its
+motion does in the shell; its table says where each one lands and why.
+Change a take in `recorded/` (or the table) and run it again; a script
+above that writes one of those names wants `trim-motion.py` run after it.
+
 ## Sources
 
 | Was at | From | Licence |
