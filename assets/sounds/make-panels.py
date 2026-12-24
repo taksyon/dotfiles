@@ -15,8 +15,9 @@ Drive.qml, `sound:`). Each panel is a different piece of hardware:
   controls    the control panel: a light drawer on rollers (280 ms out).
               One pull of a desk drawer, its run and the stop it meets;
               in, another push, ending in the softer close
-  calculator  a cash drawer, rolled out and back (280 ms out). The till's
-              own runners and the knock at the end of them
+  calculator  (no longer made here: its pair is a generated take now,
+              fitted to the stroke by trim-motion.py from recorded/. It was
+              a cash drawer, the till's runners and the knock at their end)
   chrono      the timer and stopwatch: wound like a clockwork timer. A
               crank's ratchet as it comes out and a lever thrown at the
               end; in, the lever knocked back off
@@ -43,7 +44,6 @@ SR = 48000
 
 DESK = "industrial/drawers/787711__realsquink__drawer-a_VERYGOODDRAWERSOUNDS.wav"
 SMALL = "industrial/drawers/467194__thunderquads__drawer-open-close.wav"
-TILL = "industrial/drawers/metal_cash_register_drawer_inAndOut.wav"
 LEVERS = "industrial/locks/843093__soundsofthemachine__steel-levers-and-cranks-steampunkdieselpunk.wav"
 GRIND = "industrial/gears/880981__mihacappy__trans_grind5.wav"
 CLOCK = "industrial/gears/315753__vurca__astronomical_clock_running-gear.flac"
@@ -190,17 +190,6 @@ m = Mix(0.44)
 s, h = cut(DESK, 8.74, 0.20, 0.22)
 m.hit((fade(swell(s, h, 0.2, 1.6), 0.01, 0.12), h), 0.205)
 m.write("controls-in", 0.26)
-
-# --- calculator: the till's drawer --------------------------------------
-m = Mix(0.50)
-s, h = cut(TILL, 0.98, 0.20, 0.28)
-m.hit((fade(swell(s, h, 0.3), 0.01, 0.14), h), 0.17)
-m.write("calculator-out", 0.24)
-
-m = Mix(0.46)
-s, h = cut(TILL, 4.66, 0.20, 0.24)
-m.hit((fade(swell(s, h, 0.25, 1.6), 0.01, 0.12), h), 0.205)
-m.write("calculator-in", 0.26)
 
 # --- chrono: wound out on a ratchet, a lever at the end --------------------
 m = Mix(0.46)

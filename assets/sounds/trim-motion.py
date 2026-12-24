@@ -53,9 +53,21 @@ Where each motion lands (the shell's Tokens.qml and the modules named):
               stop), the takes whose shape fits a stroke that short best:
               a sharp catch, under 90 ms of lead, a short tail, quiet
 
-Left as they are: the panels' own pairs (make-panels.py places them), the
-rods (they don't travel), the tape keys (short already), and sounds that go
-with no motion (toasts, alarms, the lock's keys).
+A take that is one long run with no hit in it (a generated hiss that holds
+its level for most of a second) is fitted to the stroke's curve instead
+(RUNS): `land` seconds of the run, as loud at each moment as the panel is
+fast then (and never under `floor` of that), and after it what the take
+does as it stops.
+  calculator-out  the calculator out: slide, 280 ms, fastest as it sets off
+                  and all but there at 175. The take's run falls away from
+                  500 ms: that is its stop, and what follows it is kept
+  calculator-in   and back in: retract, 210 ms, gathering speed to the end.
+                  The take has its click first and then 630 ms of run: the
+                  run is kept rising into the click, which lands at 210
+
+Left as they are: the other panels' own pairs (make-panels.py places
+them), the rods (they don't travel), the tape keys (short already), and
+sounds that go with no motion (toasts, alarms, the lock's keys).
 """
 import os
 import numpy as np
@@ -86,6 +98,15 @@ CUTS = {
     "shutter": (0.035, 0.070, 0.40, 0.20),
     "bay-out": (0.120, 0.086, 0.15, 0.10, "osd-out"),
     "bay-in": (0.190, 0.086, 0.12, 0.08, "osd-in"),
+}
+
+# name: the stroke's curve (a bezier's two handles, as Tokens.qml has it)
+# and length; where it lands; then, in the take, where the run that is
+# kept ends, where its stop begins, the stop's own instant and where it
+# is cut off; the least of the run's loudness; and the fade at the end
+RUNS = {
+    "calculator-out": ((0.22, 1, 0.36, 1), 0.280, 0.175, 0.501, 0.501, 0.501, 0.676, 0.5, 0.12),
+    "calculator-in": ((0.45, 0, 0.85, 0.45), 0.210, 0.210, 0.630, 0.000, 0.003, 0.090, 0.35, 0.07),
 }
 
 
@@ -125,7 +146,58 @@ def trim(name, hit, land, after, fall, source=None):
     print(f"{name:11s} {len(x) / sr:5.2f} s -> {len(y) / sr:4.2f} s, the hit at {at * 1000:4.0f} ms, peak {np.abs(y).max():.3f}")
 
 
+def speed(curve, length, n, sr):
+    """how fast a stroke on that curve is at each of n samples, 0 to 1 of
+    its fastest (it has stopped after `length` seconds)"""
+    x1, y1, x2, y2 = curve
+    s = np.linspace(0, 1, 4096)
+    bx = 3 * (1 - s) ** 2 * s * x1 + 3 * (1 - s) * s ** 2 * x2 + s ** 3
+    by = 3 * (1 - s) ** 2 * s * y1 + 3 * (1 - s) * s ** 2 * y2 + s ** 3
+    at = np.interp(np.minimum(1, np.arange(n + 1) / sr / length), bx, by)
+    v = np.diff(at)
+    return v / v.max()
+
+
+def fit(name, curve, length, land, run_end, stop, hit, end, floor, fall):
+    take = os.path.join(TAKES, name + ".wav")
+    x, sr = sf.read(take, always_2d=True)
+    info = sf.info(take)
+    a = int(round(stop * sr))
+    # the stop's own instant, by the take's biggest sample near it (a
+    # click is too short for hit_near's 3 ms)
+    near = slice(max(0, int((hit - 0.01) * sr)), int((hit + 0.01) * sr))
+    h = near.start + int(np.argmax(np.abs(x[near]).mean(axis=1)))
+    lead = h - a
+    n = int(round(land * sr)) - lead
+    r = int(round(run_end * sr))
+    run = x[r - n:r].copy()
+    rise = int(0.004 * sr)
+    run[:rise] *= np.linspace(0, 1, rise)[:, None]
+    tail = x[a:int(round(end * sr))].copy()
+    if r != a:
+        # the run and the stop are from two places in the take: joined
+        # over 2 ms, which is over before the click
+        k = min(int(0.002 * sr), lead)
+        if k:
+            run[-k:] *= np.linspace(1, 0, k)[:, None]
+            tail[:k] *= np.linspace(0, 1, k)[:, None]
+            run[-k:] += tail[:k]
+            tail = tail[k:]
+    y = np.concatenate([run, tail])
+    g = floor + (1 - floor) * speed(curve, length, len(y), sr)
+    # (from where it lands on, as loud as it was there)
+    g[int(round(land * sr)):] = g[int(round(land * sr)) - 1]
+    y *= g[:, None]
+    f = min(len(y) // 2, int(fall * sr))
+    y[-f:] *= (np.linspace(1, 0, f) ** 1.5)[:, None]
+    sf.write(os.path.join(OUT, name + ".wav"), y, sr, subtype=info.subtype)
+    print(f"{name:14s} {len(x) / sr:5.2f} s -> {len(y) / sr:4.2f} s, its stop at {(n + lead) / sr * 1000:4.0f} ms, peak {np.abs(y).max():.3f}")
+
+
 if __name__ == "__main__":
     import sys
-    for name in sys.argv[1:] or CUTS:
-        trim(name, *CUTS[name])
+    for name in sys.argv[1:] or [*CUTS, *RUNS]:
+        if name in RUNS:
+            fit(name, *RUNS[name])
+        else:
+            trim(name, *CUTS[name])
