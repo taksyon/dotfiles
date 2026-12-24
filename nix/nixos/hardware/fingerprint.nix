@@ -12,6 +12,12 @@
   #   fprintd-verify            # test
   services.fprintd.enable = true;
 
+  # Increase max retries count for fprint auth
+  # "rules" is experimental in NixOS, possible breaking changes
+  security.pam.services = {
+    sudo.rules.auth.fprintd.settings.max-tries = 10;
+  };
+
   # Enabling fprintd turns on pam_fprintd for every PAM service by default,
   # placed *before* pam_unix. Fine for sudo / su / polkit (touch OR type), but
   # not for the plain tty login.
