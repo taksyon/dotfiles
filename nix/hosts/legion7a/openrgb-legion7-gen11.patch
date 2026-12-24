@@ -1,0 +1,182 @@
+diff --color -ruN a/Controllers/LenovoControllers/LenovoDevices.h b/Controllers/LenovoControllers/LenovoDevices.h
+--- a/Controllers/LenovoControllers/LenovoDevices.h	2026-12-24 17:24:13.418282835 -0500
++++ b/Controllers/LenovoControllers/LenovoDevices.h	2026-12-24 17:24:58.877214380 -0500
+@@ -39,6 +39,7 @@
+ #define LEGION_7GEN9_H                          0xC998
+ #define LEGION_7GEN10                           0xC197
+ #define LEGION_5GEN10                           0xC195
++#define LEGION_7GEN11                           0xC176
+ 
+ enum LENOVO_KEYBOARD
+ {
+diff --color -ruN a/Controllers/LenovoControllers/LenovoUSBControllerDetect.cpp b/Controllers/LenovoControllers/LenovoUSBControllerDetect.cpp
+--- a/Controllers/LenovoControllers/LenovoUSBControllerDetect.cpp	2026-12-24 17:24:13.418558581 -0500
++++ b/Controllers/LenovoControllers/LenovoUSBControllerDetect.cpp	2026-12-24 17:24:58.877383176 -0500
+@@ -78,3 +78,4 @@
+ REGISTER_HID_DETECTOR_PU("Lenovo Legion 7 Gen 9",   DetectLenovoLegionUSBControllersGen7And8, ITE_VID, LEGION_7GEN9_H, LENOVO_PAGE, LENOVO_USAGE);
+ REGISTER_HID_DETECTOR_PU("Lenovo Legion 7 Gen 10",  DetectLenovoLegionUSBControllersGen7And8, ITE_VID, LEGION_7GEN10,  LENOVO_PAGE, LENOVO_USAGE);
+ REGISTER_HID_DETECTOR_PU("Lenovo Legion 5 Gen 10", DetectLenovoLegionUSBControllersGen7And8, ITE_VID, LEGION_5GEN10, LENOVO_PAGE, LENOVO_USAGE);
++REGISTER_HID_DETECTOR_PU("Lenovo Legion 7 Gen 11",  DetectLenovoLegionUSBControllersGen7And8, ITE_VID, LEGION_7GEN11,  LENOVO_PAGE, LENOVO_USAGE);
+diff --color -ruN a/Controllers/LenovoControllers/LenovoUSBController_Gen7_8/LenovoUSBController_Gen7_8.cpp b/Controllers/LenovoControllers/LenovoUSBController_Gen7_8/LenovoUSBController_Gen7_8.cpp
+--- a/Controllers/LenovoControllers/LenovoUSBController_Gen7_8/LenovoUSBController_Gen7_8.cpp	2026-12-24 17:24:13.418626791 -0500
++++ b/Controllers/LenovoControllers/LenovoUSBController_Gen7_8/LenovoUSBController_Gen7_8.cpp	2026-12-24 17:24:58.877477748 -0500
+@@ -7,8 +7,10 @@
+ |   SPDX-License-Identifier: GPL-2.0-or-later               |
+ \*---------------------------------------------------------*/
+ 
++#include <chrono>
+ #include <iomanip>
+ #include <sstream>
++#include <thread>
+ #include "LenovoDevices.h"
+ #include "LenovoUSBController_Gen7_8.h"
+ #include "StringUtils.h"
+@@ -17,7 +19,7 @@
+ 
+ static void SetGen10PayloadLength(uint16_t pid, uint8_t* buffer, uint16_t payload_length)
+ {
+-    if(pid != LEGION_7GEN10 && pid != LEGION_5GEN10)
++    if(pid != LEGION_7GEN10 && pid != LEGION_5GEN10 && pid != LEGION_7GEN11)
+     {
+         return;
+     }
+@@ -28,7 +30,7 @@
+ 
+ static bool UsesGen10PacketFormat(uint16_t pid)
+ {
+-    return pid == LEGION_7GEN10 || pid == LEGION_5GEN10;
++    return pid == LEGION_7GEN10 || pid == LEGION_5GEN10 || pid == LEGION_7GEN11;
+ }
+ 
+ LenovoGen7And8USBController::LenovoGen7And8USBController(hid_device* dev_handle, const char* path, uint16_t in_pid, std::string dev_name)
+@@ -339,6 +341,17 @@
+ void LenovoGen7And8USBController::sendFeatureReport(uint8_t packet[], size_t packet_size)
+ {
+     hid_send_feature_report(dev, packet, packet_size);
++
++    /*---------------------------------------------------------*\
++    | The Legion 7 Gen 11 takes a report in some time after     |
++    | acknowledging it.  A reply read back sooner is still the  |
++    | previous one (measured: up to 40ms after a profile        |
++    | request, never at 50ms), so wait before the next transfer.|
++    \*---------------------------------------------------------*/
++    if(pid == LEGION_7GEN11)
++    {
++        std::this_thread::sleep_for(std::chrono::milliseconds(80));
++    }
+     LOG_TRACE("[Lenovo Gen 7 Controller] Buffer: %s", ConvertBytesToHex(packet, packet_size).c_str());
+ }
+ 
+diff --color -ruN a/Controllers/LenovoControllers/LenovoUSBController_Gen7_8/RGBController_Lenovo_Gen7_8.cpp b/Controllers/LenovoControllers/LenovoUSBController_Gen7_8/RGBController_Lenovo_Gen7_8.cpp
+--- a/Controllers/LenovoControllers/LenovoUSBController_Gen7_8/RGBController_Lenovo_Gen7_8.cpp	2026-12-24 17:24:13.418792102 -0500
++++ b/Controllers/LenovoControllers/LenovoUSBController_Gen7_8/RGBController_Lenovo_Gen7_8.cpp	2026-12-24 17:24:58.877577599 -0500
+@@ -15,19 +15,81 @@
+ 
+ static bool UsesGen10PacketFormat(uint16_t pid)
+ {
+-    return pid == LEGION_7GEN10 || pid == LEGION_5GEN10;
++    return pid == LEGION_7GEN10 || pid == LEGION_5GEN10 || pid == LEGION_7GEN11;
+ }
+ 
+ static bool Is24ZoneDevice(uint16_t pid)
+ {
+-    return pid == LEGION_5GEN10;
++    return pid == LEGION_5GEN10 || pid == LEGION_7GEN11;
+ }
+ 
+ static bool IsKeyboardOnlyDevice(uint16_t pid)
+ {
+-    return pid == LEGION_5GEN10;
++    return pid == LEGION_5GEN10 || pid == LEGION_7GEN11;
+ }
+ 
++/*---------------------------------------------------------*\
++| Legion 7 Gen 11 (16AGP11): 24 zones side by side across   |
++| the keyboard, which is how its HID LampArray interface    |
++| places them.  The firmware's own profiles address two     |
++| more LEDs, 0x19 and 0x1A; what they light is not known.   |
++\*---------------------------------------------------------*/
++static const lenovo_led legion_7gen11_leds[] =
++{
++    {0x01, "Zone 1"},
++    {0x02, "Zone 2"},
++    {0x03, "Zone 3"},
++    {0x04, "Zone 4"},
++    {0x05, "Zone 5"},
++    {0x06, "Zone 6"},
++    {0x07, "Zone 7"},
++    {0x08, "Zone 8"},
++    {0x09, "Zone 9"},
++    {0x0A, "Zone 10"},
++    {0x0B, "Zone 11"},
++    {0x0C, "Zone 12"},
++    {0x0D, "Zone 13"},
++    {0x0E, "Zone 14"},
++    {0x0F, "Zone 15"},
++    {0x10, "Zone 16"},
++    {0x11, "Zone 17"},
++    {0x12, "Zone 18"},
++    {0x13, "Zone 19"},
++    {0x14, "Zone 20"},
++    {0x15, "Zone 21"},
++    {0x16, "Zone 22"},
++    {0x17, "Zone 23"},
++    {0x18, "Zone 24"},
++    {0x19, "Extra 1"},
++    {0x1A, "Extra 2"},
++};
++
++static const lenovo_zone legion_7gen11_kbd_24zone =
++{
++    "Keyboard (24-zone)",
++    ZONE_TYPE_LINEAR,
++    0,
++    1,
++    24,
++    NULL,
++    legion_7gen11_leds,
++    0,
++    23,
++};
++
++static const lenovo_zone legion_7gen11_extra =
++{
++    "Extra",
++    ZONE_TYPE_LINEAR,
++    0,
++    1,
++    2,
++    NULL,
++    legion_7gen11_leds,
++    24,
++    25,
++};
++
+ static const lenovo_led legion_5gen10_24zone_leds[] =
+ {
+     {0x01, "Zone R1C1"},
+@@ -364,6 +426,10 @@
+     case LEGION_5GEN10:
+         description = "Lenovo Legion 5 Gen 10";
+         break;
++
++    case LEGION_7GEN11:
++        description = "Lenovo Legion 7 Generation 11";
++        break;
+     }
+ 
+     brightness = controller->getCurrentBrightness();
+@@ -401,7 +467,12 @@
+ void LenovoRGBController_Gen7_8::SetupZones()
+ {
+     vector<lenovo_zone> lenovo_zones;
+-    if(Is24ZoneDevice(controller->getPid()))
++    if(controller->getPid() == LEGION_7GEN11)
++    {
++        lenovo_zones.push_back(legion_7gen11_kbd_24zone);
++        lenovo_zones.push_back(legion_7gen11_extra);
++    }
++    else if(Is24ZoneDevice(controller->getPid()))
+     {
+         lenovo_zones.push_back(legion_5gen10_kbd_24zone);
+     }

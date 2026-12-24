@@ -20,26 +20,31 @@
   # pkgs/brightnessctl.nix.
 
   # The keyboard RGB is an ITE 8258 USB controller (048d:c176, "Legion
-  # Spectrum"). OpenRGB has no entry for this id, but the keyboard also speaks
-  # the standard HID LampArray protocol, which OpenRGB drives per key as "HID
-  # LampArray Device" (modes: Direct, and Autonomous = back to the firmware).
+  # Spectrum"): 24 zones side by side, not per key. OpenRGB has no entry for
+  # this id, so one is patched in. The keyboard speaks the Legion 5 Gen 10's
+  # protocol (firmware effects, brightness, colours kept in the keyboard's own
+  # profiles), but needs a pause after every command or it answers with the
+  # previous reply. Patched on this host only, so the others keep the cached
+  # build. It shows as "Lenovo Legion 7 Gen 11".
   #
-  # OpenRGB's server (enabled for every host in nixos/desktop/openrgb.nix)
-  # grabs it at boot, and the lights went dark the moment it first started
-  # (probably Direct mode with every key black). So no server here; the firmware keeps
-  # the keyboard (Fn+Space cycles off/low/high) until the `openrgb` GUI is
-  # opened to set colours by hand.
-  services.hardware.openrgb.enable = lib.mkForce false;
-  services.udev.packages = [
-    # ...but keep its udev rules (i2c and the like)
-    pkgs.openrgb-with-all-plugins
-    # Those rules go by USB id and don't list c176, so the GUI couldn't open
-    # the keyboard without root. Named 60- because uaccess has to be tagged
-    # before 73-seat-late.rules (services.udev.extraRules lands at 99-).
-    (pkgs.writeTextDir "lib/udev/rules.d/60-legion7a-keyboard-rgb.rules" ''
-      SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c176", TAG+="uaccess"
-    '')
+  # It is listed a second time as "ITE Device(8258)", through its standard HID
+  # LampArray interface: Direct mode only, nothing kept across a reboot.
+  nixpkgs.overlays = [
+    (final: prev: {
+      openrgb = prev.openrgb.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ./openrgb-legion7-gen11.patch ];
+      });
+    })
   ];
+
+  # OpenRGB's server (enabled for every host in nixos/desktop/openrgb.nix)
+  # grabs the keyboard at boot, and the lights went dark the moment it first
+  # started. So no server here: colours set in the `openrgb` GUI are stored
+  # in the keyboard and need nothing running (Fn+Space cycles off/low/high).
+  services.hardware.openrgb.enable = lib.mkForce false;
+  # ...but keep its udev rules so the GUI can reach the keyboard without root
+  # (generated from OpenRGB's device list, so the patch adds c176 to them)
+  services.udev.packages = [ pkgs.openrgb-with-all-plugins ];
 
   # amdgpu drives the desktop; nvidia is loaded for PRIME render offload
   services.xserver.videoDrivers = [
