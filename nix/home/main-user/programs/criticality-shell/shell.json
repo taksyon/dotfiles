@@ -6,8 +6,8 @@
         "fontScale": 1.2,
         "iconFont": "Material Symbols Sharp",
         "animationSpeed": 1,
-        "animateCore": false,
-        "ambientFps": 5,
+        "animateCore": true,
+        "ambientFps": 20,
         "transparency": 0,
         "blur": false,
         "windowBorders": true
@@ -511,7 +511,7 @@
         "enabled": true,
         "directory": "",
         "colour": "",
-        "live": false
+        "live": true
     },
     "settings": {
         "size": 0.25
