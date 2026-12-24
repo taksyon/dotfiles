@@ -513,7 +513,7 @@
         "enabled": true,
         "directory": "",
         "colour": "",
-        "live": true
+        "live": false
     },
     "settings": {
         "size": 0.25
