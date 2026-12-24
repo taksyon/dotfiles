@@ -11,12 +11,21 @@ Single-user repo with linear history: nothing reviews branches, and NixOS
 builds from the working tree with its own rollback, so a branch only adds a
 merge step.
 
-- Commit only when asked, never unprompted, even when a change is finished
-  and verified. After a change evaluates/builds successfully, offer to commit
-  and push it to main.
-- Exception: criticality-shell. Commit and push shell changes (and the
-  pointer bump here, with whatever dotfiles changes go with it) once they
-  build and check out, without waiting to be asked.
+- Commit and push a change once it is finished and checked (it evaluates
+  or builds, or its checks pass), without asking and without ending a reply
+  with an offer to commit. Say in the reply what went in. The user asked for
+  this on 2026-12-18 and again, for this repo by name, on 2026-12-24.
+- The repo is public and a push publishes at once, so nobody looks first
+  but you: read the diff for secrets and personal details before every
+  commit, add files by name (never `git add -A` or `commit -a`), and leave
+  the user's own uncommitted edits alone unless they ask for them.
+  `shell.json` is the one exception: the user's settings edits go in
+  unasked, always as their own `shell.json: settings` commit.
+- Still ask first before anything hard to undo: a force push, rewriting
+  history, deleting files that are not yours, and merging a branch into
+  criticality-shell's `main`.
+- criticality-shell changes go in with the pointer bump here, and whatever
+  dotfiles changes go with them, once they build and check out.
 - Outside criticality-shell: if a change deserves a branch (large or
   experimental, e.g. a kernel/driver swap, a big Hyprland rework, something
   to trial on one host first), say so and recommend one before starting,
@@ -67,7 +76,7 @@ Don't edit the links by hand; add a settings file and they follow.
 checkout holds plaintext, so read and write memory normally: no manual
 encrypt/decrypt step.
 
-- Memory changes are repo changes: include them when the user asks to commit.
+- Memory changes are repo changes: commit and push them like any other.
 - Before committing memory, run `git-crypt status claude/memory` and make
   sure every file shows as encrypted. The repo is public.
 - If memory files look like binary (starting with `GITCRYPT`), this checkout
