@@ -54,12 +54,12 @@
     "bar": {
         "persistent": true,
         "width": 100,
-        "side": "top",
+        "side": "left",
         "height": 60,
         "sideSizes": {
             "left": 100,
             "right": 89,
-            "top": 50,
+            "top": 60,
             "bottom": 63
         },
         "clickToOpen": true,
@@ -170,6 +170,7 @@
     },
     "dashboard": {
         "enabled": true,
+        "spinCore": true,
         "showOnHover": true,
         "swipeDistance": 45,
         "weather": {
@@ -387,6 +388,7 @@
         "command": "claude",
         "model": "",
         "codeModel": "",
+        "nameModel": "haiku",
         "directory": "~",
         "notify": true,
         "detached": true,
@@ -399,11 +401,11 @@
             "-f"
         ],
         "messageFont": "Noto Sans",
-        "messageFontSize": 0,
-        "codeFont": "",
+        "messageFontSize": 14,
+        "codeFont": "Hack Nerd Font Mono",
         "codeFontSize": 0,
-        "commandFont": "",
-        "commandFontSize": 0,
+        "commandFont": "Hack Nerd Font Mono",
+        "commandFontSize": 12,
         "summaryFont": "",
         "summaryFontSize": 0
     },
@@ -530,6 +532,7 @@
         "disabled": [],
         "diskPercent": 90,
         "memoryPercent": 92,
+        "loadPerCore": 1.5,
         "journalPriority": 2,
         "journalMinutes": 15,
         "journalIgnore": [],
@@ -555,6 +558,7 @@
         "vim": true,
         "engine": "builtin",
         "treeSingleClick": false,
+        "font": "Hack Nerd Font Mono",
         "fontSize": 14
     }
 }
