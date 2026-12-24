@@ -9,9 +9,9 @@ The shell plays `<panel>-out` and `<panel>-in` when it finds them here, and
 the shared panel or drawer sounds when it doesn't (criticality-shell's
 Drive.qml, `sound:`). Each panel is a different piece of hardware:
 
-  launcher    driven up from the bottom frame on a servo (320 ms out):
-              a gear train running it up and a light catch as it settles;
-              in, the train runs back faster and the catch lets go
+  launcher    (no longer made here: its pair is a generated take now,
+              fitted to its rail by trim-motion.py from recorded/. It was a
+              gear train running it up and a light catch as it settled)
   controls    the control panel: a light drawer on rollers (280 ms out).
               One pull of a desk drawer, its run and the stop it meets;
               in, another push, ending in the softer close
@@ -45,7 +45,6 @@ SR = 48000
 DESK = "industrial/drawers/787711__realsquink__drawer-a_VERYGOODDRAWERSOUNDS.wav"
 SMALL = "industrial/drawers/467194__thunderquads__drawer-open-close.wav"
 LEVERS = "industrial/locks/843093__soundsofthemachine__steel-levers-and-cranks-steampunkdieselpunk.wav"
-GRIND = "industrial/gears/880981__mihacappy__trans_grind5.wav"
 CLOCK = "industrial/gears/315753__vurca__astronomical_clock_running-gear.flac"
 
 _cache = {}
@@ -164,21 +163,6 @@ def ramp_cut(piece, rise=0.6, start=0.15):
     s, h = piece
     return swell(s, h, start), h
 
-
-# --- launcher: a servo's gear train, and its catch -------------------------
-m = Mix(0.48)
-train = filt(span(GRIND, 0.28, 0.30), lo=250, hi=7000)
-# the motor winds up and eases off as the servo reaches its place
-env = np.minimum(1, np.linspace(0, 1, len(train)) * 5) * np.linspace(1, 0.35, len(train))
-m.lay(fade(train * env, rise=0.01, fall=0.08), 0.0, 0.25)
-m.hit((fade(filt(cut(LEVERS, 2.24, 0.004, 0.12)[0], lo=400), 0.001, 0.08), n_of(0.004)), 0.235, 0.8)
-m.write("launcher-out", 0.22)
-
-m = Mix(0.36)
-train = filt(speed(span(GRIND, 0.62, 0.34), 1.35), lo=300, hi=8000)
-m.lay(fade(swell(train, len(train), 0.3), rise=0.01, fall=0.03), 0.0, 0.25)
-m.hit((fade(filt(cut(LEVERS, 3.48, 0.004, 0.10)[0], lo=500), 0.001, 0.07), n_of(0.004)), 0.205, 0.8)
-m.write("launcher-in", 0.22)
 
 # --- controls: a desk drawer --------------------------------------------
 m = Mix(0.50)

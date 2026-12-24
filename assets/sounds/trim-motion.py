@@ -64,6 +64,21 @@ does as it stops.
   calculator-in   and back in: retract, 210 ms, gathering speed to the end.
                   The take has its click first and then 630 ms of run: the
                   run is kept rising into the click, which lands at 210
+  launcher-out    the launcher out on its rail (Tokens.qml `rail`, 320 ms):
+                  up to speed by 45 ms, one speed to 140, braked by 180, a
+                  beat, the last step home at 225 to 240, locked at 235.
+                  The take is a steady run with no hit that falls away
+                  from 610 ms: the run follows the rail (quiet through the
+                  beat, a breath for the last step), and its own falling
+                  away starts at the lock
+  launcher-in     and back in (`railIn`, 210 ms): a beat as the motor
+                  takes hold, up to speed by 52 ms, one speed to 165,
+                  braked into the frame at 210. The same kind of take: the
+                  run follows the rail and dies away once it is in
+(These two strokes are not one bezier but several end to end, written as
+Tokens.qml has them, six numbers a piece. Their loudness follows the
+square root of the speed, `shape` 0.5: the last step home is a tenth as
+fast as the run and would not be heard at all otherwise.)
 
 Left as they are: the other panels' own pairs (make-panels.py places
 them), the rods (they don't travel), the tape keys (short already), and
@@ -100,13 +115,25 @@ CUTS = {
     "bay-in": (0.190, 0.086, 0.12, 0.08, "osd-in"),
 }
 
-# name: the stroke's curve (a bezier's two handles, as Tokens.qml has it)
-# and length; where it lands; then, in the take, where the run that is
-# kept ends, where its stop begins, the stop's own instant and where it
-# is cut off; the least of the run's loudness; and the fade at the end
+# the launcher's rail out and back, as Tokens.qml has them (`rail`,
+# `railIn`): beziers end to end, two handles and an end point each
+RAIL = (0.04667, 0, 0.09333, 0.05372, 0.14, 0.16116, 0.24, 0.39139, 0.34, 0.62162, 0.44, 0.85185,
+        0.48, 0.94395, 0.52, 0.99, 0.56, 0.99, 0.60667, 0.99, 0.65333, 0.99, 0.7, 0.99,
+        0.72, 0.99, 0.735, 1, 0.76, 1, 0.84, 1, 0.92, 1, 1, 1)
+RAIL_IN = (0.03333, 0, 0.06667, 0, 0.1, 0, 0.15, 0, 0.2, 0.03448, 0.25, 0.10345,
+           0.43333, 0.35632, 0.61667, 0.6092, 0.8, 0.86207, 0.86667, 0.95402, 0.93333, 1, 1, 1)
+
+# name: the stroke's curve (a bezier's two handles, as Tokens.qml has it,
+# or several beziers end to end, six numbers each) and length; where it
+# lands; then, in the take, where the run that is kept ends, where its
+# stop begins, the stop's own instant and where it is cut off; the least
+# of the run's loudness; the fade at the end; and, if not 1, `shape`: the
+# loudness follows the speed to that power
 RUNS = {
     "calculator-out": ((0.22, 1, 0.36, 1), 0.280, 0.175, 0.501, 0.501, 0.501, 0.676, 0.5, 0.12),
     "calculator-in": ((0.45, 0, 0.85, 0.45), 0.210, 0.210, 0.630, 0.000, 0.003, 0.090, 0.35, 0.07),
+    "launcher-out": (RAIL, 0.320, 0.235, 0.610, 0.610, 0.610, 0.760, 0.25, 0.10, 0.5),
+    "launcher-in": (RAIL_IN, 0.210, 0.210, 0.590, 0.590, 0.590, 0.680, 0.25, 0.07, 0.5),
 }
 
 
@@ -149,16 +176,32 @@ def trim(name, hit, land, after, fall, source=None):
 def speed(curve, length, n, sr):
     """how fast a stroke on that curve is at each of n samples, 0 to 1 of
     its fastest (it has stopped after `length` seconds)"""
-    x1, y1, x2, y2 = curve
-    s = np.linspace(0, 1, 4096)
-    bx = 3 * (1 - s) ** 2 * s * x1 + 3 * (1 - s) * s ** 2 * x2 + s ** 3
-    by = 3 * (1 - s) ** 2 * s * y1 + 3 * (1 - s) * s ** 2 * y2 + s ** 3
-    at = np.interp(np.minimum(1, np.arange(n + 1) / sr / length), bx, by)
-    v = np.diff(at)
+    if len(curve) == 4:
+        x1, y1, x2, y2 = curve
+        s = np.linspace(0, 1, 4096)
+        bx = 3 * (1 - s) ** 2 * s * x1 + 3 * (1 - s) * s ** 2 * x2 + s ** 3
+        by = 3 * (1 - s) ** 2 * s * y1 + 3 * (1 - s) * s ** 2 * y2 + s ** 3
+        at = np.interp(np.minimum(1, np.arange(n + 1) / sr / length), bx, by)
+        v = np.diff(at)
+        return v / v.max()
+    # several beziers end to end, each from where the last one ended
+    s = np.linspace(0, 1, 2048)
+    bx, by, px, py = [], [], 0.0, 0.0
+    for i in range(0, len(curve), 6):
+        x1, y1, x2, y2, x3, y3 = curve[i:i + 6]
+        bx.append((1 - s) ** 3 * px + 3 * (1 - s) ** 2 * s * x1 + 3 * (1 - s) * s ** 2 * x2 + s ** 3 * x3)
+        by.append((1 - s) ** 3 * py + 3 * (1 - s) ** 2 * s * y1 + 3 * (1 - s) * s ** 2 * y2 + s ** 3 * y3)
+        px, py = x3, y3
+    at = np.interp(np.minimum(1, np.arange(n + 1) / sr / length), np.concatenate(bx), np.concatenate(by))
+    v = np.maximum(0, np.diff(at))
+    # (the pieces meet at corners: 2 ms of smoothing, so the loudness
+    # does not turn on one)
+    k = max(1, int(0.002 * sr))
+    v = np.convolve(np.pad(v, k, mode="edge"), np.ones(k) / k, "same")[k:-k]
     return v / v.max()
 
 
-def fit(name, curve, length, land, run_end, stop, hit, end, floor, fall):
+def fit(name, curve, length, land, run_end, stop, hit, end, floor, fall, shape=1):
     take = os.path.join(TAKES, name + ".wav")
     x, sr = sf.read(take, always_2d=True)
     info = sf.info(take)
@@ -184,7 +227,7 @@ def fit(name, curve, length, land, run_end, stop, hit, end, floor, fall):
             run[-k:] += tail[:k]
             tail = tail[k:]
     y = np.concatenate([run, tail])
-    g = floor + (1 - floor) * speed(curve, length, len(y), sr)
+    g = floor + (1 - floor) * speed(curve, length, len(y), sr) ** shape
     # (from where it lands on, as loud as it was there)
     g[int(round(land * sr)):] = g[int(round(land * sr)) - 1]
     y *= g[:, None]

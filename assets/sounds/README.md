@@ -24,9 +24,10 @@ Change a take in `recorded/` (or the table) and run it again; a script
 above that writes one of those names wants `trim-motion.py` run after it.
 It takes names (`trim-motion.py panel-out panel-in`) to cut only those.
 The generated takes are in `recorded/` too: the panels' pair, which end
-on their stop, and the calculator's pair, a run of hiss with no hit, which
-the script fits to the stroke's curve (as loud at each moment as the
-panel is fast).
+on their stop, and the calculator's and the launcher's pairs, each a run
+of hiss with no hit, which the script fits to the stroke's curve (as loud
+at each moment as the panel is fast; the launcher's follows its rail,
+with the beat before the lock and the last step home).
 
 ## Sources
 
