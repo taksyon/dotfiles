@@ -6,6 +6,8 @@ recorded/ into criticality/:
 
     nix shell --impure --expr 'with import <nixpkgs> {}; python3.withPackages (p: [p.numpy p.soundfile])' -c python3 trim-motion.py
 
+(with names after it, `trim-motion.py panel-out panel-in`, only those.)
+
 The takes run about a second, most of it quiet lead-in and tail, with the
 hit late (a drawer's stop half a second in, say) while the motion it goes
 with is over in 150 to 650 ms. Each cut is placed as make-panels.py places
@@ -14,11 +16,22 @@ instant within 60 ms), `land` seconds of what leads up to it are kept (with
 quiet put before it when the take has less), and `after` seconds of what
 follows, the last `fall` of them faded out. The loudness stays the take's.
 
+A take that ends on its hit (a generated one, cut off as its stop is still
+rising) has nothing to follow it: what is missing of `after` is then what
+led up to the hit, turned round, so the stop dies away as it came and does
+not end in a click.
+
 Where each motion lands (the shell's Tokens.qml and the modules named):
   drawer-in   a bar popout or a frame drawer pulled back in: retract, 210 ms,
               gathering speed into the end (Popouts, Drive)
-  panel-in    a frame panel back in: retract, 210 ms (Drive)
-  panel-out   a frame panel out: slide, 280 ms, all but there by 175 (Drive)
+  panel-in    a frame panel back in: retract, 210 ms, gathering speed to
+              the end (Drive). Generated takes, a second of servo run that
+              ends on the latch. (Both are quiet, about as loud as the
+              panels' own pairs from make-panels.py, a third of the takes
+              they replaced)
+  panel-out   a frame panel out: slide, 280 ms, but slowing all the way: 98%
+              there at 162 ms and 99% at 183, so the stop lands at 175
+              (Drive). A generated take that ends on its stop
   tray-out    a tray out (alarms, the dashboard's, the screenshot preview's,
   tray-in     the editor bench's): servo, 260 ms, there at 160 (Anim)
   glitch      a bar popout out: popout, 300 ms, then its lock-on (Popouts)
@@ -57,8 +70,8 @@ OUT = os.path.join(HERE, "criticality")
 # of its own take in recorded/
 CUTS = {
     "drawer-in": (0.455, 0.210, 0.26, 0.16),
-    "panel-in": (0.430, 0.210, 0.30, 0.18),
-    "panel-out": (0.610, 0.175, 0.26, 0.16),
+    "panel-in": (1.078, 0.210, 0.10, 0.10),
+    "panel-out": (1.076, 0.175, 0.09, 0.09),
     "tray-out": (0.195, 0.160, 0.13, 0.08),
     "tray-in": (0.600, 0.160, 0.24, 0.14),
     "glitch": (0.495, 0.300, 0.10, 0.06),
@@ -93,7 +106,12 @@ def trim(name, hit, land, after, fall, source=None):
     lead = int(round(land * sr))
     a = h - lead
     pad = max(0, -a)
-    y = x[max(0, a):min(len(x), h + int(round(after * sr)))].copy()
+    end = h + int(round(after * sr))
+    y = x[max(0, a):min(len(x), end)].copy()
+    # the take ends before `after` is up: the lead-up to its end, turned round
+    short = min(end - len(x), len(x) - 1)
+    if short > 0:
+        y = np.concatenate([y, x[len(x) - 1 - short:len(x) - 1][::-1]])
     # a cut that starts in the middle of the take eases in, so it doesn't click
     rise = min(len(y) // 2, int((0.002 if pad or a == 0 else 0.006) * sr))
     y[:rise] *= np.linspace(0, 1, rise)[:, None]
@@ -104,9 +122,10 @@ def trim(name, hit, land, after, fall, source=None):
         y = np.concatenate([np.zeros((pad, x.shape[1])), y])
     sf.write(os.path.join(OUT, name + ".wav"), y, sr, subtype=info.subtype)
     at = (h - max(0, a) + pad) / sr
-    print(f"{name:11s} {len(x) / sr:5.2f} s -> {len(y) / sr:4.2f} s, the hit at {at * 1000:4.0f} ms")
+    print(f"{name:11s} {len(x) / sr:5.2f} s -> {len(y) / sr:4.2f} s, the hit at {at * 1000:4.0f} ms, peak {np.abs(y).max():.3f}")
 
 
 if __name__ == "__main__":
-    for name, cut in CUTS.items():
-        trim(name, *cut)
+    import sys
+    for name in sys.argv[1:] or CUTS:
+        trim(name, *CUTS[name])
