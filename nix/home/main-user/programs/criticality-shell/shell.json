@@ -6,11 +6,11 @@
         "fontScale": 1.2,
         "iconFont": "Material Symbols Sharp",
         "animationSpeed": 1,
-        "animateCore": true,
+        "animateCore": false,
         "ambientFps": 20,
         "transparency": 0,
         "blur": false,
-        "windowBorders": true
+        "windowBorders": false
     },
     "closeEffect": {
         "enabled": true,
