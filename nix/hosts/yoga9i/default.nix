@@ -35,9 +35,10 @@
   ];
 
   # Automatic screen brightness: wluma sets the backlight from the ambient
-  # light sensor (the "als" iio device) and how bright the screen's contents
-  # are, and learns from every change you make by hand (keys, the shell's
-  # slider), so it settles on your taste over a few days. It sets the
+  # light sensor (the "als" iio device) only, and learns from every change
+  # you make by hand (keys, the shell's slider), so it settles on your taste
+  # over a few days. It does not look at the screen's contents (capturer
+  # "none"): with them, scrolling a page moved the backlight every second. It sets the
   # brightness through logind, as brightnessctl does, so it needs no udev
   # rule. What it has learnt is in ~/.local/share/wluma; delete that to start
   # over. Only this laptop has the sensor.
@@ -59,7 +60,7 @@
         {
           name = "eDP-1";
           path = "/sys/class/backlight/intel_backlight";
-          capturer = "wayland";
+          capturer = "none";
         }
       ];
     };
