@@ -20,13 +20,26 @@
   # pkgs/brightnessctl.nix.
 
   # The keyboard RGB is an ITE 8258 USB controller (048d:c176, "Legion
-  # Spectrum"). OpenRGB's server (enabled for every host in nixos/desktop/openrgb.nix) grabs
-  # it at boot; the lights went dark the moment it first started. Leave the
-  # keyboard to the firmware (Fn+Space cycles off/low/high). The `openrgb` GUI
-  # is still installed if you want to set colours by hand.
+  # Spectrum"). OpenRGB has no entry for this id, but the keyboard also speaks
+  # the standard HID LampArray protocol, which OpenRGB drives per key as "HID
+  # LampArray Device" (modes: Direct, and Autonomous = back to the firmware).
+  #
+  # OpenRGB's server (enabled for every host in nixos/desktop/openrgb.nix)
+  # grabs it at boot, and the lights went dark the moment it first started
+  # (probably Direct mode with every key black). So no server here; the firmware keeps
+  # the keyboard (Fn+Space cycles off/low/high) until the `openrgb` GUI is
+  # opened to set colours by hand.
   services.hardware.openrgb.enable = lib.mkForce false;
-  # ...but keep its udev rules so the GUI can reach the device without root
-  services.udev.packages = [ pkgs.openrgb-with-all-plugins ];
+  services.udev.packages = [
+    # ...but keep its udev rules (i2c and the like)
+    pkgs.openrgb-with-all-plugins
+    # Those rules go by USB id and don't list c176, so the GUI couldn't open
+    # the keyboard without root. Named 60- because uaccess has to be tagged
+    # before 73-seat-late.rules (services.udev.extraRules lands at 99-).
+    (pkgs.writeTextDir "lib/udev/rules.d/60-legion7a-keyboard-rgb.rules" ''
+      SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c176", TAG+="uaccess"
+    '')
+  ];
 
   # amdgpu drives the desktop; nvidia is loaded for PRIME render offload
   services.xserver.videoDrivers = [
