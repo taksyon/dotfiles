@@ -50,7 +50,9 @@
     })
 
     cabextract
-    cider-2 # Apple Music client, from a hand-downloaded AppImage (pkgs/cider-2.nix)
+    # cider-2 # Apple Music client, from a hand-downloaded AppImage (pkgs/cider-2.nix).
+    # Off for now: its AppImage left the store. To bring it back, run
+    # nix-store --add-fixed sha256 cider-v4.0.17-linux-x64.AppImage, then uncomment.
     # clang
     llvmPackages_23.clang-tools
     claude-code
