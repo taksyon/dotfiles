@@ -592,7 +592,7 @@
         "groups": []
     },
     "pointer": {
-        "setSpeed": false,
-        "speed": 0
+        "setSpeed": true,
+        "speed": 0.2
     }
 }
