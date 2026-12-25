@@ -2,58 +2,56 @@
 # Sounds
 
 `criticality/` holds the sounds criticality-shell plays in place of its own
-(`sounds.directory` in `shell.json` points here). They were cut from the
-sound packs listed below by `pick-criticality.py`, which has the table of
-what stands in for what. The packs themselves are no longer kept here; to
-cut the sounds again, put them back first:
+(`sounds.directory` in `shell.json` points here). A file there replaces the
+bundled sound of the same name.
 
-    git checkout 676c735 -- assets/sounds/wav_industrial assets/sounds/wav_cyber
+A sound gets there by hand: it is made, trimmed, and put into
+`criticality/` under the shell's name for it. A sound that goes with a
+motion (a drawer, a panel, a tray, the bar popouts' glitch, the special
+workspace's flap, the dashboard on its rail, the lock's doors, a lever, the
+shutter) is cut instead, so that what it hits lands where the motion does:
+its full take goes into `recorded/` under the shell's name, and it gets a
+row in `trim-motion.py`, whose tables say where each one lands and why.
+Change a take or a row and run the script again; with names after it
+(`trim-motion.py panel-out panel-in`) it cuts only those. The bay and
+launcher sounds are made by hand now and have no row: the old takes
+`recorded/launcher-in.wav` and `launcher-out.wav` are left to delete.
 
-Recorded by hand, not cut by a script (so the scripts leave them alone):
-the charger's two (`charger-in`, `charger-out`), the power modes'
-(`power-saver`, `power-balanced`, `peaking-boost`) and the toasts'
-(`toast-info`, `toast-ok`, `toast-warn`). The shell plays the charger's
-when the power mode changes with the charger.
+Without `--force` the script never writes over a sound it did not make.
+`trimmed.json`, beside it and committed with the sounds, records the
+sha256 of each file it has written into `criticality/`. A file there that
+is neither in the record nor what the script would write (one put there
+by hand, say) is left alone, and the script says so in one line, naming
+the sound. `trim-motion.py --force lift` writes over that one all the
+same, and records it; `--force` with no names does so for every sound.
 
-The recorded sounds that go with a motion (drawers, panels, trays, the bar
-popouts' glitch, the special workspace's flap, the SCRAM guard's lift and
-drop, the lock's doors, levers, the shutter) are cut from the full takes
-in `recorded/` by `trim-motion.py`, so that what each hits lands where its
-motion does in the shell; its table says where each one lands and why.
-Change a take in `recorded/` (or the table) and run it again; a script
-above that writes one of those names wants `trim-motion.py` run after it.
-It takes names (`trim-motion.py panel-out panel-in`) to cut only those.
-The generated takes are in `recorded/` too: the panels' pair, which end
-on their stop, and the calculator's and the launcher's pairs, each a run
-of hiss with no hit, which the script fits to the stroke's curve (as loud
-at each moment as the panel is fast; the launcher's follows its rail,
-with the beat before the lock and the last step home).
+## Where the older sounds came from
+
+Ten sounds were cut by scripts that are gone now. The scripts and the
+recordings are in the repository's history as last kept at commit
+0a14557, and the two packs (`wav_industrial/`, `wav_cyber/`) at 676c735.
+
+| Sound | Cut from | Pack |
+|---|---|---|
+| `key-down`, `passkey` | `wav_industrial/typewriter.wav` | loose files |
+| `key-up` | `wav_industrial/mechanical_pack_vol_1/Singles/Single_Mechanical Pack Vol 1_Clockwork Gear_Small_03.wav` | "Mechanical Pack Vol 1" |
+| `tick` | `wav_cyber/packsmithy-sfx-sampler/packsmithy-sfx-sampler/mobile-app-ui-keyboard.wav` | Packsmithy SFX sampler |
+| `tab` | `wav_cyber/UI_button_sfx_stereo/UI_button14.wav` | "UI button SFX" |
+| `tape-seek` | `wav_cyber/packsmithy-sfx-sampler/packsmithy-sfx-sampler/glitch-transitions-digital-tear.wav` | Packsmithy SFX sampler |
+| `tape-play` | `wav_industrial/mechanical/mechanical_clicks-02.flac` | "mechanical" |
+| `tape-stop` | `wav_industrial/squeakyclick1.wav` | loose files |
+| `osd-out`, `osd-in` | `industrial/drawers/467194__thunderquads__drawer-open-close.wav` | freesound.org, by thunderquads |
 
 ## Sources
 
 | Was at | From | Licence |
 |---|---|---|
-| `wav_industrial/100-CC0-wood-metal-SFX/` | "100 CC0 wood & metal SFX" | CC0 |
 | `wav_cyber/packsmithy-sfx-sampler/` | Packsmithy SFX sampler | CC BY 4.0. Credit: Packsmithy (packsmithy.com) |
 | `wav_industrial/mechanical_pack_vol_1/` | "Mechanical Pack Vol 1" | not stated in the download |
-| `wav_industrial/mechanical/` | "mechanical" (buzzer, clicks) | not stated in the download |
-| `wav_industrial/*.wav` | loose files (clank, lightclunk, squeakyclick, typewriter) | not stated in the download |
+| `wav_industrial/mechanical/` | "mechanical" (clicks) | not stated in the download |
+| `wav_industrial/*.wav` | loose files (squeakyclick, typewriter) | not stated in the download |
 | `wav_cyber/UI_button_sfx_stereo/` | "UI button SFX" | not stated in the download |
-| `wav_cyber/ui_sci-fi_sfxs_confirm_pack_vol_1/` | "UI Sci-Fi SFXs Confirm Pack Vol 1" | not stated in the download |
-
-| `industrial/machine/` | disc drive recordings; cut into the panel sounds by `cut-machine.py` | not stated in the download |
-| `industrial/drawers/`, `gears/`, `locks/` (numbered files) | freesound.org, by the user named in each file. `make-drop.py` mixes the dashboard's drop from three: echocinematics (the large drawer on metal tracks), thunderquads (the slam under its stop) and soundsofthemachine (the lever that lets it go). `make-panels.py` cuts each panel's own pair (`launcher-`, `controls-`, `calculator-`, `chrono-`, `osd-` `out`/`in`) from realsquink (a desk drawer), thunderquads, soundsofthemachine (levers, a crank's ratchet), mihacappy (a gear train) and vurca (a clock's gears) | each sound's own, on its freesound page (the number is its id) |
-| `industrial/drawers/metal_cash_register_drawer_inAndOut.wav` | not known; the calculator's pair in `make-panels.py` | not stated in the download |
-| `nuclear-power-plant/` | freesound.org, by the user named in each file: dayvonjersen, electroviolence, anthonychan0, jeremysykes, rene, krokulator, ironcross32, blondpanda, qvantor; cut into the horn, radiation alert, lamp test, hold buttons, power-on, charger, USB and refused-password sounds by `cut-nuclear.py` | each sound's own, on its freesound page (the number is its id) |
-| `UI/` (numbered files) | freesound.org, by the user named in each file: paep3nguin, plasterbrain, lilmati, quienley, hotpin7; cut into the toasts, notifications, pings, horn and battery sounds by `cut-ui.py` | each sound's own, on its freesound page (the number is its id) |
-| `UI/UI_*-credit-Rescopic-Sound.mp3` | Rescopic Sound | credit asked for in the name; terms not stated in the download |
-| `UI/UI_2.wav` | not known | not stated in the download |
+| `industrial/drawers/` (numbered files) | freesound.org, by the user named in each file (here thunderquads) | each sound's own, on its freesound page (the number is its id) |
 
 The licences marked "not stated" want checking at the page each was
 downloaded from; fill them in here.
-
-## Samples
-
-`cyber/` holds sample sounds synthesised by `make-samples.py` (nothing cut
-from a file, so there is no licence to carry). To use one, copy it into
-`criticality/` under the name of the shell sound it should stand in for.
