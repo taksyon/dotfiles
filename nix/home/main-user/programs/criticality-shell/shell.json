@@ -89,11 +89,7 @@
             "specials": true,
             "spareSpecial": true,
             "tuckSpecials": true,
-            "specialOrder": [
-                "special",
-                "sysmon",
-                "explorer"
-            ],
+            "specialOrder": ["special", "sysmon", "explorer"],
             "specialSign": true
         },
         "activeWindow": {
@@ -101,10 +97,7 @@
             "title": false
         },
         "tray": {
-            "hidden": [
-                "blueman",
-                "proton vpn"
-            ]
+            "hidden": ["blueman", "proton vpn"]
         },
         "status": {
             "alarms": true,
@@ -150,31 +143,16 @@
         }
     },
     "session": {
-        "lock": [
-            "loginctl",
-            "lock-session"
-        ],
+        "lock": ["loginctl", "lock-session"],
         "logout": [
             "sh",
             "-c",
             "if uwsm check is-active 2>/dev/null; then exec uwsm stop; elif [ \"$(hyprctl dispatch 'hl.dsp.exit()')\" != ok ]; then hyprctl dispatch exit; fi"
         ],
-        "suspend": [
-            "systemctl",
-            "suspend"
-        ],
-        "hibernate": [
-            "systemctl",
-            "hibernate"
-        ],
-        "reboot": [
-            "systemctl",
-            "reboot"
-        ],
-        "shutdown": [
-            "systemctl",
-            "poweroff"
-        ],
+        "suspend": ["systemctl", "suspend"],
+        "hibernate": ["systemctl", "hibernate"],
+        "reboot": ["systemctl", "reboot"],
+        "shutdown": ["systemctl", "poweroff"],
         "holdMs": 900
     },
     "dashboard": {
@@ -208,9 +186,7 @@
         "showOnHover": true,
         "shown": 7,
         "width": 640,
-        "terminal": [
-            "foot"
-        ],
+        "terminal": ["foot"],
         "prefix": [],
         "vimKeys": true,
         "nixpkgs": "",
@@ -236,17 +212,7 @@
         "interval": 10,
         "refresh": 2,
         "ports": [
-            23,
-            1337,
-            3333,
-            4444,
-            5555,
-            6667,
-            6668,
-            6669,
-            7777,
-            14444,
-            31337
+            23, 1337, 3333, 4444, 5555, 6667, 6668, 6669, 7777, 14444, 31337
         ],
         "blocklist": "~/.local/share/criticality/firehol_level1.netset",
         "fanout": 60,
@@ -256,26 +222,14 @@
             "eve": "/var/log/suricata/eve.json",
             "minSeverity": 2,
             "hold": 30,
-            "quiet": [
-                "SSDP Amplification",
-                "D-Link SSDP ST Header"
-            ]
+            "quiet": ["SSDP Amplification", "D-Link SSDP ST Header"]
         },
         "firewall": {
             "enabled": true,
             "burst": 10,
             "window": 60,
             "hold": 30,
-            "ignorePorts": [
-                67,
-                68,
-                137,
-                138,
-                139,
-                1900,
-                5353,
-                5355
-            ]
+            "ignorePorts": [67, 68, 137, 138, 139, 1900, 5353, 5355]
         }
     },
     "polkit": {
@@ -289,10 +243,7 @@
         "warning": 20,
         "screenOff": 1200,
         "sleep": 1600,
-        "sleepCommand": [
-            "systemctl",
-            "suspend-then-hibernate"
-        ],
+        "sleepCommand": ["systemctl", "suspend-then-hibernate"],
         "holdOnAudio": true,
         "holdOnVideo": true,
         "hosts": {
@@ -301,10 +252,7 @@
                 "lock": 600,
                 "screenOff": 600,
                 "sleep": 3600,
-                "sleepCommand": [
-                    "systemctl",
-                    "hibernate"
-                ]
+                "sleepCommand": ["systemctl", "hibernate"]
             }
         }
     },
@@ -440,12 +388,7 @@
         "enabled": true,
         "handle": true,
         "ring": 30,
-        "presets": [
-            1,
-            5,
-            10,
-            25
-        ]
+        "presets": [1, 5, 10, 25]
     },
     "calendar": {
         "enabled": true,
@@ -488,11 +431,7 @@
         "powerProfile": true
     },
     "battery": {
-        "warnLevels": [
-            20,
-            10,
-            5
-        ],
+        "warnLevels": [20, 10, 5],
         "criticalLevel": 3,
         "criticalAction": "hibernate",
         "followPlatformProfile": true,
@@ -510,12 +449,7 @@
         "keyNames": {
             "248": "MODE"
         },
-        "zones": [
-            "UTC",
-            "America/New_York",
-            "Europe/London",
-            "Asia/Tokyo"
-        ]
+        "zones": ["UTC", "America/New_York", "Europe/London", "Asia/Tokyo"]
     },
     "osk": {
         "enabled": true,
@@ -533,9 +467,7 @@
         "volume": 0.5,
         "speed": 1,
         "followAnimation": false,
-        "muted": [
-            "tray-in"
-        ],
+        "muted": ["tray-in"],
         "horn": 6,
         "geiger": true,
         "directory": "~/.dotfiles/assets/sounds/criticality",
