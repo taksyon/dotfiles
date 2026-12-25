@@ -95,6 +95,9 @@ def main():
     # when to act, on the monotonic clock (which stops while asleep, so a
     # holdoff counts awake time only); None while the lid is open
     deadline = time.monotonic() + HOLDOFF if lid_closed(fd) else None
+    # when the lid last read closed, so a blip leaves its length in the
+    # journal (a sensor or a firmware fault, not a hand, is a short one)
+    closed_at = None
     while True:
         timeout = None if deadline is None else max(0.0, deadline - time.monotonic())
         ready, _, _ = select.select([fd], [], [], timeout)
@@ -104,10 +107,16 @@ def main():
                 _s, _us, etype, code, value = EVENT.unpack_from(data, i)
                 if etype == EV_SW and code == SW_LID:
                     if value:
-                        deadline = time.monotonic() + DEBOUNCE
+                        closed_at = time.monotonic()
+                        deadline = closed_at + DEBOUNCE
+                        log("lid closed")
                     else:
-                        if deadline is not None:
+                        if closed_at is not None:
+                            held = time.monotonic() - closed_at
+                            log(f"lid opened after {held:.2f}s" + (": ignored" if held < DEBOUNCE else ""))
+                        elif deadline is not None:
                             log("lid opened")
+                        closed_at = None
                         deadline = None
             continue
 
