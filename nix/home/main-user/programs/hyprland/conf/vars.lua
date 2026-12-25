@@ -69,9 +69,11 @@ return {
     windowOpacity                = 0.95,
     windowRounding               = 15,
     windowRoundingPower          = 2,
-    windowBorderSize             = 1,
-    activeWindowBorderColour     = "rgba(" .. scheme.primary .. "80)",
-    inactiveWindowBorderColour   = "rgba(" .. scheme.onSurfaceVariant .. "0A)",
+    -- Purple border for the hyprshapes demo (was 1 px, scheme.primary 80 /
+    -- onSurfaceVariant 0A).
+    windowBorderSize             = 2,
+    activeWindowBorderColour     = "rgba(b14dffff)",
+    inactiveWindowBorderColour   = "rgba(6a2fa8aa)",
 
     -- Misc
     volumeStep                   = 5,
