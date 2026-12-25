@@ -324,9 +324,29 @@ C++.
 **Phase 3: app processes** (start with an experiment, half a day)
 - The grapher as `apps/grapher.qml` in the rig: do `qs.*` and the plugin
   resolve, RSS and start time, IPC by path, Hyprland rules, live
-  `shell.json` follow.
+  `shell.json` follow. Done 2026-12-25 (findings in the shell's
+  `docs/dev/app-processes.md`): it works with links to the module
+  folders; a start of about 0.5 s against 0.14 s in the core (software
+  rendering, a busy machine), 130 to 165 MB PSS more than opening it in
+  the core; it pulls in all 43 of ShellState's IPC targets and 34 global
+  shortcuts, which Hyprland would refuse a second time.
+- The start, decided 2026-12-25, in this order, measuring after each:
+  1. *Start lean*: the role guard loads only what the app uses (no core
+     IPC targets, shortcuts or servers).
+  2. *Keep it alive*: closing hides the window; the process quits only
+     after a long idle, so only the first open of a session pays the
+     start.
+  3. *Compile ahead*: QML compiled at build time (qmlcachegen) or the
+     disk cache turned back on (nixpkgs turns it off), which speeds the
+     core's start too.
+  4. *Only if still slow*: start the editor quietly after login (about
+     120 MB kept), the editor alone.
+  Only the editor and the assistant window move: they gain isolation
+  (a crash or stall no longer takes the bar down). Small tools stay in
+  the core.
 - The role guard and thin `AppWindow`; `Hypr.shellToplevel` across pids;
-  the core's supervisor (start on open, restart, rebuild restart).
+  the core's supervisor (start on open, hide on close, idle exit,
+  restart, rebuild restart).
 - Then the editor, then the assistant window, then new apps built this
   way from the start.
 
