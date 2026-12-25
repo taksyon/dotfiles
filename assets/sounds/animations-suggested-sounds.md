@@ -1,6 +1,15 @@
 <!-- assets/sounds/animations-suggested-sounds.md -->
 # Suggested sound names for the silent animations
 
+```cpp
+#include <iostream>
+
+int main() {
+    std::cout << "i wonder if this works" << endl;
+    return 0;
+}
+```
+
 A suggested name for each of the 121 animations that [animations.md](animations.md) lists with "none" as their sound file: 57 new names, and 4 the shell already has. Animations that are the same motion share a name.
 
 - **Naming:** as for the existing sounds, lower case with hyphens; `-out` is something coming out of the frame, `-in` is it going back.
