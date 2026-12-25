@@ -293,7 +293,8 @@ rest are to be hung when the phase starts.
   hidden; Radiation and the alarm probes on listeners.
 - Countdown bars at 1 to 4 Hz; the tape reels and the core monitor in
   small windows; the plant sample emitting only visible changes.
-- Processes on the C++ `ProcMonitor`; NetMon's reader in C++.
+- Processes on the C++ `ProcMonitor`; NetMon's reader in C++
+  (`NetSockets`: sock_diag, no more `ss`, 2026-12-25). Done.
 
 **Phase 2: models in C++** (days each)
 - The assistant transcript and its archives (my18nwpb8b4wc), after the
