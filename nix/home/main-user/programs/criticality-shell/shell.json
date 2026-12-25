@@ -140,6 +140,9 @@
         "hosts": {
             "yoga9i": {
                 "tempWarn": 100
+            },
+            "legion7a": {
+                "tempWarn": 98
             }
         }
     },
