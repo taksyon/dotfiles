@@ -1,4 +1,6 @@
 #!/bin/sh
 # .githooks/pre-commit
-# keep settings-files/ in step with the tree, and in the commit
+# nothing git-crypt should hold goes in as plain text; then keep
+# settings-files/ in step with the tree, and in the commit
+"$(dirname "$0")/check-encrypted" || exit 1
 exec "$(dirname "$0")/link-settings-files" --stage

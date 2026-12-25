@@ -1,0 +1,53 @@
+#!/bin/sh
+# .githooks/check-encrypted
+# Refuse to commit or push, as plain text, a file that .gitattributes gives
+# to git-crypt (claude/memory/**, private/**): a locked checkout, a missing
+# git-crypt or a filter that didn't run would otherwise publish it, and the
+# repo is public. A git-crypt file in the repo starts with "\0GITCRYPT".
+#   check-encrypted               the files staged for this commit
+#   check-encrypted <commit>...   every such file each of those commits adds
+#                                 or changes (pre-push)
+# Exit 1 with the files named when one isn't encrypted.
+
+bad=""
+# "\0GITCRYPT" in hex
+magic="004749544352595054"
+
+encrypted() {  # <blob spec>: does it start with the git-crypt header?
+	[ "$(git cat-file -p "$1" 2>/dev/null | head -c 9 | od -An -tx1 | tr -d ' \n')" = "$magic" ]
+}
+
+wanted() {  # <path>: does .gitattributes give it to git-crypt?
+	[ "$(git check-attr filter -- "$1" | sed 's/.*: filter: //')" = "git-crypt" ]
+}
+
+check() {  # <blob prefix> <path>
+	wanted "$2" || return 0
+	encrypted "$1$2" || bad="$bad
+  $2"
+}
+
+if [ $# -eq 0 ]; then
+	list=$(git diff --cached --name-only --diff-filter=ACMR)
+	while IFS= read -r f; do
+		[ -n "$f" ] && check ":" "$f"
+	done <<EOF
+$list
+EOF
+else
+	for c in "$@"; do
+		list=$(git diff-tree -r --root --no-commit-id --name-only --diff-filter=ACMR "$c")
+		while IFS= read -r f; do
+			[ -n "$f" ] && check "$c:" "$f"
+		done <<EOF
+$list
+EOF
+	done
+fi
+
+if [ -n "$bad" ]; then
+	echo "refused: these would go into the repo unencrypted (git-crypt locked or not run?):$bad" >&2
+	echo "unlock with: git-crypt unlock ~/.config/git-crypt/dotfiles.key, then stage them again" >&2
+	exit 1
+fi
+exit 0

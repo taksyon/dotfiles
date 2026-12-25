@@ -1,0 +1,18 @@
+#!/bin/sh
+# .githooks/pre-push
+# a last look before anything is published: every commit going out holds
+# its git-crypt files encrypted (a commit made with the hooks skipped, or
+# on a checkout where they weren't set up, is caught here)
+zero=0000000000000000000000000000000000000000
+while read -r _lref lsha _rref rsha; do
+	[ "$lsha" = "$zero" ] && continue
+	if [ "$rsha" = "$zero" ]; then
+		commits=$(git rev-list "$lsha" --not --remotes)
+	else
+		commits=$(git rev-list "$rsha..$lsha")
+	fi
+	[ -z "$commits" ] && continue
+	# shellcheck disable=SC2086
+	"$(dirname "$0")/check-encrypted" $commits || exit 1
+done
+exit 0

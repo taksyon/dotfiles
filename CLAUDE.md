@@ -83,6 +83,11 @@ encrypt/decrypt step.
   is locked: don't write memory; tell the user to run
   `git-crypt unlock ~/.config/git-crypt/dotfiles.key`.
 - Never commit the key or put it anywhere in the repo.
+- `private/` is git-crypt encrypted too: `private/shiftlog.json` is the
+  shift log's work orders, carried between machines (order
+  my2zo2llgm9r4 is to sync it from the shell). `.githooks/check-encrypted`,
+  run by the pre-commit and pre-push hooks, refuses a commit or push that
+  would put any git-crypt path in plain text.
 - git can't merge encrypted files: commit memory on one machine before
   changing it on another, and pull before starting work on a machine. If
   `git status -sb` shows this checkout behind origin, suggest pulling before
