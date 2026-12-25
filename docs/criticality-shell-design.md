@@ -279,10 +279,11 @@ rest are to be hung when the phase starts.
 
 **Phase 0: measure and speed up the loop** (about 1 to 2 days)
 - The CPU rig (my18nx70x6l5j). Done.
-- `-j` by charger (half the processors on the charger, 8 at most; 2 on
-  battery), the machine-wide rig slots, `--cpu` measuring alone, the
-  smoke tier (about 20 s). Done 2026-12-25: the whole suite takes about
-  8 min at `-j 8` on legion7a.
+- `-j` by charger (half the processors on the charger, a rig per 2 GB,
+  12 at most; 2 on battery), the machine-wide rig slots, `--cpu`
+  measuring alone, the smoke tier (about 20 s). Done 2026-12-25: the
+  whole suite (705 checks) takes 5:28 at `-j 12` on legion7a (7:40 at 8;
+  4:43 at 16, where timing checks begin to fail for the load).
 - Split the big rig groups: RIG `split` (check_windows in 4 rigs,
   check_shiftlog in 2). Done; the suite is now bound by its total work.
 - The one-time qmlformat commit. Done (70 files; the widgets branch's
@@ -296,7 +297,10 @@ rest are to be hung when the phase starts.
 - Processes on the C++ `ProcMonitor`; NetMon's reader in C++
   (`NetSockets`: sock_diag, no more `ss`, 2026-12-25). Done.
 
-**Phase 2: models in C++** (days each)
+**Phase 2: models in C++** (days each). Started 2026-12-25: the
+transcript (my18nwpb8b4wc), the shift log cards (my3bmta439j2j), the
+notification history (my3bmtb2kt4pu) and the launcher results
+(my3bmtbza50go), each measured before and after.
 - The assistant transcript and its archives (my18nwpb8b4wc), after the
   Claude Code tabs (mxzdq32pwhuvm).
 - The shift log cards with a filter proxy.
