@@ -30,7 +30,8 @@
             "passThrough": true,
             "darkroom": true,
             "plates": true,
-            "tiled": true
+            "tiled": true,
+            "darkroomBorder": false
         },
         "tile": true,
         "holdTextOnResize": false,
@@ -431,7 +432,9 @@
             "number": "",
             "table": ""
         },
-        "focus": true
+        "focus": true,
+        "outsideSessions": 40,
+        "fileLinks": true
     },
     "timer": {
         "enabled": true,
