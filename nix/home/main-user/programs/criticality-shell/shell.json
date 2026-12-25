@@ -59,8 +59,8 @@
     "bar": {
         "persistent": true,
         "width": 100,
-        "side": "bottom",
-        "height": 63,
+        "side": "top",
+        "height": 60,
         "sideSizes": {
             "left": 100,
             "right": 89,
@@ -431,7 +431,7 @@
             "number": "",
             "table": ""
         },
-        "focus": false
+        "focus": true
     },
     "timer": {
         "enabled": true,
