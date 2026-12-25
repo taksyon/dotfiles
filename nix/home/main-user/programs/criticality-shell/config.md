@@ -481,6 +481,7 @@ folders are kept in `$XDG_STATE_HOME/criticality/files.json`, not here.
 |---|---|---|
 | `inShell` | `false` | Open folders in it wherever the shell opens one (drives, the spent fuel pool, the launcher's file search). `false`: `xdg-open`, the desktop's own file manager. |
 | `vimKeys` | `false` | Vim's keys in its panes, beside the usual ones: `j k` down and up, `h` up a folder and `l` into one (or open a file), `gg G` the ends, Ctrl+D/Ctrl+U half pages, `/` to search then `n N` through the matches, `yy` copy, `dd` cut, `p` paste, `yp` copy the path, `v` a range, Space picks a row, `V` all, `r` rename, `a` a new file, `A` a new folder, `D` to the trash, `u` undo (restore in the trash), `.` hidden files, `o` open with, `i` properties, `e` the editor, `t` a terminal, `m` the menu, `?` the list of keys, `q` closes. Typing then no longer starts a search. |
+| `preview` | `true` | The preview at the foot of the places, over the sample deck: the picture under the cursor, or a video's poster frame (made by ffmpeg, kept under `~/.cache/criticality`). Its head folds it; `false` is folded, and reads nothing. |
 
 <!-- /keys -->
 
@@ -501,7 +502,7 @@ server and formatter tables. The vty follows `terminal.fontSize`,
 | Key | Default | What it does |
 |---|---|---|
 | `enabled` | `true` | `false` leaves it out: no launcher or rack entry, no EDIT key in Fuel handling, and the shortcut and IPC do nothing. |
-| `bench` | `true` | The EDITOR key beside the assistant plate's tabs, which slides the editor out from under it, as tall as the plate and across the rest of the screen ([the bench](manual.md#the-bench)). `false` takes it away; the shortcut and IPC still bring it out. The bench needs the assistant (`assistant.enabled`): with that off, the shortcut and IPC open the window instead. |
+| `bench` | `true` | The EDITOR key beside the assistant plate's tabs, which slides the editor out from under it, as tall as the plate and across the rest of the screen ([the bench](manual.md#the-bench)), and the same key in the assistant's window, which lays the editor beside the conversation there. `false` takes both keys away; the shortcut and IPC still bring it out. The bench needs the assistant (`assistant.enabled`): with that off, the shortcut and IPC open the window instead. |
 | `font` | `""` | The code's face, and that of a tab of nvim or Vim. Empty is the panel font (`appearance.font`) when its letters are all one width, as the default's are, else the system's monospace: a sans panel font leaves the code in columns, as the terminal does. |
 | `fontSize` | `13` | The code's size in px, before `appearance.fontScale`. |
 | `tabWidth` | `4` | Columns to a tab stop and to an indent (1 to 16). |
@@ -870,6 +871,7 @@ both. See the [manual](manual.md#assistant).
 | `nameModel` | `"haiku"` | The model that names a conversation once it is put away (a new conversation begun, or a past one taken back): a few words on what it was about, in place of its first message, in the list of past conversations. One short turn on your account, with no tools. `""` keeps the first message as the name. |
 | `directory` | `"~"` | Where CLAUDE CODE works: files in it are read without asking, anything outside it is asked about. `~` is the home directory. A code tab given a folder of its own on the plate works there instead. A conversation belongs to the directory it began in; change this and the next message starts a new one. |
 | `notify` | `true` | A reply that finishes while its tab isn't in view, and leave asked on a tab that isn't, come as a desktop notification ("Claude replied", with the start of the reply). Clicking it opens the plate on that tab with the reply in view; one per tab, a newer one in the old one's place, taken back once the reply is seen. `false` for none. |
+| `focus` | `false` | Focus mode, on the CLAUDE CODE tabs: each stretch of tool calls in the conversation is one summary row ("Read 4 files, ran 3 commands"), counted from the calls themselves, which opens on a click to the calls as they are shown without it. What Claude says, failed and refused calls and its questions always show. The FOCUS key in the assistant's header turns it on and off. A view only: nothing kept changes. |
 | `detached` | `true` | Claude runs apart from the shell (a systemd scope of its own, `criticality-assistant-<tab>-<id>.scope`, or a daemon where there is no user manager), so a turn under way, agents in the background and leave being asked carry on through a restart, a crash or a rebuild of the shell, which takes them up again as they were. Not through a logout or a reboot. `crit-shell ipc call assistant jobs` lists what runs, `assistant stopJob` ends one. A scope stays listed by `systemctl --user` while anything Claude started still runs in it (a shell it restarted among them): `assistant jobs` says whether a job runs, and stopping such a unit stops those programs too. `false`: Claude is the shell's own child and stops with it. See [a turn outlives the shell](manual.md#a-turn-outlives-the-shell). |
 | `dictation` | `["whisper-cli", "-nt", "-np", "-m", "~/.local/share/whisper/ggml-base.en.bin", "-f"]` | The command that writes out what was dictated: the recording (a 16 kHz WAV file) is added to the end, and what it prints is typed in. `~` is the home directory. The default is whisper.cpp with its base English model, which has to be fetched to that path (`whisper-cpp-download-ggml-model base.en`). `[]` for no dictation. |
 | `messageFont` | `""` | The face of what you and Claude say, and of the box you type in. Empty is the panel font (`appearance.font`). |
@@ -1041,6 +1043,7 @@ run `wl-paste --watch cliphist store`.
 | `enabled` | `true` | `false` turns off the tool rack and its clipboard history. |
 | `paste` | `true` | Enter on a clipboard entry puts it back on the clipboard and pastes it into the window you were in: Hyprland presses Ctrl+V there (Ctrl+Shift+V in a terminal). Shift+Enter only copies. `false` only copies. |
 | `keyNames` | `{}` | Names the key trace shows for keys, by XKB key code (the code the trace reads out), for keys that have no name of their own: `{ "248": "MODE" }`. A key the kernel doesn't know arrives as key code 248 and reads UNKNOWN. |
+| `zones` | `["UTC", "America/New_York", "Europe/London", "Asia/Tokyo"]` | The time zones the converter shows a time in, by their IANA names (`"Asia/Tokyo"`), in that order. |
 
 <!-- /keys -->
 

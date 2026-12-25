@@ -425,7 +425,8 @@
             "bullet": "",
             "number": "",
             "table": ""
-        }
+        },
+        "focus": false
     },
     "timer": {
         "enabled": true,
@@ -499,7 +500,13 @@
         "paste": true,
         "keyNames": {
             "248": "MODE"
-        }
+        },
+        "zones": [
+            "UTC",
+            "America/New_York",
+            "Europe/London",
+            "Asia/Tokyo"
+        ]
     },
     "osk": {
         "enabled": true,
@@ -569,7 +576,8 @@
     },
     "files": {
         "inShell": false,
-        "vimKeys": true
+        "vimKeys": true,
+        "preview": true
     },
     "editor": {
         "hidden": true,
