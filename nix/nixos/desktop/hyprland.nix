@@ -25,6 +25,7 @@
     package = pkgs.criticality-shell;
   };
   programs.criticality-shell.chargeLimit.enable = true;
+  programs.criticality-shell.turbo.enable = true;
   programs.criticality-shell.ddc.enable = true;
 
   programs.hyprland = {
