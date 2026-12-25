@@ -20,6 +20,8 @@ another file.
 - **Commands are lists.** Settings that run a program take the program and
   its arguments as separate strings, as in `["systemctl", "suspend"]`. There
   is no shell in between, so wrap shell syntax in `["sh", "-c", "..."]`.
+- **One file, several machines.** [`hosts`](#hosts) gives a machine keys of
+  its own, laid over the rest of the file when the shell runs there.
 
 The sections:
 
@@ -132,6 +134,8 @@ again after each config reload. Without the plugin (or with a
 | `shapes.border` | `true` | A border along a shaped window's outline, `general:border_size` wide in Hyprland's border colours (the frame's line colour with `appearance.windowBorders`), and its shadow while Hyprland's `decoration:shadow:enabled` is on. `false`: no outline (the window has no border at all, since Hyprland's own is hidden for it). |
 | `shapes.passThrough` | `false` | The pointer goes through the empty parts of a shaped window to what is underneath: hover, clicks, scrolling, touch and focus-follows-mouse reach the window or desktop below. Not while a button is held (it stays with the window it was pressed on), nor for where a dragged window is dropped (the shaped window's whole box counts). Sent again after every config reload; until then the empty parts take the pointer as a rectangle's would. With `unfocusOnLeave`, the pointer in an empty part of the focused window's own shape hasn't left it: the window keeps focus until the pointer leaves its box. |
 | `shapes.darkroom` | `true` | The screenshot preview is the shape of its plate and trays (its input and visible regions follow them as they slide): with `passThrough`, the clear room round them doesn't take the pointer, and blur stays behind the plates. `false`: the whole window is its box again, and nothing is blurred behind it. |
+| `shapes.plates` | `true` | The shell's windows drawn as one cut-corner plate (the archive, the checksum, converter, QR code, regex, scratch pad and trimmers) are that plate's shape: see-through round it, with the border, shadow and pointer area along its cut corners. `false`: they are drawn on their rectangle, as without the plugin. |
+| `shapes.tiled` | `true` | Shaped windows keep their shape in a tile too (the plugin's `on_tiled`), as the shell's own windows take a tile while `windows.tile` is on; your own `shaped_rule` windows as well, since it is one option for all. `false`: a tiled window is a rectangle, and only floating ones are shaped. |
 
 <!-- /keys -->
 
@@ -1213,6 +1217,62 @@ The windows:
 
 Red windows are alarms and amber ones (`load`, `battery`, `charger`, `dispatch`, `userUnits`,
 `volume`, `burnup`, `restart`, `firewall`, and `ids` below severity 1) are warnings.
+
+## hosts
+
+Settings a machine has of its own, for a `shell.json` shared by several
+(kept in git, say). Each entry is a host name, as in `/etc/hostname`, and
+under it a part of `shell.json` written as the whole file is: the shell on
+that machine runs with it laid over the rest, and the other machines never
+see it.
+
+```json
+{
+  "appearance": { "fontScale": 1 },
+  "bar": { "side": "top" },
+  "hosts": {
+    "yoga9i": { "appearance": { "fontScale": 1.2 }, "bar": { "side": "left" } },
+    "vengeance": { "plant": { "tempWarn": 90 } }
+  }
+}
+```
+
+- **It is merged key by key.** An object (a section, or a map such as
+  `sounds.own`) takes the entry's keys and keeps its other ones, so an
+  entry can add to a map or change one of its keys. A list, a number or a
+  string replaces the shared one whole.
+- **A null takes a key out.** A key set to `null` in an entry is taken out
+  of what that machine runs with: a key of a shared map is dropped there
+  (`"sounds": { "own": { "power-on": null } }`), and a setting goes back
+  to its default. The settings window writes such a null itself when a
+  key of a map is taken out on a machine whose entry holds the map. A
+  whole section set to `null` (`"files": null`) puts every key of it at
+  its default there, and its keys count as this machine's: a change to
+  one replaces the null with the section's defaults and that change.
+- **Edits apply live**, as anywhere in the file: an entry changed or taken
+  out is followed at once, and a key it no longer has goes back to the
+  shared value (or the default).
+- **Changes stay where they belong.** A key this machine has in its entry
+  is written there when the settings window changes it, and so is the bar
+  dragged to another edge and any other change the shell writes itself;
+  every other key is written to the shared part. The bar's sizes
+  (`bar.sideSizes`, and `bar.width` or `bar.height` put back as it moves)
+  go where `bar.side` is, so a bar moved on one machine leaves the others'
+  sizes alone. The settings window marks
+  such a key with a HOST tag, and its right-click menu (and the details
+  pane) gives a key a value of this machine's own or takes it back to the
+  shared one.
+- `$CRITICALITY_HOST`, set, is the name looked up in place of
+  `/etc/hostname`.
+- `plant.hosts` and `idle.hosts` still work as before, and win over
+  `hosts` for the keys they give.
+
+<!-- keys hosts -->
+| Key | Default | What it does |
+|---|---|---|
+| `hosts` | `{}` | Settings a machine has of its own, for one shell.json shared by several: a host name (as in `/etc/hostname`) to a part of this file, laid over the rest when the shell runs on that machine, as in `{ "yoga9i": { "appearance": { "fontScale": 1.2 }, "bar": { "side": "left" } } }`. Objects are merged key by key, and a key set to null here is taken out (a host can drop a key of a shared map); a list or a value replaces the shared one. A change to a key the machine has here (the settings window, the bar dragged to another edge) is written here, and to the shared key otherwise. `plant.hosts` and `idle.hosts` still work, and win over this. |
+
+<!-- /keys -->
 
 ## Example
 

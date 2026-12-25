@@ -28,7 +28,9 @@
             "enabled": true,
             "border": true,
             "passThrough": true,
-            "darkroom": true
+            "darkroom": true,
+            "plates": true,
+            "tiled": true
         },
         "tile": true,
         "holdTextOnResize": false,
@@ -599,5 +601,6 @@
     "pointer": {
         "setSpeed": true,
         "speed": 0.3
-    }
+    },
+    "hosts": {}
 }

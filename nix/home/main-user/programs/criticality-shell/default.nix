@@ -33,6 +33,9 @@ in
     # the SCRAM window close (a Hyprland plugin, built against our patched
     # Hyprland from the same pkgs); shell.json's closeEffect drives it
     hyprland.plugin.enable = true;
+    # recording one window: the portal takes the window picked in the
+    # shell's switcher instead of asking again (writes hypr/xdph.conf)
+    hyprland.sharePicker.enable = true;
     # settings left empty: shell.json is linked below so it hot-reloads
   };
 

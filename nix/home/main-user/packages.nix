@@ -15,6 +15,10 @@
       "image/jpeg" = "qimgv.desktop";
       "image/webp" = "qimgv.desktop";
       "application/pdf" = "firefox.desktop";
+      # Markdown opens in the shell's reader (crit-shell read), whose
+      # desktop entry comes with the shell's package
+      "text/markdown" = "criticality-reader.desktop";
+      "text/x-markdown" = "criticality-reader.desktop";
     }
     # Double-clicking an archive opens it in File Roller (installed in
     # nixos/desktop/thunar.nix, where thunar-archive-plugin also uses it).
