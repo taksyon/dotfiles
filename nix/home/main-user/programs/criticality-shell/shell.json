@@ -537,7 +537,7 @@
         "enabled": true,
         "directory": "",
         "colour": "",
-        "live": false
+        "live": true
     },
     "settings": {
         "size": 0.25
