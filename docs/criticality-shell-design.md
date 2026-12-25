@@ -297,10 +297,24 @@ rest are to be hung when the phase starts.
 - Processes on the C++ `ProcMonitor`; NetMon's reader in C++
   (`NetSockets`: sock_diag, no more `ss`, 2026-12-25). Done.
 
-**Phase 2: models in C++** (days each). Started 2026-12-25: the
-transcript (my18nwpb8b4wc), the shift log cards (my3bmta439j2j), the
-notification history (my3bmtb2kt4pu) and the launcher results
-(my3bmtbza50go), each measured before and after.
+**Phase 2: models in C++** (days each). Done 2026-12-25 (shell
+020c0c4), each measured before and after with rig probes:
+- The assistant: archives in assistant-archive.json (`save()` 80 ms to
+  0.05 ms with 200 archived); the transcript a C++ model (`Transcript`,
+  and `MarkdownBlocks` cutting only from the first change) in a ListView
+  with reused rows: a tab of 300 rows 727 ms to about 30 ms, a streaming
+  step 17.5 ms to about 2 ms, a width change 85 ms to about 2 ms. On
+  `--cpu`, assistant_streaming 11.6% to 5.3% of a CPU.
+- The shift log cards (`WorkOrderRows`, one ListView): open with 300
+  orders 7 to 9 s to 0.1 to 0.2 s, a search keystroke 345 ms to 8 ms.
+- The notification history (`NotifHistory`): opening the log with 600
+  entries 980M to 42M instructions.
+- The launcher (`AppCatalogue`, `LauncherModel`): a keystroke over 1,504
+  entries 42 to 62 ms to 1 ms; a scan bringing many entries in, 40 s of
+  re-sorting to 0.9 s.
+Left for later, only if measured: `save()` still writes each open tab's
+rows; stream parsing off the GUI thread; the Channel state machine in
+C++.
 - The assistant transcript and its archives (my18nwpb8b4wc), after the
   Claude Code tabs (mxzdq32pwhuvm).
 - The shift log cards with a filter proxy.
