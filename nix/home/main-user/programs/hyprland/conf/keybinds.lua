@@ -98,6 +98,11 @@ crit.setup({
     -- plugin = false,
 })
 
+-- Demo: the screenshot editor ("Exposure") gets the border colour traced
+-- round its plates. The shell's own rule is "input nodraw" (the plates keep
+-- only their own lines); this later rule wins. Delete it to go back.
+crit.shaped_rule({ class = "^(org\\.quickshell)$", title = "^(Exposure)$" }, "input")
+
 ----------------
 ---- Screen ----
 ----------------
