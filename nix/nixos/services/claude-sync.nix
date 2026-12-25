@@ -29,7 +29,7 @@ let
   # null: not known yet, left out until it is.
   peers = {
     legion7a = "IYFZQML-JQDQNP3-AJ5T4TV-ZQXYH55-PTK365Z-BYZ7TK2-S3YCJ4F-VUUOOAC";
-    yoga9i = null;
+    yoga9i = "4UWJZ7L-EHV45C5-3JMCRL4-PBQRWLX-CGA7SK5-QVOLGL4-GH7LUTT-Y2NIQQL";
   };
 
   others = lib.filterAttrs (name: id: name != host && id != null) peers;
