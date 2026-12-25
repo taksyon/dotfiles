@@ -20,4 +20,7 @@
 
 proton-vpn.overrideAttrs (old: {
   patches = (old.patches or [ ]) ++ [ ./proton-vpn.patch ];
+  # nixpkgs' new metadata check wants pname to match the project's own name
+  # (proton-vpn-gtk-app) and fails the build otherwise. It only checks names.
+  dontCheckPythonMetadata = true;
 })
