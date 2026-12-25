@@ -283,9 +283,10 @@ rest are to be hung when the phase starts.
   battery), the machine-wide rig slots, `--cpu` measuring alone, the
   smoke tier (about 20 s). Done 2026-12-25: the whole suite takes about
   8 min at `-j 8` on legion7a.
-- Split the big rig groups: did not pay at 4 rigs; at 8, check_windows
-  (about 7.5 min) is most of the run, so splitting it is next.
-- The one-time qmlformat commit.
+- Split the big rig groups: RIG `split` (check_windows in 4 rigs,
+  check_shiftlog in 2). Done; the suite is now bound by its total work.
+- The one-time qmlformat commit. Done (70 files; the widgets branch's
+  files left out, to be formatted when it merges).
 
 **Phase 1: stop the waste** (a few hours each, measured before and after)
 - Gate Pulse and Time on consumers; minute precision when seconds are
