@@ -88,6 +88,11 @@ encrypt/decrypt step.
   my2zo2llgm9r4 is to sync it from the shell). `.githooks/check-encrypted`,
   run by the pre-commit and pre-push hooks, refuses a commit or push that
   would put any git-crypt path in plain text.
+- The rest of `~/.claude/projects` (conversations, other projects' memory)
+  is synced between legion7a and yoga9i by Syncthing over Tailscale
+  (`nix/nixos/services/claude-sync.nix`); it skips this memory link, which
+  git carries. One machine per conversation at a time, or Syncthing keeps
+  `*.sync-conflict-*` copies.
 - git can't merge encrypted files: commit memory on one machine before
   changing it on another, and pull before starting work on a machine. If
   `git status -sb` shows this checkout behind origin, suggest pulling before

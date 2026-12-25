@@ -10,6 +10,7 @@
     ./audio.nix
     ../../nixos/hardware/face.nix
     ../../nixos/apps/star-citizen.nix
+    ../../nixos/services/claude-sync.nix
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;

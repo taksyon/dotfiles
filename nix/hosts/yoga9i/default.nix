@@ -1,5 +1,10 @@
 # nix/hosts/yoga9i/default.nix
-{ config, pkgs, settings, ... }:
+{
+  config,
+  pkgs,
+  settings,
+  ...
+}:
 
 {
   imports = [
@@ -8,6 +13,7 @@
     ./hardware-configuration.nix
     ./audio.nix
     ./hardware.nix
+    ../../nixos/services/claude-sync.nix
   ];
 
   # change back to testing if sound no workey
