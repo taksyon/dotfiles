@@ -29,7 +29,10 @@
             "border": true,
             "passThrough": true,
             "darkroom": true
-        }
+        },
+        "tile": true,
+        "holdTextOnResize": false,
+        "vimFields": false
     },
     "scroll": {
         "speed": 1,
@@ -409,7 +412,20 @@
         "commandFont": "Hack Nerd Font Mono",
         "commandFontSize": 12,
         "summaryFont": "",
-        "summaryFontSize": 0
+        "summaryFontSize": 0,
+        "markdown": {
+            "heading1": "",
+            "heading2": "",
+            "heading3": "",
+            "strong": "",
+            "emphasis": "",
+            "link": "",
+            "code": "",
+            "quote": "",
+            "bullet": "",
+            "number": "",
+            "table": ""
+        }
     },
     "timer": {
         "enabled": true,
@@ -507,7 +523,8 @@
         "horn": 6,
         "geiger": true,
         "directory": "~/.dotfiles/assets/sounds/criticality",
-        "awake": "always"
+        "awake": "always",
+        "own": {}
     },
     "wallpaper": {
         "enabled": true,
@@ -562,5 +579,12 @@
         "treeSingleClick": false,
         "font": "Hack Nerd Font Mono",
         "fontSize": 14
+    },
+    "shiftlog": {
+        "groups": []
+    },
+    "pointer": {
+        "setSpeed": false,
+        "speed": 0
     }
 }

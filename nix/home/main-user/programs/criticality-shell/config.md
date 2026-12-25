@@ -110,9 +110,13 @@ See [the manual](manual.md#scram-close) for which closes it plays on.
 
 ## windows
 
-How windows take and lose focus, where Hyprland's own settings leave a gap,
-and windows of other shapes than a rectangle.
-Done by the shell's Hyprland plugin, the same one as the
+How the shell's own windows are laid out, how windows take and lose
+focus where Hyprland's own settings leave a gap, and windows of other
+shapes than a rectangle.
+`tile` is a window rule the shell makes itself over `hyprctl eval`, as it
+starts and again after each config reload: it needs Hyprland's Lua config
+and not the plugin ([the manual](manual.md#hyprland)).
+The rest is done by the shell's Hyprland plugin, the same one as the
 [SCRAM close](#closeeffect): these keys reach it over `hyprctl eval`, and
 again after each config reload. Without the plugin (or with a
 `hyprland.conf`) they do nothing.
@@ -121,6 +125,9 @@ again after each config reload. Without the plugin (or with a
 | Key | Default | What it does |
 |---|---|---|
 | `unfocusOnLeave` | `true` | A focused floating window loses keyboard focus, and shows as inactive, when the pointer leaves it for the bare desktop (the wallpaper, or no surface). Coming back over it focuses it again. Only a pointer that was over the window and then left counts: a window focused from the keyboard, the switcher, or by opening while the pointer was out on the desktop keeps focus until the pointer has been in and out, and a pointer that doesn't move never unfocuses. Passing over the bar, the frame or a popout on the way is not leaving, and moving onto another window is Hyprland's own follow-mouse. Never while a button is held, a window is dragged, a menu is open or the window is fullscreen, and not from touch. Needs Hyprland's `input:follow_mouse` at `1` (its default). `false`: focus stays until another window takes it. |
+| `tile` | `true` | The shell's app windows (settings, files, the assistant, the shift log and the rest) take a tile in Hyprland's layout as they open. `false`: they float instead, centred, at the size they ask for or the size you last gave them. Changed, the ones open now are tiled or floated to match. The darkroom always floats. Needs Hyprland's Lua config with the shell's `setup()`; with hyprland.conf, write the window rule for class `org.quickshell` yourself. |
+| `holdTextOnResize` | `false` | While a heavy window (the editor) is being resized, its text keeps the width it had and re-wraps once, a moment after the size stops changing, instead of on every step the compositor sends. The keys, panels and frame still follow the drag; text grown past the edge is cut until you let go. `false`: the text follows every step. |
+| `vimFields` | `false` | Vim's basic keys in the text fields of the shell's windows and panels (the settings' fields, the shift log's boxes, the assistant's box, search lines): a field starts in insert mode, as it is without them, and Escape goes to normal mode (`h j k l w b e 0 ^ $ gg G`, `i a I A o O`, `x X D C s S`, `d c y` with a motion or doubled, `p P`, `u` and Ctrl+R, `v V`, counts); Escape again does what it did before. The mode shows in the field's corner. The editor and the launcher have their own (`editor.vim`, `launcher.vimKeys`). See [the manual](manual.md#vim-keys-in-text-fields). |
 | `shapes.enabled` | `true` | Windows given a shape (a `crit_shape` window rule, `require("criticality").shaped_rule(...)`, or `hl.plugin.shape.set`) have it, as their border and pointer area: [the manual](manual.md#window-shapes). It is for windows that draw themselves in that shape; a window's picture is never cut. `false`: every window is a rectangle again, at once. |
 | `shapes.border` | `true` | A border along a shaped window's outline, `general:border_size` wide in Hyprland's border colours (the frame's line colour with `appearance.windowBorders`), and its shadow while Hyprland's `decoration:shadow:enabled` is on. `false`: no outline (the window has no border at all, since Hyprland's own is hidden for it). |
 | `shapes.passThrough` | `false` | The pointer goes through the empty parts of a shaped window to what is underneath: hover, clicks, scrolling, touch and focus-follows-mouse reach the window or desktop below. Not while a button is held (it stays with the window it was pressed on), nor for where a dragged window is dropped (the shaped window's whole box counts). Sent again after every config reload; until then the empty parts take the pointer as a rectangle's would. With `unfocusOnLeave`, the pointer in an empty part of the focused window's own shape hasn't left it: the window keeps focus until the pointer leaves its box. |
@@ -682,6 +689,23 @@ touch, as before. See [Palm rejection](manual.md#palm-rejection).
 
 <!-- /keys -->
 
+## pointer
+
+The mouse pointer's speed, sent to Hyprland as its own
+`input.sensitivity` over `hyprctl eval` and again after each config
+reload, the way the [window borders](#appearance) are. Needs a Lua
+Hyprland config (0.57+). One speed for every mouse and touchpad: Hyprland
+has no touchpad-wide sensitivity, only per-device rules by name. See
+[Pointer speed](manual.md#pointer-speed).
+
+<!-- keys pointer -->
+| Key | Default | What it does |
+|---|---|---|
+| `setSpeed` | `false` | Set the mouse pointer's speed from here. `false`: the shell leaves `input.sensitivity` as your Hyprland config has it (switching this off puts that back with a config reload). |
+| `speed` | `0` | Hyprland's `input.sensitivity`, from `-1` (slowest) to `1` (fastest); `0` is libinput's own speed. Sent over `hyprctl eval` as it changes and again after each config reload; needs a Lua config (Hyprland 0.57+). |
+
+<!-- /keys -->
+
 ## screenshot
 
 The screenshot tool and its preview window.
@@ -856,6 +880,17 @@ both. See the [manual](manual.md#assistant).
 | `commandFontSize` | `0` | Its size; `0` is the shell's own (12). |
 | `summaryFont` | `""` | The face of the panel's own notes, of messages waiting their turn and of an agent's line in the agents list. Empty is the panel font. |
 | `summaryFontSize` | `0` | Its size; `0` is the shell's own (11). |
+| `markdown.heading1` | `""` | A `#` heading. Empty: the scheme's `coolant`. |
+| `markdown.heading2` | `""` | A `##` heading. Empty: the scheme's `pink`. |
+| `markdown.heading3` | `""` | A `###` heading and every smaller one. Empty: the scheme's `hazard`. |
+| `markdown.strong` | `""` | **Strong** words. Empty: the scheme's `bright`. |
+| `markdown.emphasis` | `""` | *Emphasised* words. Empty: the scheme's `lavender`. |
+| `markdown.link` | `""` | A link. Empty: the scheme's `sky`. |
+| `markdown.code` | `""` | `Inline code` (a fenced block keeps its language's colours, on the glass). Empty: the scheme's `uranium`. |
+| `markdown.quote` | `""` | A `>` quote. Empty: the scheme's `label`. |
+| `markdown.bullet` | `""` | The markers of a `-` list. Empty: the scheme's `hazard`. |
+| `markdown.number` | `""` | The numbers of a `1.` list. Empty: the scheme's `hazard`. |
+| `markdown.table` | `""` | The words in a table. Empty: the scheme's `teal`. |
 
 <!-- /keys -->
 
@@ -891,6 +926,18 @@ reminders. Entries are kept in `$XDG_STATE_HOME/criticality/calendar.json`.
 | `reminders` | `true` | Send a notification when an entry's reminder falls due. `false` keeps the entries and says nothing. |
 | `subscriptions` | `[]` | Read-only calendars shown beside your entries: `{ "name", "url", "colour" }` each. The `url` is a feed's (`webcal://` is read as `https://`; CalDAV through its ICS export URL) or an `.ics` file's path (`~` is home), read again at every refresh. The calendar's import key (`I`) adds and drops them. Times are converted to local time. Fetched with curl and cached in `$XDG_CACHE_HOME/criticality/calendar`. They never remind and can't be edited. |
 | `refresh` | `30` | Minutes between fetches of the subscriptions (5 at the least). |
+
+<!-- /keys -->
+
+## shiftlog
+
+The shift log's window (`crit-shell ipc call shiftlog toggle`): its
+OVERVIEW tab groups the work orders by the start of their titles.
+
+<!-- keys shiftlog -->
+| Key | Default | What it does |
+|---|---|---|
+| `groups` | `[]` | The groups of the OVERVIEW tab, by the start of a work order's title before its first `:` ("panels" takes "panels: the clock drifts"), case ignored, in this order. Empty: a group for every start the titles have. |
 
 <!-- /keys -->
 
@@ -1039,6 +1086,7 @@ are for.
 | `horn` | `6` | Seconds the horn sounds for an alarm nobody acknowledges. `0` is no horn, `-1` until it is acknowledged. Warnings only chime, once. |
 | `geiger` | `true` | The radiation monitor clicks at each count while the core monitor is open. |
 | `directory` | `""` | A directory of your own `.wav` files (16-bit or float, any rate). One named like a bundled sound, e.g. `drop.wav`, plays instead of it. `~` works. Read when the shell starts. |
+| `own` | `{}` | A sound file of your own for one sound, by the sound's name: `{ "toast-alarm": "~/Music/klaxon.ogg" }`. Any format ffmpeg reads; the first 30 seconds are made into a WAV under `$XDG_STATE_HOME/criticality/sounds-own`, again when the file changes. It wins over `directory` and the bundled sound. Set from Settings, Sounds, Your sounds. |
 | `awake` | `"never"` | When the output is held awake between sounds. An output that has gone to sleep takes a moment to wake, and a click that arrives that late is dropped: usually the first drawer after a quiet spell. `"never"`: the stream is paused two seconds after the last sound (pointing at the bar still wakes it ahead of time). `"mains"`: held awake while plugged in. `"always"`: on battery too. Not while the session is locked or the screens are off. Held awake, the sound card can't power down, which costs a little battery. |
 
 <!-- /keys -->
