@@ -593,7 +593,8 @@
         "fontSize": 14
     },
     "shiftlog": {
-        "groups": []
+        "groups": [],
+        "sync": "~/.dotfiles/private/shiftlog.json"
     },
     "pointer": {
         "setSpeed": true,
