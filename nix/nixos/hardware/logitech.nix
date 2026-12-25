@@ -5,5 +5,5 @@
 # hardware.logitech.wireless, the udev rules that let it talk to them
 # without root. Used to set things like a mouse's report (polling) rate.
 {
-  programs.solaar.enable = true;
+  programs.solaar.enable = false;
 }
