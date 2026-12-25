@@ -9,11 +9,21 @@
   # hybrid mode) gets early KMS and Plymouth shows at native resolution
   hardware.amdgpu.initrd.enable = true;
 
-  # Panel Replay off (0x400; 0x10 = PSR, which this panel doesn't do anyway).
-  # With it on, the OLED dims for a split second every time it wakes up to
-  # draw a change, e.g. a subtle flicker on each keypress, visible in the dark.
-  # Costs a little battery.
-  boot.kernelParams = [ "amdgpu.dcdebugmask=0x410" ];
+  # amdgpu display debug bits (DC_DEBUG_MASK in amd_shared.h):
+  # - 0x400 Panel Replay off (0x10 = PSR, which this panel doesn't do
+  #   anyway). With it on, the OLED dims for a split second every time it
+  #   wakes up to draw a change, e.g. a subtle flicker on each keypress,
+  #   visible in the dark. Costs a little battery.
+  # - 0x40000 the firmware's custom brightness curve off. With it on
+  #   ("Using custom brightness curve" at boot) the backlight took new
+  #   values but now and then the panel stopped following them: the keys
+  #   and the shell's slider did nothing, and actual_brightness read a
+  #   different share of brightness for the same setting (0.47 against
+  #   0.78) from one moment to the next. Upstream calls this the curve
+  #   applied by two owners (dri-devel, "drm/amd/display: fix brightness
+  #   ownership through power module", 2026-09). Without the curve the
+  #   steps are plain linear: the low end may look a little brighter.
+  boot.kernelParams = [ "amdgpu.dcdebugmask=0x40410" ];
 
   # Brightness: the NVIDIA driver also registers a backlight (nvidia_0) that
   # controls nothing here; brightnessctl is wrapped to skip it, see
