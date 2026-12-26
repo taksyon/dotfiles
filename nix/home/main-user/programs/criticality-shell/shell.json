@@ -37,7 +37,9 @@
         "tile": true,
         "holdTextOnResize": false,
         "vimFields": true,
-        "keepAlive": 60
+        "keepAlive": 60,
+        "comeBack": true,
+        "standIns": true
     },
     "scroll": {
         "speed": 1,
