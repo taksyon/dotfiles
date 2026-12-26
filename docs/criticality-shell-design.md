@@ -357,8 +357,17 @@ C++.
   it ends. QML compiled ahead takes the core's start from 2.06 to 1.23 s
   (warm, legion7a). So step 4, starting the editor after login, is not
   needed.
-- Then the editor, then the assistant window, then new apps built this
-  way from the start.
+- Stage 3, the assistant window, studied 2026-12-26 and not built: the
+  window alone in a process of its own protects nothing while the plate
+  is out (the plate draws the same pane in the core, which parses the
+  stream for both), it would cost about 180 MB, and no crash of the
+  assistant's own is known. Instead, in the core: a message sent is never
+  lost with the shell or its relay, less parsing, and a log line whenever
+  the assistant holds the shell up. If that log, or a crash, shows the
+  need: the app owns the sessions, one owner by a lock, window first, the
+  plate only after a trial as a layer surface under the frame (Hyprland's
+  layer `order` rule can place it).
+- New apps can be built as processes of their own from the start.
 
 **Phase 4: the frame window, only where measured** (later)
 - Move the plates that the CPU rig shows redrawing the frame window into

@@ -1,6 +1,7 @@
 {
     "appearance": {
         "scheme": "dark",
+        "look": "reactor",
         "font": "Hack Nerd Font Mono",
         "sansFont": "DejaVu Sans",
         "fontScale": 1.1,
