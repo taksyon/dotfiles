@@ -81,7 +81,7 @@ The sections:
 | `blur` | `true` | While `transparency` is above `0`, Hyprland blurs what shows through the shell (frosted glass). The shell sets the layer rule itself over `hyprctl eval`, and again after each config reload, so this needs Hyprland's Lua config (0.57+). Blur costs GPU time; `false` leaves the panels clear. With a `hyprland.conf`, it does nothing: add `layerrule = blur, criticality-shell` and `layerrule = ignorealpha 0.05, criticality-shell` yourself. |
 | `windowBorders` | `false` | Hyprland's window borders in the colour of the frame's line (the scheme's `surface1`): the focused window's border a brighter shade of it and the others in the line colour itself. Group borders follow; shadows are left as your config has them. It follows the scheme as it changes. Set over `hyprctl eval` like `blur`, and again after each config reload, so it needs Hyprland's Lua config; turning it off reloads Hyprland's config to put your own colours back. |
 | `animateCore` | `true` | Spins the reactor core and its rings, in the bar and on larger views of the core. `false` holds them still. The dashboard's core has a key of its own, `dashboard.spinCore`. |
-| `ambientFps` | `20` | The most frames per second for motion that never stops: the bar's core and the battery's charging sweep. Both are drawn in small windows of their own over the bar, so a frame redraws those few pixels and not the whole screen; even so this motion accounts for most of the shell's CPU use at idle. The rate follows the load: 5 a second while the machine idles and the core's rings only creep, up to this figure as they speed up (and while the battery's charging sweep runs). The live wallpaper (`wallpaper.live`) moves at this figure whatever the load: the whole screen behind your windows is then drawn this many times a second. `0` holds all of it still. Larger views of the core (dashboard, lock screen, core monitor) run at your display's full rate while they are open. |
+| `ambientFps` | `20` | The most frames per second for motion that never stops: the bar's core and the battery's charging sweep. Both are drawn in small windows of their own over the bar, so a frame redraws those few pixels and not the whole screen; even so this motion accounts for most of the shell's CPU use at idle. The rate follows the load: 5 a second while the machine idles and the core's rings only creep, up to this figure as they speed up (and while the battery's charging sweep runs). The live wallpaper (`wallpaper.live`) moves at this figure whatever the load: the whole screen behind your windows is then drawn this many times a second. `0` holds all of it still. The lock screen moves at this figure while somebody is at it, and one step a second while it is left alone. Larger views of the core (dashboard, core monitor) turn at 30 a second while they are open. |
 
 <!-- /keys -->
 
@@ -132,13 +132,13 @@ again after each config reload. Without the plugin (or with a
 | `holdTextOnResize` | `false` | While a heavy window (the editor, the assistant, the shift log, the grapher) is being resized, its text (the grapher's paper) keeps the size it had and is laid out again once, a moment after the size stops changing, instead of on every step the compositor sends; a picture of it as it was fades into the new. With animations off nothing is held. The keys, panels and frame still follow the drag; text grown past the edge is cut until you let go. `false`: the text follows every step. |
 | `vimFields` | `false` | Vim's basic keys in every text field of the shell's windows and panels (the settings' fields, the shift log's boxes, the assistant's box, search lines) but the passwords: a field starts in insert mode, as it is without them, and Escape goes to normal mode (`h j k l w b e 0 ^ $ gg G`, `i a I A o O`, `x X D C s S`, `d c y` with a motion or doubled, `p P`, `u` and Ctrl+R, `v V`, counts); Escape again does what it did before. The mode shows in the field's corner. The editor has its own (`editor.vim`), and the launcher's (`launcher.vimKeys`) stand in for these while they are on. See [the manual](manual.md#vim-keys-in-text-fields). |
 | `keepAlive` | `60` | How long an app of the shell that runs as a process of its own stays loaded once its window is closed, in minutes, so that it opens again at once: then it ends, and its memory with it. Never while it has unsaved work. `0` ends it as its window closes, `-1` never does. (Today that is the text editor, with `editor.ownProcess` on.) |
-| `shapes.enabled` | `true` | Windows given a shape (a `crit_shape` window rule, `require("criticality").shaped_rule(...)`, or `hl.plugin.shape.set`) have it, as their border and pointer area: [the manual](manual.md#window-shapes). It is for windows that draw themselves in that shape; a window's picture is never cut. `false`: every window is a rectangle again, at once. |
+| `shapes.enabled` | `true` | Windows given a shape (`require("criticality").shaped_rule(...)`, a `hyprshapes` window rule, or `hl.plugin.hyprshapes.set`) have it, as their border and pointer area: [the manual](manual.md#window-shapes). It is for windows that draw themselves in that shape; a window's picture is never cut. `false`: every window is a rectangle again, at once. |
 | `shapes.border` | `true` | A border along a shaped window's outline, `general:border_size` wide in Hyprland's border colours (the frame's line colour with `appearance.windowBorders`), and its shadow while Hyprland's `decoration:shadow:enabled` is on. `false`: no outline (the window has no border at all, since Hyprland's own is hidden for it). |
 | `shapes.passThrough` | `false` | The pointer goes through the empty parts of a shaped window to what is underneath: hover, clicks, scrolling, touch and focus-follows-mouse reach the window or desktop below. Not while a button is held (it stays with the window it was pressed on), nor for where a dragged window is dropped (the shaped window's whole box counts). Sent again after every config reload; until then the empty parts take the pointer as a rectangle's would. With `unfocusOnLeave`, the pointer in an empty part of the focused window's own shape hasn't left it: the window keeps focus until the pointer leaves its box. |
 | `shapes.darkroom` | `true` | The screenshot preview is the shape of its plate and trays (its input and visible regions follow them as they slide): with `passThrough`, the clear room round them doesn't take the pointer, and blur stays behind the plates. `false`: the whole window is its box again, and nothing is blurred behind it. |
 | `shapes.darkroomBorder` | `false` | The darkroom's plates and trays get the outline too: the border and shadow along their exact edges (the plate's cut corners, the trays' gussets, cut ends and notches), following the trays as they slide. With `darkroom` and `border`. `false`: the plates keep only their own lines. |
 | `shapes.plates` | `true` | The shell's windows drawn as one cut-corner plate (the archive, the checksum, converter, QR code, regex, scratch pad and trimmers) are that plate's shape: see-through round it, with the border, shadow and pointer area along its cut corners. `false`: they are drawn on their rectangle, as without the plugin. |
-| `shapes.tiled` | `true` | Shaped windows keep their shape in a tile too (the plugin's `on_tiled`), as the shell's own windows take a tile while `windows.tile` is on; your own `shaped_rule` windows as well, since it is one option for all. `false`: a tiled window is a rectangle, and only floating ones are shaped. |
+| `shapes.tiled` | `true` | Shaped windows keep their shape in a tile too (hyprshapes' `on_tiled`), as the shell's own windows take a tile while `windows.tile` is on; your own `shaped_rule` windows as well, since it is one option for all. `false`: a tiled window is a rectangle, and only floating ones are shaped. |
 
 <!-- /keys -->
 
@@ -326,7 +326,7 @@ all read from it.
 <!-- keys plant -->
 | Key | Default | What it does |
 |---|---|---|
-| `interval` | `2000` | Time between samples, in ms. A shorter interval updates the gauges more often, at the cost of a little more CPU. |
+| `interval` | `2000` | Time between samples, in ms. A shorter interval updates the gauges more often, at the cost of a little more CPU. With the screens off, or locked and left alone, every fifth is taken. |
 | `sensor` | `""` | The CPU temperature sensor. `""` picks one: a known CPU chip (`coretemp`, `k10temp` and the like) if there is one, otherwise a CPU thermal zone. To choose one yourself, give a hwmon chip and label such as `"coretemp/Package id 0"` or `"k10temp/Tctl"`, or the full path of a `temp*_input` file. |
 | `tempWarn` | `0` | CPU temperature, in °C, at which the temperature gauges go red, the core SCRAMs (dims, with a red trefoil) and CORE OUTLET TEMP HI trips. `0` takes it from the sensor: 5 °C under its critical limit (hwmon `temp*_crit`, the point where the CPU throttles; 100 °C on most Intel laptop chips, so 95), or 85 if the sensor reports none. |
 | `tempMax` | `105` | The top of the temperature gauges' scale, in °C. |
@@ -469,7 +469,7 @@ and its panel. See [Removable drives](../README.md#removable-drives).
 |---|---|---|
 | `enabled` | `true` | `false` stops watching drives and hides the lamp. |
 | `automount` | `false` | Mount what's on a drive as it is plugged in. An encrypted volume still waits for its passphrase in the panel. |
-| `openOnMount` | `false` | Open the file manager (`xdg-open`) on a volume once it is mounted. |
+| `openOnMount` | `false` | Open the file manager (`files.folders`) on a volume once it is mounted. |
 | `toast` | `true` | A toast when a drive comes in (a click on it opens the drive in the file manager, mounting it first), and when an ejected one is safe to pull. |
 
 <!-- /keys -->
@@ -480,16 +480,23 @@ The shell's own file manager, FUEL HANDLING (`crit-shell ipc call files
 toggle | open [dir] | close`): two panes, places, drag to copy, a
 right-click menu, the trash, jobs that ask before replacing anything
 ([manual](manual.md#fuel-handling)). What the window was showing (each
-pane's folder, list or grid, the sort, hidden files) and the recent
-folders are kept in `$XDG_STATE_HOME/criticality/files.json`, not here.
+pane's folder, list or grid, the sort, hidden files), the recent folders,
+the station's places and the side bar's width are kept in
+`$XDG_STATE_HOME/criticality/files.json`, not here.
 
 <!-- keys files -->
 | Key | Default | What it does |
 |---|---|---|
-| `inShell` | `false` | Open folders in it wherever the shell opens one (drives, the spent fuel pool, the launcher's file search). `false`: `xdg-open`, the desktop's own file manager. |
+| `folders` | `"auto"` | Where a folder opens wherever the shell opens one (a link in the assistant, drives, the spent fuel pool, the launcher's file search). `"auto"`: the desktop's default application for folders when that is a file manager, else another installed file manager, else the shell's own. An editor that has made itself the default for folders is passed over. `"system"`: whatever `xdg-open` opens it in. `"shell"`: the shell's own. (`inShell: true`, as it was before, still means `"shell"`.) |
 | `vimKeys` | `false` | Vim's keys in its panes, beside the usual ones: `j k` down and up, `h` up a folder and `l` into one (or open a file), `gg G` the ends, Ctrl+D/Ctrl+U half pages, `/` to search then `n N` through the matches, `yy` copy, `dd` cut, `p` paste, `yp` copy the path, `v` a range, Space picks a row, `V` all, `r` rename, `a` a new file, `A` a new folder, `D` to the trash, `u` undo (restore in the trash), `.` hidden files, `o` open with, `i` properties, `e` the editor, `t` a terminal, `m` the menu, `?` the list of keys, `q` closes. Typing then no longer starts a search. |
 | `preview` | `true` | The preview at the foot of the places, over the sample deck: the picture under the cursor, or a video's poster frame (made by ffmpeg, kept under `~/.cache/criticality`). Its head folds it; `false` is folded, and reads nothing. |
 | `portal` | `false` | Other applications' open and save dialogs in the shell's file picker, through xdg-desktop-portal. It needs the portal told as well, which the Home Manager and NixOS modules do (`filePortal.enable`): see [the manual](manual.md#other-applications-file-dialogs). With the shell stopped, or this off, they get another portal's. |
+| `swipe` | `true` | Two fingers across the touchpad, over a directory, go back (to the right) and forward (to the left), in the file manager and the file picker: one step a swipe, as the fingers lift. |
+| `startIn` | `""` | The folder the file manager opens in (its left pane), `~` for home. Empty: where each pane was left. |
+| `recent` | `8` | How many of the folders last visited the places list under Recent, 0 to 20. 0 lists and keeps none. |
+| `foldersFirst` | `true` | Folders before files, whatever the sort (Sort by, Folders first, in the menus sets it too). |
+| `rows` | `"normal"` | How tall the rows of the list are: `"compact"`, `"normal"` or `"roomy"` (easier under a finger). |
+| `fullDates` | `false` | The Changed column with the whole date and time (`2026-03-14 15:09`). `false`: the time for today, the day for this year, the date before that. |
 
 <!-- /keys -->
 
@@ -739,6 +746,7 @@ The screenshot tool and its preview window.
 |---|---|---|
 | `directory` | `""` | Where shots are saved. `""` is `Screenshots/` in your XDG pictures directory. A leading `~` works. |
 | `autoSave` | `false` | Save every shot to `directory` as soon as it's taken. With `false`, shots stay in a temporary folder until you save one from the preview. |
+| `fullscreen` | `true` | The preview opens fullscreen. `false`: as a window of its own that floats, the shape of its plates. F11 in it goes from one to the other, for that shot. |
 | `editor` | `[]` | An outside editor, run by Shift+E in the preview (the EDIT key itself brings out the built-in tools). It gets the shot with whatever marks are on it. `{file}` becomes the shot's path and `{dir}` becomes `directory` (created if need be). Without a `{file}`, the shot's path is appended to the end. `[]` for none. For satty: `["satty", "--filename", "{file}", "--output-filename", "{dir}/Screenshot_%Y-%m-%d_%H-%M-%S.png", "--copy-command", "wl-copy"]` (satty is no longer part of the Nix package: install it yourself). |
 | `textLanguages` | `"eng"` | The languages the text grab (OCR, on the tool rack or `criticality:screenshotText`) reads, in tesseract's `-l` form: `"eng+deu"` for English and German. Each needs tesseract's language data; the Nix package brings English only, and a `tesseract` earlier on your `PATH` is used instead of its own. |
 | `smartShapes` | `true` | In the editor, a pen stroke held still for half a second at its end becomes the straight line, arrow (straight or curved), rectangle, ellipse, equilateral triangle or five-pointed star it was drawn as. |
@@ -1116,7 +1124,7 @@ are for.
 | `horn` | `6` | Seconds the horn sounds for an alarm nobody acknowledges. `0` is no horn, `-1` until it is acknowledged. Warnings only chime, once. |
 | `geiger` | `true` | The radiation monitor clicks at each count while the core monitor is open. |
 | `directory` | `""` | A directory of your own `.wav` files (16-bit or float, any rate). One named like a bundled sound, e.g. `drop.wav`, plays instead of it. `~` works. Read when the shell starts. |
-| `own` | `{}` | A sound file of your own for one sound, by the sound's name: `{ "toast-alarm": "~/Music/klaxon.ogg" }`. Any format ffmpeg reads; the first 30 seconds are made into a WAV under `$XDG_STATE_HOME/criticality/sounds-own`, again when the file changes. It wins over `directory` and the bundled sound. Set from Settings, Sounds, Your sounds. |
+| `own` | `{}` | A sound file of your own for one sound, by the sound's name: `{ "toast-alarm": "~/Music/klaxon.ogg" }`. Any format ffmpeg reads; the first 30 seconds are made into a WAV under `$XDG_STATE_HOME/criticality/sounds-own`, again when the file changes. It wins over `directory` and the bundled sound. A name alone is one of the shell's own files: `{ "bell": "alarm.wav" }`. Set from Settings, Sounds, Your sounds. |
 | `awake` | `"never"` | When the output is held awake between sounds. An output that has gone to sleep takes a moment to wake, and a click that arrives that late is dropped: usually the first drawer after a quiet spell. `"never"`: the stream is paused two seconds after the last sound (pointing at the bar still wakes it ahead of time). `"mains"`: held awake while plugged in. `"always"`: on battery too. Not while the session is locked or the screens are off. Held awake, the sound card can't power down, which costs a little battery. |
 
 <!-- /keys -->

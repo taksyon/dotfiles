@@ -350,7 +350,8 @@
         "autoSave": false,
         "editor": [],
         "textLanguages": "eng",
-        "smartShapes": true
+        "smartShapes": true,
+        "fullscreen": true
     },
     "fuelmap": {
         "enabled": true,
@@ -590,10 +591,16 @@
         "zones": []
     },
     "files": {
-        "inShell": false,
+        "folders": "shell",
         "vimKeys": true,
         "preview": true,
-        "portal": true
+        "portal": true,
+        "swipe": true,
+        "startIn": "",
+        "recent": 8,
+        "foldersFirst": true,
+        "rows": "normal",
+        "fullDates": false
     },
     "editor": {
         "ownProcess": true,
