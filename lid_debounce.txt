@@ -1,0 +1,473 @@
+Dec 14 20:00:25 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 14 20:00:25 yoga9i python3[12601]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+Dec 15 04:54:00 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 15 04:54:00 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 15 04:54:00 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+-- Boot 25e12fc34c814925b6dd683ffea4d72e --
+Dec 15 04:54:28 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 15 04:54:28 yoga9i python3[1508]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+-- Boot 21bcdcf0d1cc4576bac76728f294006e --
+Dec 15 05:04:19 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 15 05:04:19 yoga9i python3[1402]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+Dec 15 09:16:44 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 15 09:16:44 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 15 09:16:44 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 15 09:16:44 yoga9i systemd[1]: lid-debounce.service: Consumed 45ms CPU time over 4h 12min 24.528s wall clock time, 17.8M memory peak, 11.1M read from disk.
+-- Boot 238fba8846db4772b4164a4472021a19 --
+Dec 15 09:17:14 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 15 09:17:14 yoga9i python3[1211]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+-- Boot 2985f906f74c455aa0b9d9e75f1b65fe --
+Dec 15 09:52:05 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 15 09:52:05 yoga9i python3[1552]: watching /dev/input/event1: suspend-then-hibernate after 1.5s closed
+Dec 15 17:50:39 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 15 17:50:39 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 15 17:50:39 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 15 17:50:39 yoga9i systemd[1]: lid-debounce.service: Consumed 37ms CPU time over 7h 19min 26.603s wall clock time, 17.6M memory peak, 11.1M read from disk.
+-- Boot 94ff70517a3a4bb7b71fea4079e36792 --
+Dec 15 17:51:06 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 15 17:51:06 yoga9i python3[1289]: watching /dev/input/event1: suspend-then-hibernate after 1.5s closed
+Dec 15 23:53:35 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 15 23:53:35 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 15 23:53:35 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 15 23:53:35 yoga9i systemd[1]: lid-debounce.service: Consumed 30ms CPU time over 6h 2min 28.991s wall clock time, 17.6M memory peak, 11.1M read from disk.
+-- Boot 3babd19afe5c4daaa2416299f668cf7b --
+Dec 16 04:33:07 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 16 04:33:07 yoga9i python3[1351]: watching /dev/input/event2: suspend-then-hibernate after 1.5s closed
+Dec 16 11:09:27 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:09:40 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:09:57 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:10:11 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:10:25 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:10:39 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:10:54 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:11:08 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:11:22 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:11:35 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:11:49 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:12:03 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:12:17 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:12:30 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:12:44 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:12:58 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:13:12 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:13:26 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:13:40 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:13:54 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:14:08 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:14:22 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:14:36 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:14:50 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:15:03 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:15:17 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:15:31 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:15:45 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:15:59 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:16:13 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:16:27 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:16:41 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:16:55 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:17:09 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:17:24 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:17:37 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:17:51 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:18:05 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:18:19 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:18:32 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:18:47 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:19:01 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:19:15 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:19:29 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:19:42 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:19:56 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:20:10 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:20:24 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:20:38 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:20:52 yoga9i python3[1351]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 11:21:04 yoga9i python3[1351]: lid opened
+Dec 16 15:52:31 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 16 15:52:31 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 16 15:52:31 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 16 15:52:31 yoga9i systemd[1]: lid-debounce.service: Consumed 1.108s CPU time over 9h 2min 58.125s wall clock time, 17.7M memory peak, 11.1M read from disk.
+-- Boot ed01e5ef7ff042208b001f8042c878ec --
+Dec 16 16:10:54 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 16 16:10:54 yoga9i python3[1484]: watching /dev/input/event1: suspend-then-hibernate after 1.5s closed
+Dec 16 16:23:21 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 16 16:23:21 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 16 16:23:21 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 16 16:23:21 yoga9i systemd[1]: lid-debounce.service: Consumed 50ms CPU time over 12min 27.189s wall clock time, 18M memory peak, 11.1M read from disk.
+-- Boot d81b2bfc13a14e3ea236b8c4310d56f2 --
+Dec 16 16:49:47 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 16 16:49:48 yoga9i python3[1544]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+Dec 16 18:23:00 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:23:17 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:23:31 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:23:45 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:23:59 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:24:13 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:24:28 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:24:41 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:24:55 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:25:09 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:25:23 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:25:37 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:25:51 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:26:05 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:26:19 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 18:26:25 yoga9i python3[1544]: lid opened
+Dec 16 20:30:46 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:31:03 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:31:16 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:31:31 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:31:44 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:31:58 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:32:11 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:32:25 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:32:39 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:32:53 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:33:07 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:33:21 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:33:34 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:33:48 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:34:02 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:34:16 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:34:30 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:34:44 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:34:57 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:35:10 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:35:24 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:35:38 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:35:52 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:36:04 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:36:20 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:36:33 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:36:47 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:37:03 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:37:17 yoga9i python3[1544]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 16 20:37:29 yoga9i python3[1544]: lid opened
+Dec 16 22:06:09 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 16 22:06:09 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 16 22:06:09 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 16 22:06:09 yoga9i systemd[1]: lid-debounce.service: Consumed 1.008s CPU time over 5h 16min 1.810s wall clock time, 20M memory peak, 11.1M read from disk.
+-- Boot 41db6405eaea455c9ac28780b3c3f2fb --
+Dec 17 03:32:08 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 17 03:32:08 yoga9i python3[1312]: watching /dev/input/event1: suspend-then-hibernate after 1.5s closed
+Dec 17 11:28:40 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:28:53 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:29:07 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:29:22 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:29:36 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:29:50 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:30:03 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:30:18 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:30:31 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:30:45 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:30:59 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:31:13 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:31:28 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:31:42 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:31:56 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:32:10 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:32:23 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:32:37 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:32:51 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:33:05 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:33:19 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:33:33 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:33:48 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:34:01 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:34:15 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:34:29 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:34:43 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:34:57 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:35:11 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:35:25 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:35:39 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:35:53 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:36:08 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:36:21 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:36:36 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:36:49 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:37:04 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:37:18 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:37:32 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:37:46 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:37:59 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:38:14 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:38:28 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:38:42 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:38:56 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:39:10 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:39:24 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:39:39 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:39:52 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:40:06 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:40:20 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:40:35 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:40:49 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:41:03 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:41:17 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:41:31 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:41:45 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:41:58 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:42:12 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:42:26 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:42:41 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:42:55 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:43:09 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:43:23 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:43:37 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:43:51 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:44:05 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:44:19 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:44:33 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:44:47 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:45:01 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:45:15 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:45:29 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:45:43 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:45:57 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:46:11 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:46:25 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:46:39 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:46:53 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:47:07 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:47:21 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:47:35 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:47:49 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:48:03 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:48:17 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:48:32 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:48:46 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:48:59 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:49:13 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:49:28 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:49:42 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:49:56 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:50:09 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:50:24 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:50:38 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:50:52 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:51:06 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:51:20 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:51:34 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:51:48 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:52:02 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:52:16 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:52:29 yoga9i python3[1312]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 17 11:52:37 yoga9i python3[1312]: lid opened
+Dec 17 15:00:07 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 17 15:00:07 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 17 15:00:07 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 17 15:00:07 yoga9i systemd[1]: lid-debounce.service: Consumed 2.038s CPU time over 9h 26min 9.995s wall clock time, 18.6M memory peak, 11.1M read from disk.
+-- Boot dbcb28e433e242f3a8c72bf7308b5666 --
+Dec 17 17:18:58 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 17 17:18:59 yoga9i python3[1615]: watching /dev/input/event1: suspend-then-hibernate after 1.5s closed
+Dec 17 19:28:07 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 17 19:28:07 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 17 19:28:07 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 17 19:28:07 yoga9i systemd[1]: lid-debounce.service: Consumed 61ms CPU time over 2h 9min 8.464s wall clock time, 17.6M memory peak, 11.1M read from disk.
+Dec 17 19:28:12 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 17 19:28:13 yoga9i python3[175829]: watching /dev/input/event1: suspend-then-hibernate after 1.5s closed
+Dec 17 19:29:10 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 17 19:29:11 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 17 19:29:11 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+-- Boot d8fb2a6269fe452289f3835b5711c2b7 --
+Dec 17 19:29:41 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 17 19:29:41 yoga9i python3[1848]: watching /dev/input/event1: suspend-then-hibernate after 1.5s closed
+Dec 17 21:17:13 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 17 21:17:13 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 17 21:17:13 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 17 21:17:13 yoga9i systemd[1]: lid-debounce.service: Consumed 55ms CPU time over 1h 47min 32.205s wall clock time, 17.6M memory peak, 11M read from disk.
+-- Boot 43da5292b2d7441e9f320b9a7dbab91f --
+Dec 18 04:05:00 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 18 04:05:00 yoga9i python3[1599]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+Dec 18 08:51:14 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:51:31 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:51:45 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:51:59 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:52:13 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:52:27 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:52:41 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:52:55 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:53:09 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:53:23 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:53:37 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:53:51 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:54:05 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:54:19 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:54:33 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:54:46 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:55:01 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:55:14 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:55:29 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:55:43 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:55:57 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:56:11 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:56:25 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:56:39 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:56:53 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:57:07 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:57:21 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:57:35 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:57:49 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:58:03 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:58:17 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:58:31 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:58:45 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:58:59 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:59:13 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:59:27 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:59:41 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 08:59:55 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:00:09 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:00:23 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:00:37 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:00:51 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:01:05 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:01:19 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:01:33 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:01:47 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:02:01 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:02:15 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:02:29 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:02:42 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:02:56 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:03:11 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:03:25 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:03:39 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:03:53 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:04:06 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:04:20 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:04:35 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:04:48 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:05:02 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:05:16 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:05:30 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:05:44 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:05:58 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:06:12 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:06:26 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:06:40 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:06:53 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:07:07 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:07:22 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:07:36 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:07:49 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:08:03 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:08:17 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:08:31 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:08:45 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:08:59 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:09:13 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:54:58 yoga9i python3[1599]: lid opened
+Dec 18 09:56:10 yoga9i python3[1599]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 09:56:14 yoga9i python3[1599]: lid opened
+Dec 18 14:09:29 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 18 14:09:29 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 18 14:09:29 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 18 14:09:29 yoga9i systemd[1]: lid-debounce.service: Consumed 1.810s CPU time over 9h 18min 11.316s wall clock time, 19.8M memory peak, 11.1M read from disk.
+-- Boot 5a6122650d5d498ba6551fd25591d724 --
+Dec 18 14:51:17 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 18 14:51:17 yoga9i python3[1605]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+Dec 18 15:07:53 yoga9i python3[1605]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 18 15:07:54 yoga9i python3[1605]: lid opened
+Dec 18 15:10:04 yoga9i python3[1605]: lid opened
+Dec 18 15:17:11 yoga9i python3[1605]: lid opened
+Dec 18 15:18:43 yoga9i python3[1605]: lid opened
+Dec 18 15:23:30 yoga9i python3[1605]: lid opened
+Dec 18 15:59:46 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 18 15:59:46 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 18 15:59:46 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 18 15:59:46 yoga9i systemd[1]: lid-debounce.service: Consumed 61ms CPU time over 1h 8min 27.877s wall clock time, 19.3M memory peak, 11.1M read from disk.
+-- Boot ecdbc7f5c4514a61af4cacfb5321ae61 --
+Dec 18 16:00:15 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 18 16:00:15 yoga9i python3[1571]: watching /dev/input/event2: suspend-then-hibernate after 1.5s closed
+Dec 18 21:25:30 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 18 21:25:30 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 18 21:25:30 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 18 21:25:30 yoga9i systemd[1]: lid-debounce.service: Consumed 37ms CPU time over 5h 25min 15.051s wall clock time, 17.7M memory peak, 11.1M read from disk.
+-- Boot 109314799ce5462e8678aebb671ab4fb --
+Dec 19 04:42:38 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 19 04:42:38 yoga9i python3[1972]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+Dec 19 13:08:48 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 19 13:08:48 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 19 13:08:48 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 19 13:08:48 yoga9i systemd[1]: lid-debounce.service: Consumed 40ms CPU time over 8h 26min 10.030s wall clock time, 17.7M memory peak, 11.1M read from disk.
+-- Boot 4b57521287fe4347b21d0f71cf959d98 --
+Dec 19 19:56:11 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 19 19:56:11 yoga9i python3[1924]: watching /dev/input/event1: suspend-then-hibernate after 1.5s closed
+Dec 19 23:00:05 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 19 23:00:05 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 19 23:00:05 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 19 23:00:05 yoga9i systemd[1]: lid-debounce.service: Consumed 75ms CPU time over 3h 3min 53.455s wall clock time, 17.9M memory peak, 11.1M read from disk.
+-- Boot 0d09e8461b15438bbbfd8f8f82319611 --
+Dec 20 03:21:26 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 20 03:21:26 yoga9i python3[2046]: watching /dev/input/event6: suspend-then-hibernate after 1.5s closed
+Dec 20 04:03:35 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 20 04:03:35 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 20 04:03:35 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 20 04:03:35 yoga9i systemd[1]: lid-debounce.service: Consumed 47ms CPU time over 42min 8.838s wall clock time, 17.7M memory peak, 11.1M read from disk.
+Dec 20 04:03:36 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 20 04:03:36 yoga9i python3[243036]: watching /dev/input/event6: suspend-then-hibernate after 1.5s closed
+Dec 20 04:11:57 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 20 04:11:57 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 20 04:11:57 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+-- Boot 873361b63cfb4254997348f02cfb1104 --
+Dec 20 04:12:25 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 20 04:12:25 yoga9i python3[1507]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+Dec 20 20:34:31 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 20 20:34:31 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 20 20:34:31 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 20 20:34:31 yoga9i systemd[1]: lid-debounce.service: Consumed 33ms CPU time over 16h 17min 42.285s wall clock time, 17.9M memory peak, 11.1M read from disk.
+-- Boot caa01ddad8ee42bca06ab89525a4da79 --
+Dec 21 03:28:23 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 21 03:28:23 yoga9i python3[1688]: watching /dev/input/event3: suspend-then-hibernate after 1.5s closed
+Dec 21 03:47:53 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 21 03:47:53 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 21 03:47:53 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 21 03:47:53 yoga9i systemd[1]: lid-debounce.service: Consumed 37ms CPU time over 19min 30.335s wall clock time, 17.6M memory peak, 11M read from disk.
+-- Boot 74a900fd673d486e929d98e8969511ac --
+Dec 21 03:48:24 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 21 03:48:24 yoga9i python3[1825]: watching /dev/input/event9: suspend-then-hibernate after 1.5s closed
+Dec 22 09:04:36 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 22 09:04:36 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 22 09:04:36 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 22 09:04:36 yoga9i systemd[1]: lid-debounce.service: Consumed 26ms CPU time over 1d 5h 16min 12.595s wall clock time, 17.7M memory peak, 11.1M read from disk.
+-- Boot 58dce70c83c7479982dc28707a04a4e4 --
+Dec 22 09:05:06 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 22 09:05:06 yoga9i python3[1450]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+Dec 23 04:58:02 yoga9i python3[1450]: lid stayed closed: systemctl suspend-then-hibernate
+Dec 23 04:58:08 yoga9i python3[1450]: lid opened
+Dec 24 02:51:18 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 24 02:51:18 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 24 02:51:18 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 24 02:51:18 yoga9i systemd[1]: lid-debounce.service: Consumed 46ms CPU time over 1d 14h 55min 17.236s wall clock time, 17.6M memory peak, 11.1M read from disk.
+-- Boot c42ae19a57014a8c8c1eeb87912ca014 --
+Dec 24 02:51:50 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 24 02:51:51 yoga9i python3[1644]: watching /dev/input/event7: suspend-then-hibernate after 1.5s closed
+Dec 25 09:17:39 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 25 09:17:39 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 25 09:17:39 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 25 09:17:39 yoga9i systemd[1]: lid-debounce.service: Consumed 56ms CPU time over 1d 6h 25min 48.867s wall clock time, 17.7M memory peak, 11.1M read from disk.
+-- Boot 6a5c8c2d7feb41188e61791f0ab16ec2 --
+Dec 25 09:39:33 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 25 09:39:33 yoga9i python3[1512]: watching /dev/input/event1: suspend-then-hibernate after 1.5s closed
+Dec 25 09:39:46 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 25 09:39:46 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 25 09:39:46 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 25 09:39:46 yoga9i systemd[1]: lid-debounce.service: Consumed 50ms CPU time over 13.022s wall clock time, 17.8M memory peak, 11M read from disk.
+-- Boot 98bf9836c3ec4cb9ae1d57f6f88ed0d0 --
+Dec 25 14:04:43 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 25 14:04:43 yoga9i python3[1657]: watching /dev/input/event2: suspend-then-hibernate after 1.5s closed
+Dec 25 14:08:01 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 25 14:08:01 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 25 14:08:01 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+Dec 25 14:08:01 yoga9i systemd[1]: lid-debounce.service: Consumed 44ms CPU time over 3min 18.696s wall clock time, 17.8M memory peak, 11M read from disk.
+Dec 25 14:08:03 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 25 14:08:03 yoga9i python3[11233]: watching /dev/input/event2: suspend-then-hibernate after 1.5s closed
+Dec 25 14:59:35 yoga9i systemd[1]: Stopping Suspend when the lid stays closed...
+Dec 25 14:59:35 yoga9i systemd[1]: lid-debounce.service: Deactivated successfully.
+Dec 25 14:59:35 yoga9i systemd[1]: Stopped Suspend when the lid stays closed.
+-- Boot 9488ff3084e84f8488f22ed0830773dd --
+Dec 25 15:21:02 yoga9i systemd[1]: Started Suspend when the lid stays closed.
+Dec 25 15:21:02 yoga9i python3[1920]: watching /dev/input/event6: suspend-then-hibernate after 1.5s closed

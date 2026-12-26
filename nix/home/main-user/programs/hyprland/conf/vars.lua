@@ -69,7 +69,7 @@ return {
     windowOpacity                = 0.95,
     windowRounding               = 15,
     windowRoundingPower          = 2,
-    windowBorderSize             = 4,
+    windowBorderSize             = 2,
     activeWindowBorderColour     = "rgba(" .. scheme.primary .. "80)",
     inactiveWindowBorderColour   = "rgba(" .. scheme.onSurfaceVariant .. "66)",
 
