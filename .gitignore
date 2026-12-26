@@ -5,3 +5,6 @@
 # Editor settings and stray build output at the top level
 .vscode/
 build/
+
+# lid log of a laptop: when it was opened and shut
+/lid_debounce.txt
