@@ -71,7 +71,7 @@ return {
     windowRoundingPower          = 2,
     windowBorderSize             = 1,
     activeWindowBorderColour     = "rgba(" .. scheme.primary .. "80)",
-    inactiveWindowBorderColour   = "rgba(" .. scheme.onSurfaceVariant .. "0A)",
+    inactiveWindowBorderColour   = "rgba(" .. scheme.onSurfaceVariant .. "66)",
 
     -- Misc
     volumeStep                   = 5,

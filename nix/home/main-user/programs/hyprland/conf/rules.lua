@@ -84,7 +84,6 @@ tagged_rule(float_tag, {
     "blueman-manager",                    -- Bluetooth GUI
     "com.github.GradienceTeam.Gradience", -- GTK themer (deprecated)
     "feh|imv|swappy",                     -- Image viewers
-    "org.quickshell",                     -- Quickshell
 }, "class")
 tagged_rule(float_tag, {
     "File (Operation|Upload)( Progress)?", -- File manager progress (upload, move, copy...)
