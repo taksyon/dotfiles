@@ -38,6 +38,24 @@ final: prev: {
     ];
   });
 
+  # gnustep-base fails under clang 23 (configure's constant-string check, then
+  # a __block ivar). Needed through unar: innoextract unpacks
+  # ish-firmware-yoga9, and enableAllFirmware's facetimehd-calibration.
+  # Backport of nixpkgs#607236 (merged 2026-12-25); drop once the lock has it,
+  # or the patches will fail to apply twice.
+  gnustep-base = prev.gnustep-base.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [
+      (prev.fetchpatch {
+        url = "https://github.com/gnustep/libs-base/commit/bace6f54fd5fb882cb3adc79c87cc82d5c6d9c70.patch";
+        hash = "sha256-+dYOpMulyB2A4O2yILrE0EhrerEmhmN1jY4xwgdxcYo=";
+      })
+      (prev.fetchpatch {
+        url = "https://github.com/gnustep/libs-base/commit/4a61eee44f537e5f83f68d447c29a6e5b6e40fdc.patch";
+        hash = "sha256-f3v4JxHnUnIoyfecXx4B051OKyWXLLpHrUZbP9N4WYI=";
+      })
+    ];
+  });
+
   # Proton VPN: opening it while the tray copy runs shows the window, the
   # hand-over no longer segfaults, and the tray icon survives shell restarts
   proton-vpn = import ./proton-vpn.nix { inherit (prev) proton-vpn; };
