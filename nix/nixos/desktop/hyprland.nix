@@ -27,6 +27,12 @@
   programs.criticality-shell.chargeLimit.enable = true;
   programs.criticality-shell.turbo.enable = true;
   programs.criticality-shell.ddc.enable = true;
+  # other applications' open and save dialogs in the shell's file picker
+  # (shell.json's files.portal; GTK's while the shell is away)
+  programs.criticality-shell.filePortal = {
+    enable = true;
+    package = pkgs.criticality-shell;
+  };
 
   programs.hyprland = {
     enable = true;
