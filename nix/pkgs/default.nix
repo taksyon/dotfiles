@@ -4,6 +4,7 @@
 final: prev: {
   brightnessctl = import ./brightnessctl.nix {
     inherit (prev) brightnessctl writeShellScript symlinkJoin;
+    inherit (final) coreutils util-linux;
   };
 
   sweet-cursors = final.callPackage ./sweet-cursors.nix { };

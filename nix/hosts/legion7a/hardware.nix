@@ -23,10 +23,14 @@
   #   applied by two owners (dri-devel, "drm/amd/display: fix brightness
   #   ownership through power module", 2026-09). Without the curve the
   #   steps are plain linear: the low end may look a little brighter.
+  #   That was not all of it: with the curve off the panel still stopped
+  #   following now and then (2026-12-26). pkgs/brightnessctl.nix notices
+  #   and writes the level again.
   boot.kernelParams = [ "amdgpu.dcdebugmask=0x40410" ];
 
   # Brightness: the NVIDIA driver also registers a backlight (nvidia_0) that
-  # controls nothing here; brightnessctl is wrapped to skip it, see
+  # controls nothing here; brightnessctl is wrapped to skip it (and to
+  # write again when the panel did not follow), see
   # pkgs/brightnessctl.nix.
 
   # The keyboard RGB is an ITE 8258 USB controller (048d:c176, "Legion
