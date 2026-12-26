@@ -534,7 +534,7 @@
         "words": ""
     },
     "sounds": {
-        "enabled": true,
+        "enabled": false,
         "source": "shell",
         "volume": 0.5,
         "speed": 1,
