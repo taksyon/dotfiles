@@ -593,7 +593,7 @@
         "inShell": false,
         "vimKeys": true,
         "preview": true,
-        "portal": false
+        "portal": true
     },
     "editor": {
         "ownProcess": true,
