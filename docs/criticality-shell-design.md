@@ -347,6 +347,16 @@ C++.
 - The role guard and thin `AppWindow`; `Hypr.shellToplevel` across pids;
   the core's supervisor (start on open, hide on close, idle exit,
   restart, rebuild restart).
+- Stage 2 done 2026-12-26 (numbers in the shell's
+  `docs/dev/app-processes.md` and `docs/dev/native.md`): the role guard,
+  the supervisor, keep-alive (`windows.keepAlive`, 60 minutes), and the
+  editor as a process of its own behind `editor.ownProcess`, off until
+  tried on a real desktop. First open 0.41 to 0.46 s against 0.15 to
+  0.25 s in the core, again 0.07 to 0.11 s against 0.12 to 0.36 s; 178 to
+  185 MB PSS of its own against 76 to 104 MB in the core, given back when
+  it ends. QML compiled ahead takes the core's start from 2.06 to 1.23 s
+  (warm, legion7a). So step 4, starting the editor after login, is not
+  needed.
 - Then the editor, then the assistant window, then new apps built this
   way from the start.
 

@@ -127,9 +127,10 @@ again after each config reload. Without the plugin (or with a
 | Key | Default | What it does |
 |---|---|---|
 | `unfocusOnLeave` | `true` | A focused floating window loses keyboard focus, and shows as inactive, when the pointer leaves it for the bare desktop (the wallpaper, or no surface). Coming back over it focuses it again. Only a pointer that was over the window and then left counts: a window focused from the keyboard, the switcher, or by opening while the pointer was out on the desktop keeps focus until the pointer has been in and out, and a pointer that doesn't move never unfocuses. Passing over the bar, the frame or a popout on the way is not leaving, and moving onto another window is Hyprland's own follow-mouse. Never while a button is held, a window is dragged, a menu is open or the window is fullscreen, and not from touch. Needs Hyprland's `input:follow_mouse` at `1` (its default). `false`: focus stays until another window takes it. |
-| `tile` | `true` | The shell's app windows (settings, files, the assistant, the shift log and the rest) take a tile in Hyprland's layout as they open. `false`: they float instead, centred, at the size they ask for or the size you last gave them. Changed, the ones open now are tiled or floated to match. The darkroom always floats. Needs Hyprland's Lua config with the shell's `setup()`; with hyprland.conf, write the window rule for class `org.quickshell` yourself. |
+| `tile` | `true` | The shell's app windows (settings, files, the assistant, the shift log and the rest) take a tile in Hyprland's layout as they open. `false`: they float instead, centred, at the size they ask for or the size you last gave them. Changed, the ones open now are tiled or floated to match. The darkroom and the file picker always float. Needs Hyprland's Lua config with the shell's `setup()`; with hyprland.conf, write the window rule for class `org.quickshell` yourself. |
 | `holdTextOnResize` | `false` | While a heavy window (the editor, the assistant, the shift log, the grapher) is being resized, its text (the grapher's paper) keeps the size it had and is laid out again once, a moment after the size stops changing, instead of on every step the compositor sends; a picture of it as it was fades into the new. With animations off nothing is held. The keys, panels and frame still follow the drag; text grown past the edge is cut until you let go. `false`: the text follows every step. |
-| `vimFields` | `false` | Vim's basic keys in the text fields of the shell's windows and panels (the settings' fields, the shift log's boxes, the assistant's box, search lines): a field starts in insert mode, as it is without them, and Escape goes to normal mode (`h j k l w b e 0 ^ $ gg G`, `i a I A o O`, `x X D C s S`, `d c y` with a motion or doubled, `p P`, `u` and Ctrl+R, `v V`, counts); Escape again does what it did before. The mode shows in the field's corner. The editor and the launcher have their own (`editor.vim`, `launcher.vimKeys`). See [the manual](manual.md#vim-keys-in-text-fields). |
+| `vimFields` | `false` | Vim's basic keys in every text field of the shell's windows and panels (the settings' fields, the shift log's boxes, the assistant's box, search lines) but the passwords: a field starts in insert mode, as it is without them, and Escape goes to normal mode (`h j k l w b e 0 ^ $ gg G`, `i a I A o O`, `x X D C s S`, `d c y` with a motion or doubled, `p P`, `u` and Ctrl+R, `v V`, counts); Escape again does what it did before. The mode shows in the field's corner. The editor has its own (`editor.vim`), and the launcher's (`launcher.vimKeys`) stand in for these while they are on. See [the manual](manual.md#vim-keys-in-text-fields). |
+| `keepAlive` | `60` | How long an app of the shell that runs as a process of its own stays loaded once its window is closed, in minutes, so that it opens again at once: then it ends, and its memory with it. Never while it has unsaved work. `0` ends it as its window closes, `-1` never does. (Today that is the text editor, with `editor.ownProcess` on.) |
 | `shapes.enabled` | `true` | Windows given a shape (a `crit_shape` window rule, `require("criticality").shaped_rule(...)`, or `hl.plugin.shape.set`) have it, as their border and pointer area: [the manual](manual.md#window-shapes). It is for windows that draw themselves in that shape; a window's picture is never cut. `false`: every window is a rectangle again, at once. |
 | `shapes.border` | `true` | A border along a shaped window's outline, `general:border_size` wide in Hyprland's border colours (the frame's line colour with `appearance.windowBorders`), and its shadow while Hyprland's `decoration:shadow:enabled` is on. `false`: no outline (the window has no border at all, since Hyprland's own is hidden for it). |
 | `shapes.passThrough` | `false` | The pointer goes through the empty parts of a shaped window to what is underneath: hover, clicks, scrolling, touch and focus-follows-mouse reach the window or desktop below. Not while a button is held (it stays with the window it was pressed on), nor for where a dragged window is dropped (the shaped window's whole box counts). Sent again after every config reload; until then the empty parts take the pointer as a rectangle's would. With `unfocusOnLeave`, the pointer in an empty part of the focused window's own shape hasn't left it: the window keeps focus until the pointer leaves its box. |
@@ -487,6 +488,7 @@ folders are kept in `$XDG_STATE_HOME/criticality/files.json`, not here.
 | `inShell` | `false` | Open folders in it wherever the shell opens one (drives, the spent fuel pool, the launcher's file search). `false`: `xdg-open`, the desktop's own file manager. |
 | `vimKeys` | `false` | Vim's keys in its panes, beside the usual ones: `j k` down and up, `h` up a folder and `l` into one (or open a file), `gg G` the ends, Ctrl+D/Ctrl+U half pages, `/` to search then `n N` through the matches, `yy` copy, `dd` cut, `p` paste, `yp` copy the path, `v` a range, Space picks a row, `V` all, `r` rename, `a` a new file, `A` a new folder, `D` to the trash, `u` undo (restore in the trash), `.` hidden files, `o` open with, `i` properties, `e` the editor, `t` a terminal, `m` the menu, `?` the list of keys, `q` closes. Typing then no longer starts a search. |
 | `preview` | `true` | The preview at the foot of the places, over the sample deck: the picture under the cursor, or a video's poster frame (made by ffmpeg, kept under `~/.cache/criticality`). Its head folds it; `false` is folded, and reads nothing. |
+| `portal` | `false` | Other applications' open and save dialogs in the shell's file picker, through xdg-desktop-portal. It needs the portal told as well, which the Home Manager and NixOS modules do (`filePortal.enable`): see [the manual](manual.md#other-applications-file-dialogs). With the shell stopped, or this off, they get another portal's. |
 
 <!-- /keys -->
 
@@ -507,6 +509,7 @@ server and formatter tables. The vty follows `terminal.fontSize`,
 | Key | Default | What it does |
 |---|---|---|
 | `enabled` | `true` | `false` leaves it out: no launcher or rack entry, no EDIT key in Fuel handling, and the shortcut and IPC do nothing. |
+| `ownProcess` | `false` | The editor runs as a process of its own, started the first time it is opened: what it does can't hold the bar up, and its memory goes when it ends (`windows.keepAlive`). Read once, as the shell starts: a change waits for the next start. The bench can't hold it then: the EDITOR keys, the bench's shortcut and its IPC call open the window instead. Off while it is new. See [the manual](manual.md#the-editor-in-a-process-of-its-own). |
 | `bench` | `true` | The EDITOR key beside the assistant plate's tabs, which slides the editor out from under it, as tall as the plate and across the rest of the screen ([the bench](manual.md#the-bench)), and the same key in the assistant's window, which lays the editor beside the conversation there. `false` takes both keys away; the shortcut and IPC still bring it out. The bench needs the assistant (`assistant.enabled`): with that off, the shortcut and IPC open the window instead. |
 | `font` | `""` | The code's face, and that of a tab of nvim or Vim. Empty is the panel font (`appearance.font`) when its letters are all one width, as the default's are, else the system's monospace: a sans panel font leaves the code in columns, as the terminal does. |
 | `fontSize` | `13` | The code's size in px, before `appearance.fontScale`. |
@@ -587,6 +590,20 @@ followed whenever they are enabled. The marks are rules of thumb, explained in t
 | `firewall.window` | `60` | Seconds the burst has to come in. |
 | `firewall.hold` | `30` | Minutes a burst stays on the board, and before the same source rings again after ACK. |
 | `firewall.ignorePorts` | `[67, 68, 137, 138, 139, 1900, 5353, 5355]` | Ports never listed or counted: the LAN's DHCP, NetBIOS, SSDP, mDNS and LLMNR chatter. Multicast and broadcast addresses are always ignored. |
+
+<!-- /keys -->
+
+## sysmon
+
+The parameter display: the system monitor's window (the apparatus rack's
+SYSTEM key, `:system`, `crit-shell ipc call sysmon toggle`), described in
+the [manual](manual.md#parameter-display-the-system-monitor).
+
+<!-- keys sysmon -->
+| Key | Default | What it does |
+|---|---|---|
+| `interval` | `1000` | Milliseconds between reads of the tab on show (250 to 60000). The other tabs are read every ten seconds meanwhile, for their charts; nothing is read while the window is shut, out of sight or paused. The window's RATE key steps it through 500, 1000, 2000 and 5000. |
+| `span` | `120` | Seconds the charts go back (10 to 3600). The window's SPAN key steps it through 1, 2, 5, 15 and 30 minutes. |
 
 <!-- /keys -->
 

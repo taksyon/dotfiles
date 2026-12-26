@@ -35,7 +35,8 @@
         },
         "tile": true,
         "holdTextOnResize": false,
-        "vimFields": false
+        "vimFields": false,
+        "keepAlive": 60
     },
     "scroll": {
         "speed": 1,
@@ -206,6 +207,10 @@
         "vpn": {
             "alarm": true
         }
+    },
+    "sysmon": {
+        "interval": 1000,
+        "span": 120
     },
     "netmon": {
         "watch": false,
@@ -518,9 +523,11 @@
     "files": {
         "inShell": false,
         "vimKeys": true,
-        "preview": true
+        "preview": true,
+        "portal": false
     },
     "editor": {
+        "ownProcess": false,
         "hidden": true,
         "formatOnSave": true,
         "vim": true,
