@@ -56,6 +56,18 @@ final: prev: {
     ];
   });
 
+  # image-roll (2.1.0, unmaintained since 2022) vendors ashpd 0.3.2, whose
+  # untyped call_method calls in dynamic_launcher.rs stopped compiling with
+  # rust 1.100 (never-type fallback). Give the two the () they return.
+  image-roll = prev.image-roll.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      f="$cargoDepsCopy/source-registry-0/ashpd-0.3.2/src/desktop/dynamic_launcher.rs"
+      sed -i -e 's/call_method($/call_method::<(), _>(/' \
+        -e 's/call_method(self.inner(), "Uninstall"/call_method::<(), _>(self.inner(), "Uninstall"/' "$f"
+      [ "$(grep -c 'call_method::<(), _>(' "$f")" = 2 ] || { echo "image-roll: ashpd patch no longer applies" >&2; exit 1; }
+    '';
+  });
+
   # Proton VPN: opening it while the tray copy runs shows the window, the
   # hand-over no longer segfaults, and the tray icon survives shell restarts
   proton-vpn = import ./proton-vpn.nix { inherit (prev) proton-vpn; };
