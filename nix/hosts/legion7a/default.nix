@@ -8,6 +8,7 @@
     ./hardware-configuration.nix
     ./hardware.nix
     ./audio.nix
+    ./wifi.nix
     ../../nixos/hardware/face.nix
     ../../nixos/apps/star-citizen.nix
     ../../nixos/services/claude-sync.nix
