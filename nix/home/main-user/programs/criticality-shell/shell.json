@@ -545,7 +545,7 @@
         "muted": [
             "tray-in"
         ],
-        "horn": 6,
+        "horn": 5,
         "geiger": true,
         "directory": "~/.dotfiles/assets/sounds/criticality",
         "awake": "always",
