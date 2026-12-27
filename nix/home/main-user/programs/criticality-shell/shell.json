@@ -441,7 +441,7 @@
             "number": "",
             "table": ""
         },
-        "focus": false,
+        "focus": true,
         "outsideSessions": 40,
         "fileLinks": true
     },
