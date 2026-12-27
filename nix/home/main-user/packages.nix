@@ -56,6 +56,7 @@
     # clang
     llvmPackages_23.clang-tools
     claude-code
+    codex
     cmake
 
     deno
