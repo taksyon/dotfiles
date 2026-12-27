@@ -6,10 +6,23 @@ host in `nix/hosts/` (legion7a, vengeance, yoga9i).
 
 ## Commits
 
-Commit directly on `main` and push to origin; don't create a branch first.
-Single-user repo with linear history: nothing reviews branches, and NixOS
-builds from the working tree with its own rollback, so a branch only adds a
-merge step.
+The user can click rebuild at any moment, and a rebuild reads the files as
+they stand in this checkout and the submodule's. So nothing a rebuild reads
+is edited in either: every change is made on a new branch in a folder of its
+own, and `main` is fast-forwarded to it once it is finished and checked (the
+user's rule, 2026-12-27). A branch switched to in the same checkout does not
+do: the rebuild would read it.
+
+- criticality-shell: a git worktree, see below.
+- This repo: a scratch clone, since git-crypt can't check out a worktree:
+  `git clone -b main ~/.dotfiles ~/Dev/dotfiles-<branch>`, then
+  `git switch -c <branch>` there (and `git submodule update --init` if it is
+  to be evaluated or built there). Finished:
+  `git -C ~/.dotfiles pull --ff-only ~/Dev/dotfiles-<branch> <branch>`, push,
+  delete the clone. Its encrypted files stay encrypted: don't edit those there.
+- Straight on `main` here: what a rebuild doesn't build from (this file,
+  `claude/memory`, notes), the submodule pointer, and `shell.json: settings`.
+- History stays linear.
 
 - Commit and push a change once it is finished and checked (it evaluates
   or builds, or its checks pass), without asking and without ending a reply
@@ -22,16 +35,15 @@ merge step.
   `shell.json` is the one exception: the user's settings edits go in
   unasked, always as their own `shell.json: settings` commit.
 - Still ask first before anything hard to undo: a force push, rewriting
-  history, deleting files that are not yours, and merging a branch into
-  criticality-shell's `main`.
+  history, and deleting files that are not yours. Merging a finished,
+  checked branch into criticality-shell's `main` needs no asking.
 - criticality-shell changes go in with the pointer bump here, and whatever
   dotfiles changes go with them, once they build and check out.
-- Outside criticality-shell: if a change deserves a branch (large or
-  experimental, e.g. a kernel/driver swap, a big Hyprland rework, something
-  to trial on one host first), say so and recommend one before starting,
-  rather than silently branching or silently using main.
+- Outside criticality-shell: if a change is one to trial (a kernel/driver
+  swap, a big Hyprland rework, something to try on one host first), say so
+  before starting, and leave its branch unmerged until the user has tried it.
 
-### criticality-shell: main for quick edits, branches for long ones
+### criticality-shell: always a branch in a worktree
 
 What a rebuild installs depends on the dotfiles tree: if any tracked file
 here has uncommitted changes, Nix copies the working tree, the submodule
@@ -41,11 +53,8 @@ counts as clean and Nix takes the shell at the commit the dotfiles' HEAD
 records. The user rebuilds whenever they like, so that checkout stays on
 `main` and stays buildable at every moment.
 
-- Quick edits (a few files, made, checked and committed in one go) go
-  straight on `main` in the submodule checkout.
-- Anything that leaves the tree mid-change for longer (a workflow, several
-  agents, a feature built in layers, anything experimental) goes on its own
-  branch in a worktree at `~/Dev/criticality-shell-<branch>`, made with
+- Every edit, however small, goes on its own branch in a worktree at
+  `~/Dev/criticality-shell-<branch>`, made with
   `git -C nix/pkgs/criticality-shell worktree add ~/Dev/criticality-shell-<branch> -b <branch>`.
   Point every agent at that worktree, never at the submodule checkout.
   Commit and push the branch as it goes.
