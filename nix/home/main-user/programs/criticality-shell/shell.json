@@ -63,7 +63,7 @@
     },
     "bar": {
         "persistent": true,
-        "width": 100,
+        "width": 89,
         "side": "top",
         "height": 60,
         "sideSizes": {
