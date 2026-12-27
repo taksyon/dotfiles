@@ -39,11 +39,13 @@
   # Hardware, audio and system administration tools live in nixos/system/packages.nix.
   home.packages = with pkgs; [
     app2unit
+    assimp
     audacity
 
     bat
     bat-extras.core
     betterdiscordctl
+    blender
     # brave
     (brave.override {
       commandLineArgs = "--force-device-scale-factor=1.25";
@@ -75,6 +77,7 @@
     gdb
     # gh: installed via programs.gh in git.nix
     git-crypt
+    gltfpack
     gnumake
     go
     gopls
@@ -82,6 +85,7 @@
     heroic
     hyprls
 
+    image-magick
     image-roll
     inkscape # vector gfx editor
 
