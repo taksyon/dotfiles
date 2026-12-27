@@ -610,9 +610,11 @@
         "formatOnSave": true,
         "vim": true,
         "engine": "builtin",
-        "treeSingleClick": false,
+        "treeSingleClick": true,
         "font": "Hack Nerd Font Mono",
-        "fontSize": 14
+        "fontSize": 13,
+        "lineNumbers": true,
+        "openText": true
     },
     "shiftlog": {
         "groups": [],

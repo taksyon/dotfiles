@@ -108,6 +108,7 @@
     marksman # markdown language server
     meshoptimizer
     meson
+    moonlight-qt
     mpv
 
     neocmakelsp # CMake language server (cmake-language-server does not build in nixpkgs)
