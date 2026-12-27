@@ -77,7 +77,6 @@
     gdb
     # gh: installed via programs.gh in git.nix
     git-crypt
-    gltfpack
     gnumake
     go
     gopls
@@ -102,6 +101,7 @@
     lutris
 
     mangohud
+    meshoptimizer
     meson
     mpv
 
