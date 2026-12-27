@@ -97,5 +97,7 @@
   environment.systemPackages = with pkgs; [
     hyprmon # for configuring external monitors
     nvtop # GPU monitor for both AMD and NVIDIA
+    # local LLMs on the RTX 5070; CUDA is unfree, so it is built here, not cached
+    (llama-cpp.override { cudaSupport = true; })
   ];
 }

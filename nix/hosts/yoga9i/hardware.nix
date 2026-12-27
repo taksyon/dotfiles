@@ -35,4 +35,9 @@
   hardware.cpu.intel.updateMicrocode = true;
 
   programs.iio-hyprland.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    # local LLMs on the Intel iGPU, through Vulkan
+    (llama-cpp.override { vulkanSupport = true; })
+  ];
 }
