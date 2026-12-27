@@ -84,7 +84,7 @@
     heroic
     hyprls
 
-    image-magick
+    imagemagick
     image-roll
     inkscape # vector gfx editor
 
