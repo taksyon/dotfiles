@@ -38,6 +38,6 @@
 
   environment.systemPackages = with pkgs; [
     # local LLMs on the Intel iGPU, through Vulkan
-    (llama-cpp.override { vulkanSupport = true; })
+    llama-cpp-vulkan # patched in pkgs/default.nix
   ];
 }

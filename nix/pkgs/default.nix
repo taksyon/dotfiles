@@ -57,6 +57,28 @@ final: prev: {
     ];
   });
 
+  # llama.cpp 1.2.0's Vulkan backend builds its own shaderc and downloads the
+  # sources, which the sandbox blocks. Hand it nixpkgs' copies instead.
+  # Backport of nixpkgs#605331 (merged 2026-12-27); drop once the lock has it.
+  llama-cpp-vulkan = prev.llama-cpp-vulkan.overrideAttrs (
+    old:
+    let
+      shadercSources = final.runCommand "llama-cpp-shaderc-sources" { } ''
+        cp -r --no-preserve=mode ${final.shaderc.src} $out
+        ln -s ${final.glslang.src} $out/third_party/glslang
+        ln -s ${final.spirv-tools.src} $out/third_party/spirv-tools
+        ln -s ${final.spirv-headers.src} $out/third_party/spirv-headers
+      '';
+    in
+    {
+      # shaderc generates sources at build time
+      nativeBuildInputs = old.nativeBuildInputs ++ [ final.python3 ];
+      cmakeFlags = old.cmakeFlags ++ [
+        (final.lib.cmakeFeature "GGML_VULKAN_SHADERC_SOURCE_DIR" shadercSources.outPath)
+      ];
+    }
+  );
+
   # image-roll (2.1.0, unmaintained since 2022) vendors ashpd 0.3.2, whose
   # untyped call_method calls in dynamic_launcher.rs stopped compiling with
   # rust 1.100 (never-type fallback). Give the two the () they return.
