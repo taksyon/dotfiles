@@ -11,6 +11,7 @@
     ../../nixos/roles/desktop.nix
     ./hardware-configuration.nix
     ./hardware.nix
+    ./sunshine.nix
   ];
 
   nix.settings = {
