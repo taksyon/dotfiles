@@ -61,10 +61,12 @@
     claude-code
     codex
     cmake
+    csharp-ls # C# language server; runs with the dotnet on PATH, which must be 11
 
     deno
     direnv # for vscode extension
     discord
+    dotnet-sdk_11
 
     eclipses.eclipse-java
 
