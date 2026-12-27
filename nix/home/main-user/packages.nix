@@ -42,6 +42,7 @@
     assimp
     audacity
 
+    bash-language-server
     bat
     bat-extras.core
     betterdiscordctl
@@ -89,6 +90,7 @@
     inkscape # vector gfx editor
 
     jdk25
+    jdt-language-server # jdtls
     jq
 
     kdePackages.kdenlive # video editor
@@ -101,10 +103,12 @@
     lutris
 
     mangohud
+    marksman # markdown language server
     meshoptimizer
     meson
     mpv
 
+    neocmakelsp # CMake language server (cmake-language-server does not build in nixpkgs)
     nil # nix language server for vscode
     ninja
     nixfmt
@@ -127,6 +131,7 @@
     python3Packages.pip
     python3Packages.pydocstyle
     python3Packages.pylint
+    python3Packages.python-lsp-server # pylsp
     python3Packages.virtualenv
 
     qbittorrent
@@ -144,6 +149,7 @@
     # steam: installed via programs.steam in nixos/apps/gaming.nix
     swayimg
 
+    taplo # TOML language server
     tealdeer # Rust impl of tldr package
     telegram-desktop
     thunderbird
@@ -159,6 +165,7 @@
     xclip
     xournalpp
 
+    yaml-language-server
     yarn
     yazi
 
