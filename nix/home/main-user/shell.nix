@@ -78,10 +78,13 @@
       la = "ls -la";
       windows = "sudo strings /sys/firmware/acpi/tables/MSDM";
 
-      # local LLM server at http://localhost:8080
+      # local LLM server at http://localhost:8080. yoga9i has 30 GB of memory
+      # in all and the 35B's files are 33 GB, so it gets the 9B
       qwen =
-        "llama-server -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M -ngl 99 "
-        + (if osConfig.networking.hostName == "yoga9i" then "-c 8192" else "--n-cpu-moe 32 -c 16384");
+        if osConfig.networking.hostName == "yoga9i" then
+          "llama-server -hf unsloth/Qwen3.5-9B-GGUF:Q4_K_M -ngl 99 -c 32768"
+        else
+          "llama-server -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M -ngl 99 --n-cpu-moe 32 -c 16384";
       #━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     }
     # editing the dotfiles: the owner's, whose checkout it is
