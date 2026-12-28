@@ -8,3 +8,4 @@ build/
 
 # lid log of a laptop: when it was opened and shut
 /lid_debounce.txt
+__pycache__/
