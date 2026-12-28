@@ -72,11 +72,13 @@
     };
   };
 
-  # The touchpad doesn't wake the laptop: shut, the lid seems to set it off,
-  # and the laptop woke about 4 s after each sleep, for lid-debounce to put it
-  # back 10 s later, over and over. The lid, the keys and the power button
-  # still wake it. (Any action but remove: the attribute is there once the
-  # driver is, at "bind", and a rebuild's "change" sets it without a reboot.)
+  # The touchpad doesn't wake the laptop: with the lid shut it did (the log
+  # of lid-debounce names its IRQ each time), about 4 s after each sleep, for
+  # lid-debounce to put it back 10 s later, over and over. The lid, the keys
+  # and the power button still wake it. (Any action but remove: the attribute
+  # is there once the driver is, at "bind".) A rebuild only restarts udev, so
+  # a change here counts from the next boot, or at once with
+  # `sudo udevadm trigger -c change --sysname-match=i2c-SYNA2BA6:00`.
   services.udev.extraRules = ''
     ACTION!="remove", SUBSYSTEM=="i2c", KERNEL=="i2c-SYNA2BA6:00", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
   '';
