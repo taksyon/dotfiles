@@ -237,8 +237,11 @@
         }
     },
     "sysmon": {
-        "interval": 1000,
+        "interval": 500,
         "span": 120
+    },
+    "maps": {
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
     },
     "netmon": {
         "watch": false,
