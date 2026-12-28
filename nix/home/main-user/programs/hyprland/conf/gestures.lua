@@ -7,6 +7,7 @@
 
 local vars = require("conf.vars")
 local fn = require("conf.lib")
+local crit = require("criticality")
 
 ---------------------------------------------------------------------------
 -- Helpers
@@ -98,9 +99,13 @@ hl.gesture({ fingers = 3, direction = "up", action = toggle_special })
 -- The click itself still goes where it was going (non_consuming). Not on
 -- the screen's reserved edges, which are the shell's bar and frame, and
 -- not over any window of the special workspace, floating ones included.
+-- Nor with one of the shell's panels out: a click on the rack or the
+-- launcher would put the workspace away from under the window it opens.
+-- (A shell from before 2026-12-28 has no panel_out.)
 local function special_click_out()
     local special = hl.get_active_special_workspace()
     if not special then return end
+    if crit.panel_out and crit.panel_out() then return end
     local mon = hl.get_monitor_at_cursor()
     local pos = hl.get_cursor_pos()
     if not mon or not pos then return end
