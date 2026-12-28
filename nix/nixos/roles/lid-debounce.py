@@ -19,7 +19,7 @@ each close and open.
 Like logind, it does nothing while docked (an external display or dock)
 or while a program holds a handle-lid-switch block inhibitor, and if the
 machine wakes with the lid still closed it sleeps again after
-LID_HOLDOFF seconds.
+LID_HOLDOFF seconds. What woke it is logged (the kernel's wakeup IRQ).
 
     LID_ACTION    systemctl verb (default suspend-then-hibernate)
     LID_DEBOUNCE  seconds the lid must stay closed (default 1.5)
@@ -107,6 +107,28 @@ def at_angle(angle):
     return "" if angle is None else f" (hinge at {angle}°)"
 
 
+def read(path):
+    try:
+        with open(path) as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def sleeps():
+    """How many times the machine has slept since it started."""
+    return read("/sys/power/suspend_stats/success")
+
+
+def woken_by():
+    """What ended the last sleep: the IRQ and the device it is for."""
+    irq = read("/sys/power/pm_wakeup_irq")
+    if not irq:
+        return "nothing the kernel names"
+    names = read(f"/sys/kernel/irq/{irq}/actions")
+    return f"IRQ {irq}" + (f" ({names})" if names else "")
+
+
 def login1(*args):
     cmd = ["busctl", "--json=short", *args[:1], "org.freedesktop.login1",
            "/org/freedesktop/login1", "org.freedesktop.login1.Manager", *args[1:]]
@@ -142,9 +164,15 @@ def main():
     closed_at = None
     # when an open hinge first put this sleep off
     doubted_at = None
+    # the sleeps counted before this last asked for one; None: none to tell of
+    slept = None
     while True:
         timeout = None if deadline is None else max(0.0, deadline - time.monotonic())
         ready, _, _ = select.select([fd], [], [], timeout)
+        # (systemctl returns before the machine sleeps: seen here, after)
+        if slept is not None and sleeps() != slept:
+            log(f"woken by {woken_by()}")
+            slept = None
         if ready:
             data = os.read(fd, EVENT.size * 64)
             for i in range(0, len(data) - EVENT.size + 1, EVENT.size):
@@ -184,6 +212,7 @@ def main():
             log(f"lid stayed closed: would run systemctl {ACTION}" + at_angle(angle))
         else:
             log(f"lid stayed closed: systemctl {ACTION}" + at_angle(angle))
+            slept = sleeps()
             subprocess.run(["systemctl", ACTION])
         doubted_at = None
         # still closed once awake again (woken by a key, a timer...): again
