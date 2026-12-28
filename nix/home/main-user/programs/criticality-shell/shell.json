@@ -407,6 +407,23 @@
     },
     "assistant": {
         "enabled": true,
+        "engine": "claude",
+        "codeEngine": "claude",
+        "codexCommand": "codex",
+        "codexModel": "",
+        "codexCodeModel": "",
+        "localUrl": "http://127.0.0.1:8080",
+        "localModel": "",
+        "localCodeModel": "",
+        "localKeyFile": "",
+        "localTools": [
+            "Bash",
+            "Read",
+            "Edit",
+            "Write",
+            "Glob",
+            "Grep"
+        ],
         "handle": true,
         "width": 540,
         "margin": 24,
