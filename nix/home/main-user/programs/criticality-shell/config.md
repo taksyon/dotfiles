@@ -129,7 +129,7 @@ again after each config reload. Without the plugin (or with a
 |---|---|---|
 | `unfocusOnLeave` | `true` | A focused floating window loses keyboard focus, and shows as inactive, when the pointer leaves it for the bare desktop (the wallpaper, or no surface). Coming back over it focuses it again. Only a pointer that was over the window and then left counts: a window focused from the keyboard, the switcher, or by opening while the pointer was out on the desktop keeps focus until the pointer has been in and out, and a pointer that doesn't move never unfocuses. Passing over the bar, the frame or a popout on the way is not leaving, and moving onto another window is Hyprland's own follow-mouse. Never while a button is held, a window is dragged, a menu is open or the window is fullscreen, and not from touch. Needs Hyprland's `input:follow_mouse` at `1` (its default). `false`: focus stays until another window takes it. |
 | `comeBack` | `true` | The shell's app windows that are open when the shell restarts (its restart key, a rebuild, a crash) are open again once it is back: where they were, tiled or floating as they were, showing what they showed. Not after a new login, and not one you closed. `false`: only the assistant's comes back. |
-| `tile` | `true` | The shell's app windows (settings, files, the assistant, the shift log and the rest) take a tile in Hyprland's layout as they open. `false`: they float instead, centred, at the size they ask for or the size you last gave them. Changed, the ones open now are tiled or floated to match. The darkroom and the file picker always float. Needs Hyprland's Lua config with the shell's `setup()`; with hyprland.conf, write the window rule for class `org.quickshell` yourself. |
+| `tile` | `true` | The shell's app windows (files, the editor, the assistant, the shift log and the rest) take a tile in Hyprland's layout as they open. `false`: they float instead, centred, at the size they ask for or the size you last gave them. Changed, the ones open now are tiled or floated to match. The darkroom, the file picker and the settings always float. Needs Hyprland's Lua config with the shell's `setup()`; with hyprland.conf, write the window rule for class `org.quickshell` yourself. |
 | `standIns` | `true` | When the shell restarts (its key, `crit-shell-restart`, a rebuild), a stand-in with its picture holds the place of each app window that was open until the new shell has opened it again, so nothing beside it moves. `false`: the windows beside them grow into the gap and shrink back. Needs Hyprland's Lua config. |
 | `holdTextOnResize` | `false` | While a heavy window (the editor, the assistant, the shift log, the grapher) is being resized, its text (the grapher's paper) keeps the size it had and is laid out again once, a moment after the size stops changing, instead of on every step the compositor sends; a picture of it as it was fades into the new. With animations off nothing is held. The keys, panels and frame still follow the drag; text grown past the edge is cut until you let go. `false`: the text follows every step. |
 | `vimFields` | `false` | Vim's basic keys in every text field of the shell's windows and panels (the settings' fields, the shift log's boxes, the assistant's box, search lines) but the passwords: a field starts in insert mode, as it is without them, and Escape goes to normal mode (`h j k l w b e 0 ^ $ gg G`, `i a I A o O`, `x X D C s S`, `d c y` with a motion or doubled, `p P`, `u` and Ctrl+R, `v V`, counts); Escape again does what it did before. The mode shows in the field's corner. The editor has its own (`editor.vim`), and the launcher's (`launcher.vimKeys`) stand in for these while they are on. See [the manual](manual.md#vim-keys-in-text-fields). |
@@ -138,8 +138,8 @@ again after each config reload. Without the plugin (or with a
 | `shapes.border` | `true` | A border along a shaped window's outline, `general:border_size` wide in Hyprland's border colours (the frame's line colour with `appearance.windowBorders`), and its shadow while Hyprland's `decoration:shadow:enabled` is on. `false`: no outline (the window has no border at all, since Hyprland's own is hidden for it). |
 | `shapes.passThrough` | `false` | The pointer goes through the empty parts of a shaped window to what is underneath: hover, clicks, scrolling, touch and focus-follows-mouse reach the window or desktop below. Not while a button is held (it stays with the window it was pressed on), nor for where a dragged window is dropped (the shaped window's whole box counts). Sent again after every config reload; until then the empty parts take the pointer as a rectangle's would. With `unfocusOnLeave`, the pointer in an empty part of the focused window's own shape hasn't left it: the window keeps focus until the pointer leaves its box. |
 | `shapes.darkroom` | `true` | The screenshot preview is the shape of its plate and trays (its input and visible regions follow them as they slide): with `passThrough`, the clear room round them doesn't take the pointer, and blur stays behind the plates. `false`: the whole window is its box again, and nothing is blurred behind it. |
-| `shapes.darkroomBorder` | `false` | The darkroom's plates and trays get the outline too: the border and shadow along their exact edges (the plate's cut corners, the trays' gussets, cut ends and notches), following the trays as they slide. With `darkroom` and `border`. `false`: the plates keep only their own lines. |
-| `shapes.plates` | `true` | The shell's windows drawn as one cut-corner plate (the archive, the checksum, converter, QR code, regex, scratch pad and trimmers) are that plate's shape: see-through round it, with the border, shadow and pointer area along its cut corners. `false`: they are drawn on their rectangle, as without the plugin. |
+| `shapes.darkroomBorder` | `false` | The darkroom's plates and trays get the outline too: the border and shadow along their exact edges (the plate's cut corners, the trays' gussets, cut ends and notches), following the trays as they slide. With `darkroom` and `border`. `false`: the plates keep only their own lines. The settings window's tablet and its panels go by it too. |
+| `shapes.plates` | `true` | The shell's windows drawn as one cut-corner plate (the archive, the checksum, converter, QR code, regex, scratch pad and trimmers), and the settings' tablet, are that shape: see-through round it, with the border, shadow and pointer area along its cut corners. `false`: they are drawn on their rectangle, as without the plugin. |
 | `shapes.tiled` | `true` | Shaped windows keep their shape in a tile too (hyprshapes' `on_tiled`), as the shell's own windows take a tile while `windows.tile` is on; your own `shaped_rule` windows as well, since it is one option for all. `false`: a tiled window is a rectangle, and only floating ones are shaped. |
 
 <!-- /keys -->
@@ -508,7 +508,7 @@ PROCEDURES, the shell's text editor: a file tree, tabs, a vty along the
 bottom, syntax colours, language servers and formatters (`:edit` in the
 launcher, `criticality:editor`, or `crit-shell ipc call editor toggle |
 open <path> | openAt <path> <line> | close | unsaved`), or on the bench
-out of the assistant plate (its EDITOR key, `criticality:editorBench`, or
+out of the assistant plate (the key left of its tabs, `criticality:editorBench`, or
 `crit-shell ipc call editor bench <path>`, `""` to bring it out or put it
 back). IPC paths start from `/` or `~`. See the
 [manual](manual.md#procedures-text-editor) for its keys and the built-in
@@ -519,8 +519,8 @@ server and formatter tables. The vty follows `terminal.fontSize`,
 | Key | Default | What it does |
 |---|---|---|
 | `enabled` | `true` | `false` leaves it out: no launcher or rack entry, no EDIT key in Fuel handling, and the shortcut and IPC do nothing. |
-| `ownProcess` | `false` | The editor runs as a process of its own, started the first time it is opened: what it does can't hold the bar up, and its memory goes when it ends (`windows.keepAlive`). Read once, as the shell starts: a change waits for the next start. The bench can't hold it then: the EDITOR keys, the bench's shortcut and its IPC call open the window instead. Off while it is new. See [the manual](manual.md#the-editor-in-a-process-of-its-own). |
-| `bench` | `true` | The EDITOR key beside the assistant plate's tabs, which slides the editor out from under it, as tall as the plate and across the rest of the screen ([the bench](manual.md#the-bench)), and the same key in the assistant's window, which lays the editor beside the conversation there. `false` takes both keys away; the shortcut and IPC still bring it out. The bench needs the assistant (`assistant.enabled`): with that off, the shortcut and IPC open the window instead. |
+| `ownProcess` | `false` | The editor runs as a process of its own, started the first time it is opened: what it does can't hold the bar up, and its memory goes when it ends (`windows.keepAlive`). Read once, as the shell starts: a change waits for the next start. The bench can't hold it then: the editor's keys, the bench's shortcut and its IPC call open the window instead. Off while it is new. See [the manual](manual.md#the-editor-in-a-process-of-its-own). |
+| `bench` | `true` | The editor's key left of the assistant plate's tabs, which slides the editor out from under it, a little lower than the plate and part of the way across the screen ([the bench](manual.md#the-bench)), and the same key in the assistant's window, which lays the editor beside the conversation there. `false` takes both keys away; the shortcut and IPC still bring it out. The bench needs the assistant (`assistant.enabled`): with that off, the shortcut and IPC open the window instead. |
 | `font` | `""` | The code's face, and that of a tab of nvim or Vim. Empty is the panel font (`appearance.font`) when its letters are all one width, as the default's are, else the system's monospace: a sans panel font leaves the code in columns, as the terminal does. |
 | `fontSize` | `13` | The code's size in px, before `appearance.fontScale`. |
 | `tabWidth` | `4` | Columns to a tab stop and to an indent (1 to 16). |
@@ -574,7 +574,7 @@ only ciphertext.
 ## netmon
 
 The effluent monitor: the network monitor's window (the apparatus rack's
-EFFLUENT key, `crit-shell ipc call netmon toggle`) and its marks on
+NETMON key, `crit-shell ipc call netmon toggle`) and its marks on
 traffic that looks suspicious. No socket is read while the window is
 shut, unless `watch` is on; the perimeter feeds (`ids`, `firewall`) are
 followed whenever they are enabled. The marks are rules of thumb, explained in the
@@ -883,8 +883,8 @@ A keypad out of the right frame that works sums out with `bc -l`
 Claude on a tall plate out of the right frame, through the Claude Code CLI
 and the account it is signed in to (`criticality:assistant`, or
 `crit-shell ipc call assistant toggle`). CLAUDE only talks; the CLAUDE
-CODE tabs (up to five) read files and run commands, and ask first. The EDITOR key
-beside the tabs slides the text editor out beside it (`editor.bench`).
+CODE tabs (up to five) read files and run commands, and ask first. The key left
+of the tabs slides the text editor out beside it (`editor.bench`).
 The same assistant also stands in a window of its own
 (`criticality:assistantWindow`, `:assistant` in the launcher, or
 `crit-shell ipc call assistant-window toggle`); the keys below are for
@@ -895,7 +895,7 @@ both. See the [manual](manual.md#assistant).
 |---|---|---|
 | `enabled` | `true` | `false` leaves it out: no slot, and the shortcut and IPC do nothing. |
 | `handle` | `true` | A lit slot in the right frame, between the event log's and the gauges, that opens and closes it. It glows while a reply is coming and flashes red while leave is asked. |
-| `width` | `520` | How wide the plate's contents are, in px before the shell's own scaling. Never more than half the screen. The conversation's margins (`margin`) come out of it. The editor's bench takes the room left beside it. |
+| `width` | `520` | How wide the plate's contents are, in px before the shell's own scaling. Never more than half the screen. The conversation's margins (`margin`) come out of it. The editor's bench takes its share of the room left beside it. |
 | `margin` | `24` | The room left either side of the conversation, in px before the shell's own scaling, so that it reads as a column of text with margins and not from edge to edge. |
 | `measure` | `760` | The widest the conversation's column of text goes, in px before the shell's own scaling: in a wider plate or window it stays this wide, in the middle. `0` is as wide as there is room. |
 | `command` | `"claude"` | The Claude Code CLI: a name on `PATH`, or a path. |
@@ -1025,7 +1025,7 @@ below say, as long as `enabled` is on. Scripts can raise their own with
 | Key | Default | What it does |
 |---|---|---|
 | `enabled` | `true` | Show toasts. `false` turns them all off, the battery warnings' included. |
-| `timeout` | `5000` | How long a toast stays, in ms. Alarms (the `error` level) stay twice as long. |
+| `timeout` | `5000` | How long a toast stays, in ms. Alarms (the `error` level) stay twice as long, and the annunciator's six times, while there is an ACK key on them to press. |
 | `charger` | `true` | A toast when the charger is plugged in or pulled, with the charge. Only on machines with a battery. |
 | `audioDevice` | `true` | A toast when the default output or input device changes, naming the new one. |
 | `silence` | `true` | A toast when notification popups are silenced or turned back on. |
@@ -1126,7 +1126,7 @@ are for.
 | `horn` | `6` | Seconds the horn sounds for an alarm nobody acknowledges. `0` is no horn, `-1` until it is acknowledged. Warnings only chime, once. |
 | `geiger` | `true` | The radiation monitor clicks at each count while the core monitor is open. |
 | `directory` | `""` | A directory of your own `.wav` files (16-bit or float, any rate). One named like a bundled sound, e.g. `drop.wav`, plays instead of it. `~` works. Read when the shell starts. |
-| `own` | `{}` | A sound file of your own for one sound, by the sound's name: `{ "toast-alarm": "~/Music/klaxon.ogg" }`. Any format ffmpeg reads; the first 30 seconds are made into a WAV under `$XDG_STATE_HOME/criticality/sounds-own`, again when the file changes. It wins over `directory` and the bundled sound. A name alone is one of the shell's own files: `{ "bell": "alarm.wav" }`. Set from Settings, Sounds, Your sounds. |
+| `own` | `{}` | A sound file of your own for one sound, by the sound's name: `{ "toast-error": "~/Music/klaxon.ogg" }`. Any format ffmpeg reads; the first 30 seconds are made into a WAV under `$XDG_STATE_HOME/criticality/sounds-own`, again when the file changes. It wins over `directory` and the bundled sound. A name alone is one of the shell's own files: `{ "bell": "alarm.wav" }`. Set from Settings, Sounds, Your sounds. |
 | `awake` | `"never"` | When the output is held awake between sounds. An output that has gone to sleep takes a moment to wake, and a click that arrives that late is dropped: usually the first drawer after a quiet spell. `"never"`: the stream is paused two seconds after the last sound (pointing at the bar still wakes it ahead of time). `"mains"`: held awake while plugged in. `"always"`: on battery too. Not while the session is locked or the screens are off. Held awake, the sound card can't power down, which costs a little battery. |
 
 <!-- /keys -->
@@ -1164,7 +1164,7 @@ the gear in the control panel).
 <!-- keys settings -->
 | Key | Default | What it does |
 |---|---|---|
-| `size` | `0.25` | The share of the screen's area the window opens at, 0.1 to 0.9, in the screen's shape: `0.25` is half its width and half its height. It's a window, so you can resize it from there. |
+| `size` | `0.25` | The share of the screen's area the window's plate opens at, 0.1 to 0.9, in the screen's shape: `0.25` is half its width and half its height. Its two trays have their room beside it. The other app windows open at this share whole. They are windows, so you can resize them from there. |
 
 <!-- /keys -->
 
@@ -1207,7 +1207,7 @@ behaves.
 |---|---|---|
 | `enabled` | `true` | `false` checks nothing, leaves the board dark and hides the bar's alarm lamp. |
 | `interval` | `60` | Seconds between checks of the slow alarms (failed units, the journal, filesystems, the restart check). At least 10. Drive health is read every thirtieth check. |
-| `toast` | `true` | Raise a toast when an alarm trips. |
+| `toast` | `true` | Raise a toast when an alarm trips, with an ACK key for that alarm. |
 | `disabled` | `[]` | Windows to leave out of service, by key. See the table after this one. |
 | `diskPercent` | `90` | A filesystem at or over this percentage full trips `volume`. |
 | `memoryPercent` | `92` | Memory at or over this percentage in use trips `pressure`. |
