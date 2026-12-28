@@ -546,9 +546,7 @@
         "volume": 0.5,
         "speed": 1,
         "followAnimation": false,
-        "muted": [
-            "tray-in"
-        ],
+        "muted": [],
         "horn": 5,
         "geiger": true,
         "directory": "~/.dotfiles/assets/sounds/criticality",
