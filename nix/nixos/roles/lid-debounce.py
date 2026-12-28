@@ -115,6 +115,11 @@ def read(path):
         return ""
 
 
+def now_asleep_too():
+    """Seconds, those asleep counted: how long the lid was shut."""
+    return time.clock_gettime(time.CLOCK_BOOTTIME)
+
+
 def sleeps():
     """How many times the machine has slept since it started."""
     return read("/sys/power/suspend_stats/success")
@@ -169,7 +174,11 @@ def main():
     while True:
         timeout = None if deadline is None else max(0.0, deadline - time.monotonic())
         ready, _, _ = select.select([fd], [], [], timeout)
-        # (systemctl returns before the machine sleeps: seen here, after)
+        # (systemctl returns before the machine sleeps: seen here, after. A
+        # lid that wakes it by opening is here before the kernel has counted
+        # the sleep: a moment for that)
+        if slept is not None and ready and sleeps() == slept:
+            time.sleep(0.5)
         if slept is not None and sleeps() != slept:
             log(f"woken by {woken_by()}")
             slept = None
@@ -179,13 +188,13 @@ def main():
                 _s, _us, etype, code, value = EVENT.unpack_from(data, i)
                 if etype == EV_SW and code == SW_LID:
                     if value:
-                        closed_at = time.monotonic()
-                        deadline = closed_at + DEBOUNCE
+                        closed_at = now_asleep_too()
+                        deadline = time.monotonic() + DEBOUNCE
                         doubted_at = None
                         log("lid closed" + at_angle(hinge_angle()))
                     else:
                         if closed_at is not None:
-                            held = time.monotonic() - closed_at
+                            held = now_asleep_too() - closed_at
                             log(f"lid opened after {held:.2f}s" + (": ignored" if held < DEBOUNCE or doubted_at is not None else "")
                                 + at_angle(hinge_angle()))
                         elif deadline is not None:
