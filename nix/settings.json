@@ -4,7 +4,8 @@
     "name": "dylan",
     "description": "dylan",
     "sshKeys": [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM9nsYWOpbk9YrfIHPHHBKpK8UYAnz2qimal+OjhZ0Fd yoga9i"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM9nsYWOpbk9YrfIHPHHBKpK8UYAnz2qimal+OjhZ0Fd yoga9i",
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPcSeDSzyoNEr4SWLWImdKm2IX7++yPes+wV77vx/Yri legion7a"
     ]
   },
   "git": {
