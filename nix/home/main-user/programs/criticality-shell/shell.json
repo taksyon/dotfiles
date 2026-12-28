@@ -511,7 +511,7 @@
         "criticalLevel": 3,
         "criticalAction": "hibernate",
         "followPlatformProfile": true,
-        "autoSaver": true
+        "autoSaver": false
     },
     "emoji": {
         "type": true,
