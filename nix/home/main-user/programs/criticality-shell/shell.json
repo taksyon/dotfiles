@@ -59,7 +59,8 @@
         "rounding": 14,
         "brackets": true,
         "tools": "bay",
-        "toolsDwell": 180
+        "toolsDwell": 180,
+        "toolsRelease": false
     },
     "bar": {
         "persistent": true,
@@ -380,7 +381,8 @@
         "deleteGenerations": "sudo nix-env -p /nix/var/nix/profiles/system --delete-generations {generations} && sudo /run/current-system/bin/switch-to-configuration boot",
         "collect": "nix-store --gc",
         "purge": "sudo nix-collect-garbage --delete-older-than {days}d && sudo /run/current-system/bin/switch-to-configuration boot",
-        "keepDays": 14
+        "keepDays": 14,
+        "flakeFile": ""
     },
     "recording": {
         "directory": "",
@@ -615,7 +617,8 @@
         "font": "Hack Nerd Font Mono",
         "fontSize": 13,
         "lineNumbers": true,
-        "openText": true
+        "openText": true,
+        "treeFontSize": 12
     },
     "shiftlog": {
         "groups": [],

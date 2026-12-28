@@ -202,6 +202,7 @@ The frame drawn around the edges of every screen.
 | `brackets` | `true` | Corner brackets with a red pip, as on the boot screens. |
 | `tools` | `"slots"` | How the tools in the frame (event log, assistant, level gauges, calculator, timer, and the launcher's slot) show themselves. `"slots"`: a lit slot for each, shining softly at rest. `"dark"`: the same slots unlit at rest; the pointer resting against an edge wakes the slots in it, and a slot lights by itself only when it wants looking at (a timer ringing, a critical notification, Claude waiting for leave). `"bay"`: no slots; one service bay at mid-height of the tool edge, marked by two seam ticks, puts out a rail of labelled keys with their readouts, and only a tool that wants looking at shows in the frame. See [Frame tools](manual.md#frame-tools). |
 | `toolsDwell` | `180` | How long the pointer rests against an edge before `"dark"` wakes its slots or the `"bay"` puts its rail out, in ms. |
+| `toolsRelease` | `false` | On a touchpad, run a finger to the `"bay"`'s rail and on to a key: the key it is lifted from opens, with no tap. The pad is read for this while the rail is out, which takes the `input` group. `false`: a key is tapped or clicked. Off until it has been tried with a real finger. |
 
 <!-- /keys -->
 
@@ -218,7 +219,7 @@ The bar down the left (or right) side of the screen.
 | `height` | `44` | Height of a top or bottom bar, in px (40 at the least). Its entries run left to right. The pocket's cut, in two steps with a ledge between, stands at 45° up to 44 and steepens as the bar thickens, square at 120 (the settings window's widest) and beyond. |
 | `sideSizes` | `{"left": 0, "right": 0, "top": 0, "bottom": 0}` | The size the bar stood at when it was last on each edge: its width on the left or right, its height along the top or bottom. The shell keeps these as the bar moves: on going back to an edge it takes that edge's size again (into `width` or `height`), unless the size was changed along with the side. 0: never on that edge yet, so `width` or `height` stands as it is. |
 | `clickToOpen` | `false` | `true`: the entries open their panels on a click only, never on hover, as on a wide bar. A lamp's own click (mute, the radio, the event log) moves to the middle or right button. |
-| `entries` | `["logo", "workspaces", "activeWindow", "spacer", "tray", "status", "clock", "power"]` | What the bar shows, from top to bottom. Leave an entry out to remove it. See the table after this one. |
+| `entries` | `["logo", "workspaces", "activeWindow", "spacer", "tray", "status", "clock", "power"]` | What the bar shows, from top to bottom. Leave an entry out to remove it. Up a side, `"logo"` right before `"workspaces"` stands right after it. See the table after this one. |
 | `excludedScreens` | `[]` | Outputs that get no bar, by name, such as `"HDMI-A-1"`. `hyprctl monitors` lists the names. |
 
 <!-- /keys -->
@@ -314,7 +315,7 @@ Each key turns one status lamp on or off.
 <!-- keys bar.scroll -->
 | Key | Default | What it does |
 |---|---|---|
-| `workspaces` | `true` | Scrolling over the workspace cells switches workspace. A touchpad swipe moves one workspace. A mouse wheel moves one per notch. While a special workspace is open, scrolling steps through the special workspaces. |
+| `workspaces` | `true` | Scrolling over the workspace cells, or in the corner of the screen beside them, switches workspace. A touchpad swipe moves one workspace. A mouse wheel moves one per notch. While a special workspace is open, scrolling steps through the special workspaces. |
 | `volume` | `true` | Scrolling over the audio lamp sets the volume. |
 
 <!-- /keys -->
@@ -533,6 +534,7 @@ server and formatter tables. The vty follows `terminal.fontSize`,
 | `tree` | `true` | The file tree is out when the editor first opens; TREE and Ctrl+B change it after. |
 | `vty` | `false` | The vty is up when the editor first opens; VTY and F4 change it after. |
 | `hidden` | `true` | Dot files in the tree (Ctrl+H there flips it for now). |
+| `treeFontSize` | `12` | The size of the names in the tree in px, before `appearance.fontScale` (6 to 40); its rows and icons go with it. |
 | `ignore` | `[".git", "node_modules", "result", ".direnv", "__pycache__"]` | Names left out of the tree. |
 | `treeSingleClick` | `false` | A click in the tree opens the file, or opens and shuts the folder. `false`: a click picks the row and a double click opens, as in Fuel handling (a folder's chevron takes one click either way). |
 | `directory` | `""` | The folder it opens on with nothing else to go on. Empty is the home directory; `~` works. |
@@ -810,6 +812,7 @@ lists the flake's inputs oldest first, amber past half of
 |---|---|---|
 | `enabled` | `true` | `false` turns the checks and the lamp off. |
 | `flake` | `""` | The flake's directory. `""` is the directory of `alarms.flakeLock` (`/etc/nixos` when that is unset). Takes a leading `~`. |
+| `flakeFile` | `""` | The file the panel's EDIT key opens, in your default editor. `""` is `flake.nix` in the directory above; a relative name is looked for there. Takes a leading `~`. |
 | `rebuild` | `"sudo nixos-rebuild switch --flake {flake}"` | The panel's REBUILD key runs this with `sh -c` in a terminal that slides out of the panel; `{flake}` is the directory above. When it finishes, Enter closes the terminal and the panel, and the status is checked again. `crit-shell ipc call updates rebuild` still opens it in a terminal window (`launcher.terminal`, after `launcher.prefix`). |
 | `update` | `"nix flake update --flake {flake}"` | The UPDATE INPUTS key's command, run the same way (in the panel's terminal; over IPC, `crit-shell ipc call updates update`, in a terminal window). |
 | `interval` | `10` | Minutes between checks. It also checks when `flake.lock` changes and when the panel opens. |
