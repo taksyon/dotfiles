@@ -79,7 +79,9 @@
       windows = "sudo strings /sys/firmware/acpi/tables/MSDM";
 
       # local LLM server at http://localhost:8080
-      qwen = "llama-server -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M -ngl 99 --n-cpu-moe 32 -c 16384";
+      qwen =
+        "llama-server -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M -ngl 99 "
+        + (if osConfig.networking.hostName == "yoga9i" then "-c 8192" else "--n-cpu-moe 32 -c 16384");
       #━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     }
     # editing the dotfiles: the owner's, whose checkout it is
