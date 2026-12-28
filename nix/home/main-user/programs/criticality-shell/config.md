@@ -1,4 +1,4 @@
-<!-- nix/home/main-user/programs/criticality-shell/config.md -->
+<!-- docs/config.md -->
 <!-- The tables between the "keys" marks are made from config/Config.qml
 by tools/check-settings.py --write: change the comment over a setting
 there, not its row here. The rest of the page is written by hand. -->
@@ -614,8 +614,20 @@ the [manual](manual.md#parameter-display-the-system-monitor).
 <!-- keys sysmon -->
 | Key | Default | What it does |
 |---|---|---|
-| `interval` | `1000` | Milliseconds between reads of the tab on show (250 to 60000). The other tabs are read every ten seconds meanwhile, for their charts; nothing is read while the window is shut, out of sight or paused. The window's RATE key steps it through 500, 1000, 2000 and 5000. |
+| `interval` | `500` | Milliseconds between reads of the tab on show (250 to 60000). The other tabs are read every ten seconds meanwhile, for their charts; nothing is read while the window is shut, out of sight or paused. The window's RATE key steps it through 250, 500, 1000, 2000 and 5000. |
 | `span` | `120` | Seconds the charts go back (10 to 3600). The window's SPAN key steps it through 1, 2, 5, 15 and 30 minutes. |
+
+<!-- /keys -->
+
+## maps
+
+The maps' window (the apparatus rack's MAPS key, `:maps`, `crit-shell ipc
+call maps toggle`), described in the [manual](manual.md#site-survey-maps).
+
+<!-- keys maps -->
+| Key | Default | What it does |
+|---|---|---|
+| `tiles` | `"https://tile.openstreetmap.org/{z}/{x}/{y}.png"` | The tile server the map's pictures come from: an `http` or `https` address with `{z}`, `{x}` and `{y}` in it. OpenStreetMap's own by default. Another has rules of its own, and may want a key in the address. |
 
 <!-- /keys -->
 
