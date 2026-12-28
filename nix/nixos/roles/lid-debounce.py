@@ -7,6 +7,15 @@ and each blip suspended it. logind has no debounce, so it is told to
 ignore the lid (laptop.nix) and this watches the switch instead: the lid
 must read closed for LID_DEBOUNCE seconds before the machine sleeps.
 
+A longer false close gets past that: yoga9i, open and bumped on
+2026-12-23, read closed for some seconds and slept. It has a sensor for the
+angle of its hinge, so where there is one it is asked too: with the hinge
+plainly open the switch is not believed, and both are read again every
+second until one gives way. For LID_DOUBT seconds at most: then the
+machine sleeps all the same, so that a hinge sensor that is the one in the
+wrong can't keep a shut laptop awake in a bag. The angle is logged with
+each close and open.
+
 Like logind, it does nothing while docked (an external display or dock)
 or while a program holds a handle-lid-switch block inhibitor, and if the
 machine wakes with the lid still closed it sleeps again after
@@ -15,6 +24,7 @@ LID_HOLDOFF seconds.
     LID_ACTION    systemctl verb (default suspend-then-hibernate)
     LID_DEBOUNCE  seconds the lid must stay closed (default 1.5)
     LID_HOLDOFF   seconds after waking before sleeping again (default 10)
+    LID_DOUBT     seconds an open hinge can put sleep off (default 30)
     LID_DRY_RUN   set to log instead of sleeping
 """
 
@@ -31,7 +41,13 @@ import time
 ACTION = os.environ.get("LID_ACTION", "suspend-then-hibernate")
 DEBOUNCE = float(os.environ.get("LID_DEBOUNCE", "1.5"))
 HOLDOFF = float(os.environ.get("LID_HOLDOFF", "10"))
+DOUBT = float(os.environ.get("LID_DOUBT", "30"))
 DRY_RUN = bool(os.environ.get("LID_DRY_RUN"))
+
+# The hinge angles, degrees, at which the lid can't be shut: 0 is shut, 360
+# folded right back. (Not to the very end: a shut one may read as 359.)
+OPEN_FROM, OPEN_TO = 30, 330
+RECHECK = 1.0
 
 EV_SW, SW_LID = 0x05, 0x00
 EVENT = struct.Struct("llHHi")  # struct input_event: timeval, type, code, value
@@ -63,6 +79,32 @@ def lid_closed(fd):
     buf = bytearray(SW_BYTES)
     fcntl.ioctl(fd, eviocgsw(SW_BYTES), buf)
     return bool(buf[0] & (1 << SW_LID))
+
+
+def hinge_angle():
+    """The angle of the hinge in degrees, None without a sensor that says.
+    Looked for each time: the sensors come up after this does, and their
+    numbers change."""
+    for d in glob.glob("/sys/bus/iio/devices/iio:device*"):
+        try:
+            with open(d + "/name") as f:
+                if f.read().strip() != "hinge":
+                    continue
+            # (the screen's and the keyboard's own angles are there too)
+            raw = d + "/in_angl0_raw"
+            for label in glob.glob(d + "/in_angl*_label"):
+                with open(label) as f:
+                    if f.read().strip() == "hinge":
+                        raw = label.removesuffix("_label") + "_raw"
+            with open(raw) as f:
+                return int(f.read())
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def at_angle(angle):
+    return "" if angle is None else f" (hinge at {angle}°)"
 
 
 def login1(*args):
@@ -98,6 +140,8 @@ def main():
     # when the lid last read closed, so a blip leaves its length in the
     # journal (a sensor or a firmware fault, not a hand, is a short one)
     closed_at = None
+    # when an open hinge first put this sleep off
+    doubted_at = None
     while True:
         timeout = None if deadline is None else max(0.0, deadline - time.monotonic())
         ready, _, _ = select.select([fd], [], [], timeout)
@@ -109,14 +153,16 @@ def main():
                     if value:
                         closed_at = time.monotonic()
                         deadline = closed_at + DEBOUNCE
-                        log("lid closed")
+                        doubted_at = None
+                        log("lid closed" + at_angle(hinge_angle()))
                     else:
                         if closed_at is not None:
                             held = time.monotonic() - closed_at
-                            log(f"lid opened after {held:.2f}s" + (": ignored" if held < DEBOUNCE else ""))
+                            log(f"lid opened after {held:.2f}s" + (": ignored" if held < DEBOUNCE or doubted_at is not None else "")
+                                + at_angle(hinge_angle()))
                         elif deadline is not None:
-                            log("lid opened")
-                        closed_at = None
+                            log("lid opened" + at_angle(hinge_angle()))
+                        closed_at = doubted_at = None
                         deadline = None
             continue
 
@@ -124,11 +170,22 @@ def main():
         deadline = None
         if not lid_closed(fd) or docked() or inhibited():
             continue
+        angle = hinge_angle()
+        now = time.monotonic()
+        if angle is not None and OPEN_FROM <= angle <= OPEN_TO:
+            if doubted_at is None:
+                doubted_at = now
+                log(f"lid reads closed, but the hinge is at {angle}°: not sleeping")
+            if now - doubted_at < DOUBT:
+                deadline = now + RECHECK
+                continue
+            log(f"lid still reads closed after {DOUBT:.0f}s, hinge or not")
         if DRY_RUN:
-            log(f"lid stayed closed: would run systemctl {ACTION}")
+            log(f"lid stayed closed: would run systemctl {ACTION}" + at_angle(angle))
         else:
-            log(f"lid stayed closed: systemctl {ACTION}")
+            log(f"lid stayed closed: systemctl {ACTION}" + at_angle(angle))
             subprocess.run(["systemctl", ACTION])
+        doubted_at = None
         # still closed once awake again (woken by a key, a timer...): again
         deadline = time.monotonic() + HOLDOFF
 

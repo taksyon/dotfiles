@@ -57,7 +57,8 @@
 
   # Lid: suspend-then-hibernate (the idle timeout's action, idle.sleepCommand in the shell's
   # shell.json, and the sleep gesture's) once the lid has stayed
-  # closed for 1.5 s, so a sensor blip doesn't put the laptop to sleep.
+  # closed for 1.5 s, so a sensor blip doesn't put the laptop to sleep, and
+  # the hinge sensor, where there is one (yoga9i), doesn't say it is open.
   # Skipped while docked or while a handle-lid-switch inhibitor blocks, as
   # logind would. See lid-debounce.py; `journalctl -u lid-debounce` logs
   # each decision.
