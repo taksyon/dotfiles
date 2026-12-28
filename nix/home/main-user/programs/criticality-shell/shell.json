@@ -60,7 +60,7 @@
         "brackets": true,
         "tools": "bay",
         "toolsDwell": 180,
-        "toolsRelease": false
+        "toolsRelease": true
     },
     "bar": {
         "persistent": true,
@@ -388,7 +388,7 @@
         "directory": "",
         "hardware": true,
         "trimAfter": true,
-        "sharePicker": false
+        "sharePicker": true
     },
     "notifications": {
         "enabled": true,
