@@ -1,4 +1,5 @@
 /* nix/home/main-user/programs/app-colours/gtk.css */
+/* default.nix adds an import of the shell's colours at the end */
 @define-color accent_color #ff474c;
 @define-color accent_fg_color #2b0607;
 @define-color accent_bg_color #ff474c;
@@ -17,6 +18,8 @@
 @define-color sidebar_border_color @window_bg_color;
 @define-color sidebar_backdrop_color @window_bg_color;
 @define-color theme_selected_bg_color alpha(@accent_color, 0.15);
-@define-color theme_selected_fg_color @primary;
+@define-color theme_selected_fg_color @accent_color;
+/* a plate on the background: thunar.css's panes */
+@define-color criticality_plate #070707;
 
 @import "thunar.css";

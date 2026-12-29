@@ -71,7 +71,9 @@
 
   qt = {
     enable = true;
-    style = "adwaita-dark";
+    # No `style`: it sets QT_STYLE_OVERRIDE, which wins over the style that
+    # qtengine names (home/main-user/programs/app-colours), and Adwaita's
+    # paints its own dark grey whatever the colours are.
     # platformTheme = "qt5ct";
     platformTheme = "kde";
   };

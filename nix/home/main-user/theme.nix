@@ -1,6 +1,17 @@
 # nix/home/main-user/theme.nix
-{ config, pkgs, ... }:
+{ lib, pkgs, ... }:
 
+let
+  # What GTK programs start out with. Not set through `gtk.theme` and
+  # `dconf.settings`: Home Manager writes those anew at every boot and
+  # rebuild, over whatever is there, and criticality-shell changes the dconf
+  # keys with its scheme (colours.apps, programs/app-colours). So they are
+  # in the settings.ini files, which dconf wins over (what is left for X11
+  # programs, and for one that can't reach dconf), and put in dconf only
+  # where it has none.
+  theme = "adw-gtk3-dark";
+  icons = "Papirus-Dark";
+in
 {
 
   # Cursor for everything outside Hyprland's own env vars: writes
@@ -20,23 +31,26 @@
   gtk = {
     enable = true;
 
-    colorScheme = "dark";
     font = {
       name = "Rubik";
       size = 16;
     };
     # The colours laid over the theme (~/.config/gtk-{3,4}.0/gtk.css) are in
     # programs/app-colours.
-    theme = {
-      name = "adw-gtk3-dark";
-      package = pkgs.adw-gtk3;
+    #
+    # Never gtk-application-prefer-dark-theme for GTK 3: nothing in dconf
+    # overrides it there, and it takes the dark half of a light theme too.
+    gtk2.extraConfig = "gtk-icon-theme-name = \"${icons}\"";
+    gtk3.extraConfig = {
+      gtk-theme-name = theme;
+      gtk-icon-theme-name = icons;
     };
-    iconTheme = {
-      name = "Papirus-Dark";
-      package = pkgs.papirus-icon-theme;
+    gtk4 = {
+      colorScheme = "dark";
+      extraConfig.gtk-icon-theme-name = icons;
+      # don't let HM write gtk-4.0/gtk.css: programs/app-colours has it
+      theme = null;
     };
-    # don't let HM write gtk-4.0/gtk.css: programs/app-colours has it
-    gtk4.theme = null;
   };
 
   fonts = {
@@ -49,11 +63,23 @@
     };
   };
 
-  dconf.settings."org/gnome/desktop/interface" = {
-    gtk-theme = "adw-gtk3-dark";
-    icon-theme = "Papirus-Dark";
-    color-scheme = "prefer-dark";
-  };
+  home.packages = [
+    pkgs.adw-gtk3
+    pkgs.papirus-icon-theme
+  ];
+
+  home.activation.gtkLooks = lib.hm.dag.entryAfter [ "dconfSettings" ] ''
+    gtkLook() {
+      local key="/org/gnome/desktop/interface/$1" bus=
+      [[ -z "$(${pkgs.dconf}/bin/dconf read "$key" 2>/dev/null || true)" ]] || return 0
+      [[ -v DBUS_SESSION_BUS_ADDRESS ]] || bus="${pkgs.dbus}/bin/dbus-run-session --dbus-daemon=${pkgs.dbus}/bin/dbus-daemon"
+      run $bus ${pkgs.dconf}/bin/dconf write "$key" "'$2'"
+    }
+    gtkLook gtk-theme ${theme}
+    gtkLook icon-theme ${icons}
+    gtkLook color-scheme prefer-dark
+    unset -f gtkLook
+  '';
 
   # Polkit authentication agent: shows the password / fingerprint prompt when an
   # app asks for privileges (fprintd-enroll, mounting drives, pkexec, 1Password

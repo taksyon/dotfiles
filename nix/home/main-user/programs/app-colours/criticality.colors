@@ -1,4 +1,4 @@
-# nix/home/main-user/programs/app-colours/criticality.colors
+# nix/home/main-user/programs/app-colours/criticality.colors: criticality-shell's default, which it may put its own in place of
 [ColorEffects:Disabled]
 Color=#0f0f0f
 ColorAmount=0.5

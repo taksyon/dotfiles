@@ -2,8 +2,7 @@
 -- Layout, gaps, borders, blur, shadows, groups and animations. The values
 -- are in conf/vars.lua; the colours come from the scheme (conf/colours.lua).
 
-local vars   = require("conf.vars")
-local scheme = require("conf.colours")
+local vars = require("conf.vars")
 
 hl.config({
     general = {
@@ -15,12 +14,6 @@ hl.config({
         gaps_in         = vars.windowGapsIn,
         gaps_out        = vars.windowGapsOut,
         border_size     = vars.windowBorderSize,
-
-
-        col = {
-            active_border   = vars.activeWindowBorderColour,
-            inactive_border = vars.inactiveWindowBorderColour,
-        },
     },
 
     dwindle = {
@@ -59,17 +52,10 @@ hl.config({
             enabled      = vars.shadowEnabled,
             range        = vars.shadowRange,
             render_power = vars.shadowRenderPower,
-            color        = vars.shadowColour,
         },
     },
 
     group = {
-        col = {
-            border_active          = vars.activeWindowBorderColour,
-            border_inactive        = vars.inactiveWindowBorderColour,
-            border_locked_active   = vars.activeWindowBorderColour,
-            border_locked_inactive = vars.inactiveWindowBorderColour,
-        },
         groupbar = {
             font_family               = "Hack Mono NF",
             font_size                 = 15,
@@ -80,13 +66,6 @@ hl.config({
             indicator_height          = 0,
             gaps_in                   = 3,
             gaps_out                  = 3,
-            text_color                = "rgb(" .. scheme.onPrimary .. ")",
-            col                       = {
-                active          = "rgba(" .. scheme.primary .. "d4)",
-                inactive        = "rgba(" .. scheme.outline .. "d4)",
-                locked_active   = "rgba(" .. scheme.primary .. "d4)",
-                locked_inactive = "rgba(" .. scheme.secondary .. "d4)",
-            },
         },
     },
 
@@ -146,6 +125,50 @@ hl.config({
         enable_stdout_logs = true,
     },
 })
+
+-- What is in the scheme's colours. By itself, so that the shell can have it
+-- done again when its scheme changes, without a reload of the whole config
+-- (which would make every bind and gesture anew, and put a screen's scale
+-- back): it calls criticalityRecolour() over `hyprctl eval`.
+local function recolour()
+    local v, scheme = require("conf.vars"), require("conf.colours")
+    hl.config({
+        general = {
+            col = {
+                active_border   = v.activeWindowBorderColour,
+                inactive_border = v.inactiveWindowBorderColour,
+            },
+        },
+        decoration = {
+            shadow = { color = v.shadowColour },
+        },
+        group = {
+            col = {
+                border_active          = v.activeWindowBorderColour,
+                border_inactive        = v.inactiveWindowBorderColour,
+                border_locked_active   = v.activeWindowBorderColour,
+                border_locked_inactive = v.inactiveWindowBorderColour,
+            },
+            groupbar = {
+                text_color = "rgb(" .. scheme.onPrimary .. ")",
+                col        = {
+                    active          = "rgba(" .. scheme.primary .. "d4)",
+                    inactive        = "rgba(" .. scheme.outline .. "d4)",
+                    locked_active   = "rgba(" .. scheme.primary .. "d4)",
+                    locked_inactive = "rgba(" .. scheme.secondary .. "d4)",
+                },
+            },
+        },
+    })
+end
+recolour()
+
+function _G.criticalityRecolour()
+    -- (vars.lua makes its colours of the scheme's: both are read again)
+    package.loaded["conf.colours"] = nil
+    package.loaded["conf.vars"]    = nil
+    recolour()
+end
 
 -- Animation curves
 hl.curve("specialWorkSwitch", { type = "bezier", points = { { 0.05, 0.7 }, { 0.1, 1 } } })

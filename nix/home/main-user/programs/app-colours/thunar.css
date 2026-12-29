@@ -1,5 +1,5 @@
 /* nix/home/main-user/programs/app-colours/thunar.css */
-/* Thunar theme */
+/* Thunar theme, in the names gtk.css (and the shell's, over it) defines */
 
 /* =============================================================================
    Global Resets
@@ -15,7 +15,7 @@
    ============================================================================= */
 
 .thunar.background {
-    background: #000000;
+    background: @window_bg_color;
 }
 
 .thunar .titlebar {
@@ -46,7 +46,7 @@
     padding: 10px;
     margin: 10px 15px 0 0;
     border-radius: 15px;
-    background-color: #070707;
+    background-color: @criticality_plate;
     animation: fading 400ms ease forwards;
     opacity: 0;
     animation-delay: 250ms;
@@ -58,12 +58,12 @@
 }
 
 .thunar .frame.standard-view .view *:selected {
-    color: #ff474c;
+    color: @accent_color;
 }
 
 .thunar .rubberband {
-    background-color: alpha(#ff474c, 0.15);
-    border: 1px solid alpha(#ff474c, 0.15);
+    background-color: alpha(@accent_color, 0.15);
+    border: 1px solid alpha(@accent_color, 0.15);
 }
 
 
@@ -83,12 +83,12 @@
 }
 
 .thunar header.top tabs .reorderable-page:hover {
-    background-color: alpha(#ff474c, 0.08);
+    background-color: alpha(@accent_color, 0.08);
 
 }
 .thunar header.top tabs .reorderable-page:checked {
-    color: #ff474c;
-    background-color: alpha(#ff474c, 0.15);
+    color: @accent_color;
+    background-color: alpha(@accent_color, 0.15);
 
 }
 
@@ -112,12 +112,12 @@
 }
 
 .thunar .sidebar .view:hover {
-    background: alpha(#c9d1d9, 0.1);
+    background: alpha(@window_fg_color, 0.1);
 }
 
 .thunar .sidebar .view:selected {
-    background: alpha(#ff474c, 0.15);
-    color: #ff474c;
+    background: alpha(@accent_color, 0.15);
+    color: @accent_color;
 }
 
 /* =============================================================================
@@ -133,18 +133,18 @@
 .thunar .location-button.toggle:checked,
 .thunar .path-bar-button.toggle:checked {
     padding: 8px 25px;
-    background: alpha(#ff474c, 0.15);
-    color: #ff474c;
+    background: alpha(@accent_color, 0.15);
+    color: @accent_color;
     box-shadow: none;
 }
 
 .thunar .location-button.path-bar-button:not(:checked) {
-    background-color: #070707;
+    background-color: @criticality_plate;
 }
 
 .thunar .location-button.path-bar-button:not(:checked):hover {
-    background: alpha(#ff474c, 0.08);
-    color: alpha(#ff474c, 0.8);
+    background: alpha(@accent_color, 0.08);
+    color: alpha(@accent_color, 0.8);
 }
 
 .thunar .location-button.toggle+.location-button.toggle:checked {
@@ -161,7 +161,7 @@
    ============================================================================= */
 
 .thunar button.toggle:checked {
-    color: #ff474c;
+    color: @accent_color;
 }
 
 .thunar .image-button {
@@ -175,11 +175,11 @@
    ============================================================================= */
 
 .thunar statusbar {
-    background-color: #070707;
+    background-color: @criticality_plate;
     border-radius: 15px;
     padding: 10px 10px;
     margin: 15px 5px 15px -10px;
-    color: #c9d1d9;
+    color: @window_fg_color;
 }
 
 
