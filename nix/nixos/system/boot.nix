@@ -50,7 +50,7 @@ in
         gfxpayloadEfi = "keep";
       };
       efi.canTouchEfiVariables = true;
-      timeout = 5;
+      timeout = 2;
     };
   };
 }

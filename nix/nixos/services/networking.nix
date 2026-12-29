@@ -1,5 +1,5 @@
 # nix/nixos/services/networking.nix
-{ config, pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   networking.networkmanager.enable = true;
@@ -23,4 +23,16 @@
   };
 
   services.tailscale.enable = true; # VPN
+  # tailscaled waits for the network, and as part of multi-user.target it made
+  # the login wait too: uwsm holds the desktop back until graphical.target is
+  # reached. A timer starts it at the same moment, with nothing waiting on it.
+  systemd.services.tailscaled.wantedBy = lib.mkForce [ ];
+  systemd.timers.tailscaled = {
+    description = "Start Tailscale at boot without holding up the login";
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "1s";
+      AccuracySec = "1s";
+    };
+  };
 }

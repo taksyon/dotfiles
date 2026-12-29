@@ -1,5 +1,9 @@
 # nix/nixos/apps/virtualisation.nix
-{ config, settings, ... }:
+{
+  config,
+  settings,
+  ...
+}:
 
 let
   docker = "${config.virtualisation.docker.package}/bin/docker";
@@ -9,7 +13,21 @@ in
     enable = true;
     enableExtensionPack = true;
   };
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = true;
+    # Started by the timer below instead: dockerd waits for the network, and as
+    # part of multi-user.target it made the login wait too (uwsm holds the
+    # desktop back until graphical.target is reached).
+    enableOnBoot = false;
+  };
+  systemd.timers.docker = {
+    description = "Start Docker at boot without holding up the login";
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "1s";
+      AccuracySec = "1s";
+    };
+  };
 
   # WinBoat creates its container with `restart: on-failure`, and stopping it
   # exits 143 (SIGTERM), which dockerd counts as a failure: so dockerd boots
@@ -21,7 +39,7 @@ in
     description = "Keep dockerd from starting the WinBoat container at boot";
     after = [ "docker.service" ];
     requires = [ "docker.service" ];
-    wantedBy = [ "multi-user.target" ];
+    wantedBy = [ "docker.service" ]; # not multi-user.target: it would pull dockerd back in
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;

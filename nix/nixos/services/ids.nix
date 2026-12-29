@@ -222,9 +222,29 @@ in
       };
     };
 
-    # nixpkgs' rule-update timer has no wantedBy, so it never ran on its
-    # own: only the boot-time service did
-    systemd.timers.suricata-update.wantedBy = [ "timers.target" ];
+    # Neither Suricata nor its rule update is part of multi-user.target, as
+    # nixpkgs has them: the update and the ~15 s test load of the rules held
+    # back graphical.target, which uwsm waits for before it starts the desktop
+    # (up to 20 s of waiting after the password). Timers start them, and
+    # nothing waits on those. (The dispatcher script below may start Suricata
+    # first, when the network comes up.)
+    systemd.services.suricata.wantedBy = lib.mkForce [ ];
+    systemd.services.suricata-update.wantedBy = lib.mkForce [ ];
+    systemd.timers.suricata = {
+      description = "Start Suricata at boot without holding up the login";
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnBootSec = "10s";
+        AccuracySec = "1s";
+      };
+    };
+    # Once Suricata has settled: at nixpkgs' 30 s the reload met it still
+    # loading, or restarting for the VPN tunnel. A new machine has no rules
+    # until this first ran; Suricata retries every 30 s till then.
+    systemd.timers.suricata-update = {
+      wantedBy = [ "timers.target" ]; # nixpkgs sets none
+      timerConfig.OnBootSec = "5min";
+    };
 
     # The reload fires (OnSuccess of the rule update) while Suricata is still
     # loading ~54k rules, which takes ~15 s after systemd calls it active
