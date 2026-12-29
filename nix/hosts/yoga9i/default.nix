@@ -1,6 +1,7 @@
 # nix/hosts/yoga9i/default.nix
 {
   config,
+  lib,
   pkgs,
   settings,
   ...
@@ -15,6 +16,10 @@
     ./hardware.nix
     ../../nixos/services/claude-sync.nix
   ];
+
+  # Asleep for 15 min, then hibernate (roles/laptop.nix says 10, and why it
+  # is short).
+  systemd.sleep.settings.Sleep.HibernateDelaySec = lib.mkForce "15min";
 
   # change back to testing if sound no workey
   boot.kernelPackages = pkgs.linuxPackages_latest;
