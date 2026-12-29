@@ -315,7 +315,7 @@
                 "dim": 0,
                 "lock": 600,
                 "screenOff": 600,
-                "sleep": 3600,
+                "sleep": 0,
                 "sleepCommand": [
                     "systemctl",
                     "suspend"
