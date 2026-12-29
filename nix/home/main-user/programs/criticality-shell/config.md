@@ -213,7 +213,7 @@ The bar down the left (or right) side of the screen.
 <!-- keys bar -->
 | Key | Default | What it does |
 |---|---|---|
-| `persistent` | `true` | `true` keeps the bar out and reserves space for it. `false` hides it to a thin strip that slides out when the pointer touches its edge. |
+| `persistent` | `true` | `true` keeps the bar out and reserves space for it. `false` hides it to a thin strip that slides out when the pointer touches its edge. On a top or bottom edge the stretch where the dashboard or the launcher comes out brings that alone. |
 | `width` | `52` | Width of the bar, in px. The smallest allowed is 40. From about 90 the status lamps sit two abreast and tray icons side by side. Up a side the bar's pocket is a channel 32 px deep, whatever the width, cut at 45° in two steps with a ledge between, a fainter lip line inside the bar along it and a vent grille across its floor (on the bar beside it instead where the `activeWindow` name stands in the channel, from about 90). |
 | `side` | `"left"` | The edge of the screen the bar stands on: `"left"`, `"right"`, `"top"` or `"bottom"`. Popouts come out of the bar, dropping down from a top bar and rising from a bottom one. The drawers on the bar's edge come out from under it as they would from the frame: the gauges, log, calculator and timer on the right (out of the left frame instead when the bar itself is on the right, the gauges over the log); the dashboard at the top. Standing up a bar on the right, the window's name reads downwards. The bar has a pocket cut in it where the `spacer` lies, its edge stepping in and back out (along the top or bottom as far as the frame): the dashboard comes down out of it under a top bar (rest the pointer on the screen's top edge there) and the launcher up out of it over a bottom one (its slot is in the bottom frame there). With no room for a pocket that drawer has no hover strip or slot. The control panel and apparatus rack live in hot corners away from the bar (see `controls`, `apps`). Dragging the bar off its edge and dropping it on another sets this. |
 | `height` | `44` | Height of a top or bottom bar, in px (40 at the least). Its entries run left to right. The pocket's cut, in two steps with a ledge between, stands at 45° up to 44 and steepens as the bar thickens, square at 120 (the settings window's widest) and beyond. |
@@ -351,7 +351,7 @@ opens.
 | `lock` | `["loginctl", "lock-session"]` | Locks the session when the built-in lock screen is off (`lock.enabled: false`). While it's on, the shell locks with its own screen and this command isn't used. |
 | `logout` | `["sh", "-c", "if uwsm check is-active 2>/dev/null; then exec uwsm stop; elif [ \"$(hyprctl dispatch 'hl.dsp.exit()')\" != ok ]; then hyprctl dispatch exit; fi"]` | Logs out, back to the login screen: `uwsm stop` under uwsm, else Hyprland's exit dispatcher (Lua config, then the legacy one). Not `loginctl terminate-session`: that kills the display manager's helper too, and SDDM reads the kill as a failed login and leaves the screen black. |
 | `suspend` | `["systemctl", "suspend"]` | Suspends. |
-| `hibernate` | `["systemctl", "hibernate"]` | Hibernates. |
+| `hibernate` | `["systemctl", "hibernate"]` | Hibernates. Empty (`[]`): this machine never does, and the power panel has no COLD STANDBY key; an empty battery counts down to suspending instead. |
 | `reboot` | `["systemctl", "reboot"]` | Reboots. |
 | `shutdown` | `["systemctl", "poweroff"]` | Powers off. |
 | `holdMs` | `900` | How long, in ms, to hold a power panel button before it acts, so a stray click doesn't shut the machine down. The lock button never needs longer than 400 ms. |
@@ -403,7 +403,7 @@ ignored.
 
 ## osd
 
-The level gauges (volume, and brightness where there is a backlight) that slide
+The level gauges (volume, and brightness: a backlight or DDC/CI monitors) that slide
 out of the right side of the frame when a level changes.
 
 <!-- keys osd -->
@@ -412,7 +412,7 @@ out of the right side of the frame when a level changes.
 | `enabled` | `true` | `false` removes the gauges. |
 | `showOnHover` | `true` | Bring the gauges out when the pointer rests on the right edge of the screen for a moment (about a third of a second). |
 | `hideDelay` | `900` | How long, in ms, the gauges stay out after the last change. |
-| `brightness` | `true` | A gauge for screen brightness, on machines with a backlight. |
+| `brightness` | `true` | A gauge for screen brightness: the backlight's or, on a machine with none, the monitors' that take it over DDC/CI, all of them together. |
 | `backlight` | `""` | Which device under `/sys/class/backlight` to read. `""` takes the first one. |
 
 <!-- /keys -->
@@ -628,6 +628,22 @@ call maps toggle`), described in the [manual](manual.md#site-survey-maps).
 | Key | Default | What it does |
 |---|---|---|
 | `tiles` | `"https://tile.openstreetmap.org/{z}/{x}/{y}.png"` | The tile server the map's pictures come from: an `http` or `https` address with `{z}`, `{x}` and `{y}` in it. OpenStreetMap's own by default. Another has rules of its own, and may want a key in the address. |
+
+<!-- /keys -->
+
+## links
+
+Web links, wherever one is clicked in the shell, and the link window: a
+small portrait Firefox with a profile of its own (`crit-shell ipc call
+links open URL | other URL`), described in the
+[manual](manual.md#web-links-and-the-link-window).
+
+<!-- keys links -->
+| Key | Default | What it does |
+|---|---|---|
+| `open` | `"browser"` | Where a web link opens. `"browser"`: the default browser (`xdg-open`). `"window"`: the link window, a small portrait Firefox on a profile of its own. Ctrl held on the click goes the other way. With no `firefox` on PATH they open in the default browser. |
+| `width` | `480` | The link window's width in logical px, 360 at least. Pages lay themselves out as for a phone up to about 600. Held to nine tenths of the screen, as its height is. |
+| `height` | `860` | Its height in logical px, 400 at least. Both count from the next time it opens. |
 
 <!-- /keys -->
 
@@ -858,7 +874,7 @@ Screen recordings, made with `wf-recorder` from the control panel's record key,
 |---|---|---|
 | `directory` | `""` | Where recordings are saved, as `Recording_<date>.mp4`. `""` is `Recordings/` in your XDG videos directory. A leading `~` works. |
 | `hardware` | `true` | Encode on the GPU with VA-API (`/dev/dri/renderD128`). If that won't start, the recording falls back to the CPU at once. `false` always uses the CPU. |
-| `trimAfter` | `true` | A finished recording opens in TRIM VIDEO, to cut off its ends. `false`: only the notification. |
+| `trimAfter` | `true` | A finished recording opens in TRIM VIDEO, to cut and save it. `false`: only the notification. |
 | `sharePicker` | `false` | A program that asks to share the screen (a browser, a call) is answered from the shell's own plate, and not Hyprland's window. Only where the screen-share portal runs `crit-share-picker` (its `custom_picker_binary`: the manual, "Sharing the screen"). |
 
 <!-- /keys -->
@@ -1001,7 +1017,7 @@ OVERVIEW tab groups the work orders by the start of their titles.
 | Key | Default | What it does |
 |---|---|---|
 | `groups` | `[]` | The groups of the OVERVIEW tab, by the start of a work order's title before its first `:` ("panels" takes "panels: the clock drifts"), case ignored, in this order. Empty: a group for every start the titles have. |
-| `syncFolder` | `""` | A folder that something else keeps the same on every machine (`~/Sync/shiftlog`, by Syncthing say), to carry the work orders between them: each machine writes its own to a file of its own there, `shiftlog-<hostname>.json`, and merges in the others' (the newer version of each order wins, a scrapped one stays scrapped), by itself whenever one changes, and on the SYNC key or `shiftlog sync`. The folder is not made here. Pictures stay on the machine they were taken on. Empty: off. |
+| `syncFolder` | `""` | A folder that something else keeps the same on every machine (`~/Sync/shiftlog`, by Syncthing say), to carry the work orders between them: each machine writes its own to a file of its own there, `shiftlog-<hostname>.json`, and merges in the others' (the newer version of each order wins, a scrapped one stays scrapped), by itself whenever one changes, and on the SYNC key or `shiftlog sync`. The folder is not made here. The orders' pictures go along, as WebP files in `shots/` there. Empty: off. |
 | `sync` | `""` | Used when `syncFolder` is empty: a file in a git checkout to carry the work orders between machines through (`~/notes/shiftlog.json`). The SYNC key in the window's header, and `shiftlog sync`, merge the orders here with the ones there (the newer version of each wins, a scrapped one stays scrapped), write both, and commit and push that file alone. The checkout is pulled only when nothing else in it has changed. Pictures stay on the machine they were taken on. Empty: off; with both empty there is no key. |
 
 <!-- /keys -->
@@ -1180,6 +1196,7 @@ and saturation wheel with a level rod).
 <!-- keys colours -->
 | Key | Default | What it does |
 |---|---|---|
+| `apps` | `false` | The colours of other programs follow the scheme: GTK's (and its light or dark preference, theme and icon theme), Qt's through qtengine, and the borders and shadow of a Hyprland with a Lua config. A file the shell did not make is never written over: `crit-shell ipc call colours apps` says how each kind is hooked up, and the manual ("The colours of other programs") how to do it and which open programs change at once. Turned off, the colours from before come back. Terminals keep their own. |
 | `fromWallpaper` | `false` | Draw the colour scheme from the wallpaper image (`tools/gen-schemes.py --from-image`) into `$XDG_STATE_HOME/criticality/wallpaper-scheme.txt` and switch to it whenever the wallpaper changes. `:scheme` offers "from wallpaper" while an image is on, whatever this says. |
 
 <!-- /keys -->
