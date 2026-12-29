@@ -93,7 +93,7 @@ local keybinds = {
     { "Session", {
         { "kbLock",                                  "Lock screen" },
         { "kbRestoreLock",                           "Restore lock screen (if the shell crashed)" },
-        { "kbSleep",                                 "Sleep (suspend, then hibernate)" },
+        { "kbSleep",                                 "Sleep" },
         { "kbSession",                               "Session menu (log out, power)" },
     } },
     { "Screenshots & recording", {

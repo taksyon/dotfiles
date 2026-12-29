@@ -35,6 +35,15 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # Left running most of the time: it may sleep, never hibernate, whatever
+  # asks for it. (`systemctl sleep`, the sleep key's, is a plain suspend then;
+  # the idle timeouts are idle.hosts.vengeance in shell.json.)
+  systemd.sleep.settings.Sleep = {
+    AllowHibernation = "no";
+    AllowSuspendThenHibernate = "no";
+    AllowHybridSleep = "no";
+  };
+
   # For Star Citizen
   boot.kernel.sysctl = {
     "vm.max_map_count" = 16777216;

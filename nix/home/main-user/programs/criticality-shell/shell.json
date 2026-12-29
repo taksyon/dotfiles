@@ -315,7 +315,7 @@
                 "sleep": 3600,
                 "sleepCommand": [
                     "systemctl",
-                    "hibernate"
+                    "suspend"
                 ]
             }
         }
@@ -648,5 +648,11 @@
         "setSpeed": true,
         "speed": 0.3
     },
-    "hosts": {}
+    "hosts": {
+        "vengeance": {
+            "session": {
+                "hibernate": []
+            }
+        }
+    }
 }

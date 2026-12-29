@@ -78,7 +78,8 @@ return {
     volumeMax                    = 150,
     cursorTheme                  = "Sweet-cursors",
     cursorSize                   = 24,
-    sleepGestureCmd              = "systemctl suspend-then-hibernate",
+    -- (suspend, then hibernate, where the machine may: vengeance only suspends)
+    sleepGestureCmd              = "systemctl sleep",
     specialWsCloseAny            = true,
 
     -- ━━━━━━━━━━━━━━━━━━
