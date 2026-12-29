@@ -29,4 +29,16 @@
       settings.main."leftshift+leftmeta+f23" = "layer(control)";
     };
   };
+
+  # The touchpad is off while you type (disable_while_typing in the Hyprland
+  # config) only for the laptop's own keyboard, and keyd's looks like one
+  # plugged in, with the real one silent behind it: say that it is the
+  # laptop's. libinput reads this as Hyprland starts, so it counts from the
+  # next login.
+  environment.etc."libinput/local-overrides.quirks".text = ''
+    [keyd virtual keyboard]
+    MatchUdevType=keyboard
+    MatchName=keyd virtual keyboard
+    AttrKeyboardIntegration=internal
+  '';
 }
