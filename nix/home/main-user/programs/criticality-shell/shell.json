@@ -151,6 +151,9 @@
             },
             "legion7a": {
                 "tempWarn": 98
+            },
+            "vengeance": {
+                "tempWarn": 100
             }
         }
     },
@@ -561,7 +564,7 @@
         "words": ""
     },
     "sounds": {
-        "enabled": true,
+        "enabled": false,
         "source": "shell",
         "volume": 0.5,
         "speed": 1,
