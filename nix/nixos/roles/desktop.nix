@@ -4,7 +4,6 @@
 {
   imports = [
     ./graphical.nix
-    ../apps/vr.nix
     ../apps/virtualisation.nix
   ];
 

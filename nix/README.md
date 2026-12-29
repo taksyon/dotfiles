@@ -187,7 +187,7 @@ nix/
 │   ├── desktop/         Hyprland + SDDM, Thunar, Firefox policies, audio, keyring, OpenRGB
 │   ├── services/        networking (Tailscale), i2p, netmon, Dashy dashboard
 │   ├── hardware/        fingerprint, printing, fwupd, upower
-│   └── apps/            gaming, VR, virtualisation
+│   └── apps/            gaming, virtualisation
 ├── home/main-user/      home-manager config for every user in settings.json
 │   ├── default.nix      imports, plus the livePath/liveSource helpers (see below)
 │   ├── *.nix            git, shell, packages, theme, night light
