@@ -182,8 +182,9 @@ in
         max-pending-packets = 1024;
         detect.profile = "low";
         # ET Open and Suricata's own rules carry Modbus signatures, and
-        # Suricata refuses the whole rule set (its -T check fails, the service
-        # never starts) while the Modbus parser is off, which is its default.
+        # Suricata can't load those while the Modbus parser is off, which is
+        # its default (nixpkgs' -T check, dropped below, then refused to start
+        # the service at all).
         # It only looks at port 502, so it costs nothing here.
         # the stock suricata.yaml's 1 MB per stream; unset it is unlimited
         stream.reassembly.depth = "1mb";
@@ -240,7 +241,7 @@ in
     };
     # Once Suricata has settled: at nixpkgs' 30 s the reload met it still
     # loading, or restarting for the VPN tunnel. A new machine has no rules
-    # until this first ran; Suricata retries every 30 s till then.
+    # until this first ran; Suricata runs without any till the reload.
     systemd.timers.suricata-update = {
       wantedBy = [ "timers.target" ]; # nixpkgs sets none
       timerConfig.OnBootSec = "5min";
@@ -254,6 +255,11 @@ in
       "${pkgs.runtimeShell} -c 'for _ in $(seq 120); do [ -S /var/run/suricata/suricata-command.socket ] && exit 0; sleep 1; done; exit 1'";
 
     systemd.services.suricata.serviceConfig = {
+      # No test load (suricata -T) first, as nixpkgs has it: it read all the
+      # rules, ~15 s of CPU, only for the start itself to read them again, on
+      # every restart for a network or VPN change. Without it a rule that
+      # doesn't parse is logged and skipped, not a reason to stay down.
+      ExecStartPre = lib.mkForce [ ];
       ExecStart = lib.mkForce "!${lib.getExe start}";
       RestartSec = 30;
       UMask = "0027"; # eve.json 640 suricata:suricata
