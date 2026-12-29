@@ -464,7 +464,7 @@
             "number": "",
             "table": ""
         },
-        "focus": true,
+        "focus": false,
         "outsideSessions": 40,
         "fileLinks": true
     },
