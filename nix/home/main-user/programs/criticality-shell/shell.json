@@ -617,7 +617,7 @@
         "history": 500
     },
     "colours": {
-        "apps": false,
+        "apps": true,
         "fromWallpaper": false
     },
     "clock": {
