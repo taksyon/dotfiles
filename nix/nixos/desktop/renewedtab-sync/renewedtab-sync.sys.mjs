@@ -24,6 +24,9 @@
  * Browser Console (Ctrl+Shift+J) with the prefix "[renewedtab-sync]" and
  * leave the extension's data untouched.
  *
+ * A profile with the pref criticality.linkWindow set is left alone (the
+ * shell's link window).
+ *
  * RENEWEDTAB_SYNC_FILE overrides the file path (used for testing).
  */
 
@@ -263,6 +266,14 @@ async function beforeQuit() {
 }
 
 function init() {
+  // criticality-shell's link window is a Firefox on a profile of its own,
+  // cleared as it closes; its user.js says so. It never syncs, even with
+  // Renewed Tab in it: a second Firefox writing the file would stop the main
+  // one's sync ("changed outside Firefox").
+  if (Services.prefs.getBoolPref("criticality.linkWindow", false)) {
+    log("the shell's link window: not syncing");
+    return;
+  }
   const { Management, ExtensionStorageIDB, AsyncShutdown } = lazy;
   ExtensionStorageIDB.addOnChangedListener(ADDON_ID, onChanged);
   Management.on("ready", onReady);
