@@ -194,7 +194,7 @@ nix/
 │   └── programs/        one module per app; app folders hold their config files
 │       ├── hyprland/    Hyprland's Lua config (hyprland.lua, conf/, monitors/)
 │       ├── criticality-shell/   the shell's shell.json and config.md
-│       ├── caelestia/   the Caelestia CLI (GTK/Qt/terminal colours) and its colour schemes
+│       ├── app-colours/ fixed colours for GTK and Qt programs
 │       ├── neovim/      LazyVim config in nvim/
 │       ├── firefox/     userChrome.css and the autoscale helper
 │       ├── btop/

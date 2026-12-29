@@ -63,7 +63,7 @@ in
     ./programs/vscode.nix
     ./programs/neovim
     ./programs/hyprland
-    ./programs/caelestia
+    ./programs/app-colours
     ./programs/criticality-shell
     ./programs/zathura.nix
     ./programs/firefox

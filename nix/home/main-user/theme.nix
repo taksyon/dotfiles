@@ -25,9 +25,8 @@
       name = "Rubik";
       size = 16;
     };
-    # Caelestia (cli.settings.theme.enableGtk) owns GTK styling: it hard-codes
-    # adw-gtk3-dark + Papirus in dconf and writes wallpaper-matched colours to
-    # ~/.config/gtk-{3,4}.0/gtk.css. These just have to match and be installed.
+    # The colours laid over the theme (~/.config/gtk-{3,4}.0/gtk.css) are in
+    # programs/app-colours.
     theme = {
       name = "adw-gtk3-dark";
       package = pkgs.adw-gtk3;
@@ -36,7 +35,7 @@
       name = "Papirus-Dark";
       package = pkgs.papirus-icon-theme;
     };
-    # don't let HM write gtk-4.0/gtk.css; Caelestia writes that file
+    # don't let HM write gtk-4.0/gtk.css: programs/app-colours has it
     gtk4.theme = null;
   };
 

@@ -18,14 +18,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Only for the Caelestia CLI it pins (inputs.caelestia-cli), which themes
-    # GTK, Qt and terminals (home/main-user/programs/caelestia). Its shell isn't
-    # used: criticality-shell is the desktop shell.
-    caelestia-shell = {
-      url = "github:caelestia-dots/shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Zen Browser, which nixpkgs doesn't package: the community flake's
     # build of the upstream releases (home/main-user/programs/zen-browser.nix).
     zen-browser = {

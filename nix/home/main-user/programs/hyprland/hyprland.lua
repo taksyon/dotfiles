@@ -6,7 +6,7 @@
 -- itself. What lives where:
 --
 --   conf/vars.lua        apps, touchpad, looks, and every key
---   conf/colours.lua     the colour scheme (the Caelestia CLI's, or a fallback)
+--   conf/colours.lua     the colour scheme
 --   conf/env.lua         environment variables
 --   conf/looks.lua       layout, gaps, borders, blur, animations, misc
 --   conf/input.lua       keyboard and touchpad
@@ -18,12 +18,10 @@
 --   screens.lua          this machine's screens (settings.json's monitors.<host>)
 --   monitors.lua         the rest of its monitor config (monitors/<host>.lua)
 --   criticality.lua      the shell's part, from its package
---
--- ~/.config/hypr/scheme/ is the Caelestia CLI's (it writes current.lua there).
 
 -- Hyprland looks for modules next to the real hyprland.lua, which is the
 -- dotfiles checkout (this file is a symlink): look in ~/.config/hypr first,
--- where screens.lua, monitors.lua, criticality.lua and scheme/ are.
+-- where screens.lua, monitors.lua, and criticality.lua are.
 local hypr = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr"
 package.path = hypr .. "/?.lua;" .. hypr .. "/?/init.lua;" .. package.path
 

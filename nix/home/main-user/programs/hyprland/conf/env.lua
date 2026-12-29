@@ -3,9 +3,8 @@
 
 local vars = require("conf.vars")
 
--- Themes. qtengine: Qt apps take the Caelestia CLI's colours and icon theme
--- (~/.config/qtengine/config.json, theme.enableQt); the plugin is installed
--- in programs/caelestia.
+-- Themes. qtengine: Qt apps take their colours and icon theme from
+-- ~/.config/qtengine/config.json; it and the plugin are in programs/app-colours.
 hl.env("QT_QPA_PLATFORMTHEME", "qtengine")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")

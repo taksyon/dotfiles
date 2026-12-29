@@ -31,9 +31,8 @@ in
 {
   # Hyprland's config: our own Lua (hyprland.lua says what's where), linked
   # out of the store so an edit applies on save. File by file rather than
-  # the whole folder: ~/.config/hypr/scheme/ stays a real directory for the
-  # Caelestia CLI to write its colours into, and criticality.lua comes from
-  # the shell's package (programs.criticality-shell.hyprland).
+  # the whole folder: screens.lua is made here, and criticality.lua comes
+  # from the shell's package (programs.criticality-shell.hyprland).
   xdg.configFile."hypr/hyprland.lua".source = live ./hyprland.lua;
   xdg.configFile."hypr/conf".source = live ./conf;
   xdg.configFile."hypr/monitors.lua".source = live monitors;
