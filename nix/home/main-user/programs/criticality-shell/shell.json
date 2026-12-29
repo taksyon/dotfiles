@@ -641,7 +641,8 @@
     },
     "shiftlog": {
         "groups": [],
-        "sync": "~/.dotfiles/private/shiftlog.json"
+        "sync": "~/.dotfiles/private/shiftlog.json",
+        "syncFolder": "~/.local/state/criticality/shiftlog-sync"
     },
     "pointer": {
         "setSpeed": true,

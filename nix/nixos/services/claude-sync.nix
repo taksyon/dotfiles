@@ -12,6 +12,12 @@
 # machine at a time: if both write the same file before they sync, Syncthing
 # keeps one and renames the other to <name>.sync-conflict-<date>-<device>.
 #
+# The shift log's work orders go the same way, in a folder of their own
+# (`shiftlog-orders` below; the shell's shiftlog.syncFolder in shell.json
+# names the same path). There each host writes only its own file,
+# shiftlog-<host>.json, and the shell merges them: both hosts may change
+# the log at once.
+#
 # Only the tailnet can reach it: Syncthing listens on TCP 22000, which the
 # firewall opens on tailscale0 alone (like SSH, networking.nix), and talks
 # to the peers by their MagicDNS names. No discovery servers, relays, LAN
@@ -82,6 +88,18 @@ in
           fsPath = "${home}/.local/state/syncthing/versions/claude-projects";
           params.cleanoutDays = "14";
         };
+      };
+
+      folders.shiftlog-orders = {
+        path = "${home}/.local/state/criticality/shiftlog-sync";
+        label = "Shift log work orders";
+        devices = lib.attrNames others;
+        # The shell's half-written file, renamed into place when it is whole
+        # (services/shiftlog-folder.sh).
+        ignorePatterns = [ "(?d)/.shiftlog-sync.*" ];
+        # One small file, whole each time: no need for the usual 10 s wait
+        # for more changes.
+        fsWatcherDelayS = 1;
       };
     };
   };
