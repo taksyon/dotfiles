@@ -63,7 +63,7 @@
         "toolsRelease": true
     },
     "bar": {
-        "persistent": false,
+        "persistent": true,
         "width": 100,
         "side": "left",
         "height": 63,
@@ -448,7 +448,7 @@
         "codeFont": "Hack Nerd Font Mono",
         "codeFontSize": 0,
         "commandFont": "Hack Nerd Font Mono",
-        "commandFontSize": 12,
+        "commandFontSize": 0,
         "summaryFont": "",
         "summaryFontSize": 0,
         "markdown": {
@@ -655,6 +655,9 @@
             },
             "bar": {
                 "persistent": false
+            },
+            "assistant": {
+                "messageFontSize": 16
             }
         }
     }
