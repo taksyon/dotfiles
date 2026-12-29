@@ -26,10 +26,17 @@ let
   shell = "${config.xdg.stateHome}/criticality/app-colours";
 
   # an import of a file that is not there is a warning and no more
-  gtk = pkgs.writeText "gtk.css" ''
+  gtkCss = ''
     ${builtins.readFile ./gtk.css}
     /* the shell's, over all of the above, while it writes them */
     @import url("file://${shell}/gtk.css");
+  '';
+  gtk = pkgs.writeText "gtk.css" gtkCss;
+  # adw-gtk3's GTK 4 half pins its accent to a blue of its own, whatever
+  # accent_bg_color is (GTK 3 has no such variables, and would grumble)
+  gtk4 = pkgs.writeText "gtk4.css" ''
+    ${gtkCss}
+    :root { --accent-bg-color: @accent_bg_color; }
   '';
 in
 {
@@ -46,7 +53,7 @@ in
   xdg.configFile = lib.mapAttrs (_: fixed) {
     "gtk-3.0/gtk.css".source = gtk;
     "gtk-3.0/thunar.css".source = ./thunar.css;
-    "gtk-4.0/gtk.css".source = gtk;
+    "gtk-4.0/gtk.css".source = gtk4;
     "gtk-4.0/thunar.css".source = ./thunar.css;
 
     "qtengine/config.json".source = json.generate "qtengine-config.json" {
