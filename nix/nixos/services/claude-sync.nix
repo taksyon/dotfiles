@@ -8,14 +8,14 @@
 
 # Claude Code's conversations (~/.claude/projects) kept the same on every
 # host that imports this, by Syncthing over Tailscale, so `claude --resume`
-# finds a conversation on either laptop. Work on a conversation on one
+# finds a conversation on any of them. Work on a conversation on one
 # machine at a time: if both write the same file before they sync, Syncthing
 # keeps one and renames the other to <name>.sync-conflict-<date>-<device>.
 #
 # The shift log's work orders go the same way, in a folder of their own
 # (`shiftlog-orders` below; the shell's shiftlog.syncFolder in shell.json
 # names the same path). There each host writes only its own file,
-# shiftlog-<host>.json, and the shell merges them: both hosts may change
+# shiftlog-<host>.json, and the shell merges them: several hosts may change
 # the log at once.
 #
 # Only the tailnet can reach it: Syncthing listens on TCP 22000, which the
@@ -36,6 +36,7 @@ let
   peers = {
     legion7a = "IYFZQML-JQDQNP3-AJ5T4TV-ZQXYH55-PTK365Z-BYZ7TK2-S3YCJ4F-VUUOOAC";
     yoga9i = "4UWJZ7L-EHV45C5-3JMCRL4-PBQRWLX-CGA7SK5-QVOLGL4-GH7LUTT-Y2NIQQL";
+    vengeance = "XAPVHJF-YHBB7QH-2MGCDWE-S4BWLZI-5XIHBAJ-2ONS46O-JL44JKW-N7IMKQA";
   };
 
   others = lib.filterAttrs (name: id: name != host && id != null) peers;
@@ -80,7 +81,7 @@ in
         label = "Claude projects";
         devices = lib.attrNames others;
         ignorePatterns = [ "/${dotfilesProject}/memory" ];
-        # What the other machine replaced or deleted here, last copy of each
+        # What another machine replaced or deleted here, last copy of each
         # file, kept 14 days outside the folder (inside it Claude Code would
         # see .stversions as a project).
         versioning = {

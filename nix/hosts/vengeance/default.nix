@@ -12,6 +12,7 @@
     ./hardware-configuration.nix
     ./hardware.nix
     ./sunshine.nix
+    ../../nixos/services/claude-sync.nix
   ];
 
   nix.settings = {
