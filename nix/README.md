@@ -152,6 +152,20 @@ Marking a screen `"touch": true` in `monitors` switches on, for that host
 `journalctl --user -u touch-gestures` what it found at start. Distances are
 tunable with `TOUCH_SWIPE_MM` and `TOUCH_EDGE_MM` (see `touch-gestures.py`).
 
+### Streaming with Moonlight
+
+`vengeance` and `legion7a` run Sunshine (`nixos/apps/sunshine.nix`), over
+Tailscale only: in Moonlight, add the host's Tailscale address. Turn on
+Moonlight's "Capture system keyboard shortcuts" and the Super keybinds act
+on the machine streamed, and so do the touchpad's 3- and 4-finger gestures.
+`Ctrl+Alt+Shift+K` in a stream switches that off and on.
+
+Moonlight has no gestures of its own, so they cross as pairs of F13-F24,
+which `conf/gestures.lua` (section 5) sends on one machine and binds on the
+other: both need the same version of it. They fire once, or in steps, and
+don't follow the fingers. Super with 3 fingers and the gaps aren't passed on;
+the magnifier and the brightness stay on the machine you're at.
+
 ### Using this flake yourself
 
 1. Clone the repo to `~/.dotfiles` (or anywhere, and set `dotfiles`), with

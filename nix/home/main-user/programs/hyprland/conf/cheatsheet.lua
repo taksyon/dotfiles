@@ -166,7 +166,6 @@ local gestures = {
         { "",          3, "spread + slide",  "Next track (right) / previous (left)" },
         { "",          4, "swipe ← →",       "Carry window to next / previous workspace" },
         { "",          4, "swipe ↑ (then ← →)", "Fuel map: the line of workspaces; carry on sideways to pick one, let go to go there (back down: no change)" },
-        { "",          4, "pinch",           "Close window" },
         { "",          4, "spread",          "Tool rack" },
         { "",          2, "swipe on the OSK", "Move the on-screen keyboard (pointer over it)" },
     } },
@@ -177,8 +176,14 @@ local gestures = {
         { "ALT",       3, "slide ← →",       "Seek in playing media" },
         { "SUPER",     2, "pinch / spread",  "Magnifier at cursor" },
         { "SUPER",     3, "pinch / spread",  "Fade active window (together) / solid (apart)" },
-        { "SUPER",     4, "pinch / spread",  "Shrink (together) / grow (apart) gaps" },
+        { "SUPER",     4, "pinch",           "Close window" },
+        { "SUPER",     4, "spread",          "Grow the gaps (back in: shrink them)" },
         { "SUPER",     4, "slide ↑ ↓",       "Screen brightness" },
+    } },
+    { "Touchpad in a Moonlight stream", {
+        { "",          3, "any of the above", "Done on the machine streamed, while the stream has the system keys (Ctrl+Alt+Shift+K)" },
+        { "",          4, "any of the above", "The same; the fuel map opens and closes instead of following your fingers" },
+        { "SUPER",     3, "any",             "Not passed on: drag with Super and a mouse button instead" },
     } },
 }
 if has_touch then

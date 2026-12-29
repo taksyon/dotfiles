@@ -1,6 +1,7 @@
 -- nix/home/main-user/programs/hyprland/conf/gestures.lua
 -- conf/gestures.lua  —  touchpad gesture set for Hyprland 0.55+ (Lua config),
--- and the touchscreen's (section 4)
+-- the touchscreen's (section 4), and passing them on to the machine a
+-- Moonlight stream comes from (section 5)
 -- Loaded from hyprland.lua with require("conf.gestures")
 --
 -- External tools used: wpctl (WirePlumber), brightnessctl, playerctl, grim, slurp, wl-copy (wl-clipboard)
@@ -281,6 +282,7 @@ end
 -- action it names exists; until then the bindings are the file's own.
 local swipe_mode, special_open = "normal", false
 local swipe_bindings = nil
+local stream_swipe = nil -- section 5's: registers (or drops) the stream's
 local function swap_swipes(fingers, sets, from, to)
     for _, b in ipairs(sets[from]) do
         hl.gesture({ fingers = fingers, direction = b[1], action = "unset" })
@@ -293,8 +295,11 @@ local function refresh_swipes()
     if swipe_bindings then
         local mode = special_open and "special" or "normal"
         if mode ~= swipe_mode then
+            -- the stream's catch-all has to stay behind these (section 5)
+            if stream_swipe then stream_swipe(false) end
             swap_swipes(3, swipe_bindings, swipe_mode, mode)
             swipe_mode = mode
+            if stream_swipe then stream_swipe(true) end
         end
     end
 end
@@ -377,11 +382,14 @@ hl.gesture({
 hl.gesture({ fingers = 3, direction = "up", mods = "ALT", action = fn.toggle_float })
 
 -- SUPER + 2-finger pinch: live magnifier anchored at the cursor
--- (mod-gated so normal pinch-to-zoom in browsers/PDF viewers still works)
+-- (mod-gated so normal pinch-to-zoom in browsers/PDF viewers still works).
+-- Works over a Moonlight stream too (disable_inhibit, section 5): it
+-- magnifies this screen, whatever is on it.
 hl.gesture({
     fingers = 2,
     direction = "pinch",
     mods = "SUPER",
+    disable_inhibit = true,
     action = "cursor_zoom",
     zoom_level = 1,
     mode = "live"
@@ -438,37 +446,40 @@ refresh_swipes()
 -- the other. A pinch event's delta is the fingers' centre moving (libinput,
 -- not affected by natural scrolling), its rotation the twist since the last.
 local knob_step, slide_lock, slide_skip = 6, 60, 160 -- degrees, px, px
-local knob_rot, slide_x, spread_mode = 0, 0, nil     -- mode: nil, "knob", "done"
-local function spread_feed(e)
-    if spread_mode == "done" then return end
-    slide_x = slide_x + ((e.delta and e.delta.x) or 0)
-    if spread_mode ~= "knob" and math.abs(slide_x) >= slide_lock then
-        knob_rot = 0 -- sliding: a twist now is just the hand turning
-        if math.abs(slide_x) >= slide_skip then
-            sh("playerctl " .. (slide_x > 0 and "next" or "previous"))
-            spread_mode = "done"
-        end
-        return
-    end
-    knob_rot = knob_rot + (e.rotation or 0)
-    while math.abs(knob_rot) >= knob_step do
-        local dir = knob_rot > 0 and 1 or -1
-        spread_mode = "knob"
-        sh("wpctl set-volume -l " .. (vars.volumeMax / 100) .. " @DEFAULT_AUDIO_SINK@ 2%" ..
-            (dir > 0 and "+" or "-"))
-        knob_rot = knob_rot - dir * knob_step
-    end
-end
-hl.gesture({
-    fingers = 3,
-    direction = "zoomin",
-    action = {
+-- on_turn(1 | -1) is called per twist step, on_skip("next" | "previous") once.
+local function spread_dial(on_turn, on_skip)
+    local knob_rot, slide_x, mode = 0, 0, nil -- mode: nil, "knob", "done"
+    return {
         -- start gets the same event as the first update, so only reset here
-        start  = function() knob_rot, slide_x, spread_mode = 0, 0, nil end,
-        update = spread_feed,
-        finish = function() spread_mode = nil end,
+        start  = function() knob_rot, slide_x, mode = 0, 0, nil end,
+        update = function(e)
+            if mode == "done" then return end
+            slide_x = slide_x + ((e.delta and e.delta.x) or 0)
+            if mode ~= "knob" and math.abs(slide_x) >= slide_lock then
+                knob_rot = 0 -- sliding: a twist now is just the hand turning
+                if math.abs(slide_x) >= slide_skip then
+                    on_skip(slide_x > 0 and "next" or "previous")
+                    mode = "done"
+                end
+                return
+            end
+            knob_rot = knob_rot + (e.rotation or 0)
+            while math.abs(knob_rot) >= knob_step do
+                local dir = knob_rot > 0 and 1 or -1
+                mode = "knob"
+                on_turn(dir)
+                knob_rot = knob_rot - dir * knob_step
+            end
+        end,
+        finish = function() mode = nil end,
     }
-})
+end
+local function turn_volume(dir)
+    sh("wpctl set-volume -l " .. (vars.volumeMax / 100) .. " @DEFAULT_AUDIO_SINK@ 2%" ..
+        (dir > 0 and "+" or "-"))
+end
+local function skip_track(way) sh("playerctl " .. way) end
+hl.gesture({ fingers = 3, direction = "zoomin", action = spread_dial(turn_volume, skip_track) })
 
 -- 4-finger swipe up: criticality-shell's fuel map, the line of workspaces,
 -- drawn out of the screen as the fingers go up (and back in as they come
@@ -510,11 +521,13 @@ local fuelmap_swipe = {
 }
 hl.gesture({ fingers = 4, direction = "up", action = fuelmap_swipe })
 
--- SUPER + 4-finger slide up/down: screen brightness dimmer
+-- SUPER + 4-finger slide up/down: screen brightness dimmer (this screen's,
+-- over a Moonlight stream too: disable_inhibit, section 5)
 hl.gesture({
     fingers = 4,
     direction = "vertical",
     mods = "SUPER",
+    disable_inhibit = true,
     action = live_steps(
         function(e) return -e.delta.y end, 12, -- up is negative y, so flip it
         function(dir) sh("brightnessctl -q set 3%" .. (dir > 0 and "+" or "-")) end
@@ -522,13 +535,14 @@ hl.gesture({
 })
 
 -- ALT + 3-finger slide left/right: scrub through whatever is playing
+local function seek(dir) sh("playerctl position 2" .. (dir > 0 and "+" or "-")) end
 hl.gesture({
     fingers = 3,
     direction = "horizontal",
     mods = "ALT",
     action = live_steps(
         function(e) return e.delta.x end, 15,
-        function(dir) sh("playerctl position 2" .. (dir > 0 and "+" or "-")) end
+        seek
     )
 })
 
@@ -568,12 +582,14 @@ hl.on("window.close", function(win)
     if win then glass[win.stable_id] = nil end
 end)
 
--- SUPER + 4-finger pinch: "breathing" gaps — pinch in for zen/no-gaps,
--- spread out to give your windows room
+-- SUPER + 4-finger spread: "breathing" gaps — spread out to give your windows
+-- room, back in for zen/no-gaps. (Starting with the fingers together is
+-- "close the window", in section 1. "zoomin" and not "pinch", which would
+-- keep section 5 from registering its own.)
 local base_in, base_out, gaps_s0
 hl.gesture({
     fingers = 4,
-    direction = "pinch",
+    direction = "zoomin",
     mods = "SUPER",
     action = {
         start = function(e)
@@ -642,7 +658,186 @@ function touch_gesture(kind, fingers, direction)
 end
 
 ---------------------------------------------------------------------------
--- 5. Debug: uncomment to see the raw numbers your touchpad sends
+-- 5. Moonlight: gestures on this touchpad, done on the machine streamed
+---------------------------------------------------------------------------
+-- Moonlight carries no touchpad gestures, but it does carry keys, so a
+-- gesture over a stream goes across as two of F13-F24, which no keyboard
+-- here has and nothing else binds. Hyprland on the other machine (this same
+-- file: Sunshine's hosts are ours too) binds them back to the action.
+--
+-- When: while Moonlight has the system keys captured (its "Capture system
+-- keyboard shortcuts" setting, or Ctrl+Alt+Shift+K in a stream), the same
+-- time Super and the rest go across. Moonlight then holds Hyprland's
+-- shortcut inhibitor, which switches off every gesture but those with
+-- disable_inhibit: that is all the catch-alls below are. They are registered
+-- after the ordinary gestures and Hyprland takes the first match, so with
+-- no capture (Ctrl+Alt+Shift+Z lets go of it) the ordinary ones run here.
+--
+-- Nothing follows the fingers over there: each is sent once, or in steps.
+-- Left out: SUPER + 3 fingers (move, resize, fade) and the gaps. SUPER and a
+-- mouse drag move and resize a window across the stream.
+
+-- What can be sent. Its place in the list is its number on the wire, so both
+-- machines need the same list: add new ones at the end.
+local stream_names = {
+    "swipe:3:left", "swipe:3:right", "swipe:3:up", "swipe:3:down",
+    "swipe:4:left", "swipe:4:right", "swipe:4:up",
+    "pinch:3:in", "pinch:4:in", "pinch:4:out",
+    "volume:up", "volume:down", "track:next", "track:previous",
+    "seek:forward", "seek:back", "float",
+}
+-- Keycodes (evdev + 8). The first key is always from one set and the second
+-- from the other, so a lost key spoils one gesture and not those after it.
+-- Not F20, F21, F23: mic mute, and the touchpad switch on some laptops.
+local stream_first = { 191, 192, 193, 194 }       -- F13-F16
+local stream_second = { 195, 196, 197, 200, 202 } -- F17-F19, F22, F24
+
+-- Sending
+local stream_number = {}
+for i, name in ipairs(stream_names) do stream_number[name] = i - 1 end
+
+local function stream_key(code)
+    for _, state in ipairs({ "down", "up" }) do
+        hl.dispatch(hl.dsp.send_key_state({ mods = "", key = "code:" .. code, state = state }))
+    end
+end
+local function stream_send(name)
+    local n = stream_number[name]
+    local win = hl.get_active_window()
+    -- other windows inhibit shortcuts too (virtual machines)
+    if not n or not win or not (win.class or ""):lower():find("moonlight", 1, true) then return end
+    stream_key(stream_first[n // #stream_second + 1])
+    stream_key(stream_second[n % #stream_second + 1])
+end
+
+-- A swipe any way, sent once it has gone stream_swipe_distance
+local stream_swipe_distance = 60
+local function swipe_sender(send)
+    local x, y, sent
+    return {
+        start  = function() x, y, sent = 0, 0, false end,
+        update = function(e)
+            if sent or not e.delta then return end
+            x, y = x + e.delta.x, y + e.delta.y
+            if math.max(math.abs(x), math.abs(y)) < stream_swipe_distance then return end
+            sent = true
+            if math.abs(x) > math.abs(y) then
+                send(x < 0 and "left" or "right")
+            else
+                send(y < 0 and "up" or "down")
+            end
+        end,
+    }
+end
+
+-- A pinch, sent once the fingers are 15% closer (or further apart)
+local function pinch_sender(closer, apart)
+    local sent
+    return {
+        start  = function() sent = false end,
+        update = function(e)
+            if sent or not e.scale then return end
+            local name = (e.scale <= 0.85 and closer) or (e.scale >= 1.15 and apart)
+            if name then
+                sent = true
+                stream_send(name)
+            end
+        end,
+    }
+end
+
+-- Two actions for one gesture: which it is shows in its first event
+local function either(is_first, first, second)
+    local current
+    local function call(phase, e)
+        if current and current[phase] then current[phase](e) end
+    end
+    return {
+        start  = function(e)
+            current = is_first(e) and first or second
+            call("start", e)
+        end,
+        update = function(e) call("update", e) end,
+        finish = function(e) call("finish", e) end,
+    }
+end
+
+local function stream_gesture(spec)
+    spec.disable_inhibit = true
+    hl.gesture(spec)
+end
+
+-- Plain 3 fingers has to be re-registered after refresh_swipes swaps the
+-- ordinary ones, or it would come before them (and Hyprland refuse them)
+stream_swipe = function(on)
+    stream_gesture({
+        fingers = 3,
+        direction = "swipe",
+        action = on and swipe_sender(function(way) stream_send("swipe:3:" .. way) end) or "unset",
+    })
+end
+stream_swipe(true)
+
+-- 4-finger down has no number: nothing is sent, as it does nothing here
+stream_gesture({
+    fingers = 4,
+    direction = "swipe",
+    action = swipe_sender(function(way) stream_send("swipe:4:" .. way) end),
+})
+-- together: fullscreen; apart: the volume and track dial
+stream_gesture({
+    fingers = 3,
+    direction = "pinch",
+    action = either(function(e) return (e.scale or 1) < 1 end,
+        pinch_sender("pinch:3:in"),
+        spread_dial(
+            function(dir) stream_send(dir > 0 and "volume:up" or "volume:down") end,
+            function(way) stream_send("track:" .. way) end)),
+})
+stream_gesture({ fingers = 4, direction = "pinch", action = pinch_sender(nil, "pinch:4:out") })
+stream_gesture({ fingers = 4, direction = "pinch", mods = "SUPER", action = pinch_sender("pinch:4:in") })
+-- sideways: seek, in steps; up: float
+stream_gesture({
+    fingers = 3,
+    direction = "swipe",
+    mods = "ALT",
+    action = either(function(e) return e.direction == "LEFT" or e.direction == "RIGHT" end,
+        live_steps(
+            function(e) return e.delta.x end, 15,
+            function(dir) stream_send(dir > 0 and "seek:forward" or "seek:back") end),
+        swipe_sender(function(way) if way == "up" then stream_send("float") end end)),
+})
+
+-- Receiving: the touchscreen's actions, which don't follow fingers either,
+-- and those it has no gesture for. ignore_mods: the SUPER or ALT of a
+-- gesture is held down over there as well.
+local stream_actions = setmetatable({
+    -- a second swipe up puts it away again
+    ["swipe:4:up"]     = shell("fuelmap toggle"),
+    ["volume:up"]      = function() turn_volume(1) end,
+    ["volume:down"]    = function() turn_volume(-1) end,
+    ["track:next"]     = function() skip_track("next") end,
+    ["track:previous"] = function() skip_track("previous") end,
+    ["seek:forward"]   = function() seek(1) end,
+    ["seek:back"]      = function() seek(-1) end,
+    ["float"]          = fn.toggle_float,
+}, { __index = touch })
+
+local stream_pending
+for i, code in ipairs(stream_first) do
+    hl.bind("code:" .. code, function() stream_pending = i - 1 end, { ignore_mods = true })
+end
+for i, code in ipairs(stream_second) do
+    hl.bind("code:" .. code, function()
+        local name = stream_pending and stream_names[stream_pending * #stream_second + i]
+        stream_pending = nil
+        local action = name and stream_actions[name]
+        if action then action() end
+    end, { ignore_mods = true })
+end
+
+---------------------------------------------------------------------------
+-- 6. Debug: uncomment to see the raw numbers your touchpad sends
 --    (handy for tuning the step sizes and multipliers above)
 ---------------------------------------------------------------------------
 -- hl.gesture({ fingers = 5, direction = "pinch", action = {
