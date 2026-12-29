@@ -16,7 +16,8 @@
 # (`shiftlog-orders` below; the shell's shiftlog.syncFolder in shell.json
 # names the same path). There each host writes only its own file,
 # shiftlog-<host>.json, and the shell merges them: several hosts may change
-# the log at once.
+# the log at once. The orders' pictures are WebP files in its shots/, each
+# put there once, by one host, under a name no other uses.
 #
 # Only the tailnet can reach it: Syncthing listens on TCP 22000, which the
 # firewall opens on tailscale0 alone (like SSH, networking.nix), and talks
@@ -95,12 +96,21 @@ in
         path = "${home}/.local/state/criticality/shiftlog-sync";
         label = "Shift log work orders";
         devices = lib.attrNames others;
-        # The shell's half-written file, renamed into place when it is whole
-        # (services/shiftlog-folder.sh).
+        # The shell's half-written files, an order set's and a picture's,
+        # renamed into place when they are whole (services/shiftlog-folder.sh,
+        # plugin/src/shotstore.cpp).
         ignorePatterns = [ "(?d)/.shiftlog-sync.*" ];
-        # One small file, whole each time: no need for the usual 10 s wait
-        # for more changes.
+        # Small files, whole each time: no need for the usual 10 s wait for
+        # more changes.
         fsWatcherDelayS = 1;
+        # A picture deleted on one host goes from them all: what another
+        # host took away here is kept 90 days, outside the folder. (Of the
+        # order files, which are replaced all day, the last copy of each.)
+        versioning = {
+          type = "trashcan";
+          fsPath = "${home}/.local/state/syncthing/versions/shiftlog-orders";
+          params.cleanoutDays = "90";
+        };
       };
     };
   };
