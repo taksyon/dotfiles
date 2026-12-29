@@ -92,13 +92,13 @@ encrypt/decrypt step.
   is locked: don't write memory; tell the user to run
   `git-crypt unlock ~/.config/git-crypt/dotfiles.key`.
 - Never commit the key or put it anywhere in the repo.
-- `private/` is git-crypt encrypted too. `private/shiftlog.json` was the
-  shift log's work orders; Syncthing carries them since 2026-12-29 (the
-  `shiftlog-orders` folder in `nix/nixos/services/claude-sync.nix`,
-  `shiftlog.syncFolder` in shell.json), and the file goes once both laptops
-  are rebuilt and seen to sync. `.githooks/check-encrypted`,
-  run by the pre-commit and pre-push hooks, refuses a commit or push that
-  would put any git-crypt path in plain text.
+- Anything put in `private/` is git-crypt encrypted too (nothing is there
+  now). `.githooks/check-encrypted`, run by the pre-commit and pre-push
+  hooks, refuses a commit or push that would put any git-crypt path in
+  plain text.
+- The shift log's work orders are not in the repo: Syncthing carries them
+  (the `shiftlog-orders` folder in `nix/nixos/services/claude-sync.nix`,
+  `shiftlog.syncFolder` in shell.json).
 - The rest of `~/.claude/projects` (conversations, other projects' memory)
   is synced between legion7a and yoga9i by Syncthing over Tailscale
   (`nix/nixos/services/claude-sync.nix`); it skips this memory link, which
