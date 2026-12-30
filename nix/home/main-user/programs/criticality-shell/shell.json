@@ -86,6 +86,7 @@
             "power"
         ],
         "excludedScreens": [],
+        "screens": {},
         "workspaces": {
             "shown": 5,
             "showEmpty": true,
