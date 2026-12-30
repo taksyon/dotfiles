@@ -443,6 +443,7 @@
         "directory": "~",
         "notify": true,
         "detached": true,
+        "remoteHost": "vengeance",
         "dictation": [
             "whisper-cli",
             "-nt",
