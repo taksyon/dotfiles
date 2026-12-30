@@ -66,7 +66,7 @@
         "persistent": true,
         "width": 100,
         "side": "top",
-        "height": 60,
+        "height": 57,
         "sideSizes": {
             "left": 100,
             "right": 89,
@@ -82,8 +82,8 @@
             "tray",
             "status",
             "clock",
-            "power",
-            "logo"
+            "logo",
+            "power"
         ],
         "excludedScreens": [],
         "workspaces": {
@@ -473,7 +473,7 @@
             "number": "",
             "table": ""
         },
-        "focus": false,
+        "focus": true,
         "outsideSessions": 40,
         "fileLinks": true
     },
