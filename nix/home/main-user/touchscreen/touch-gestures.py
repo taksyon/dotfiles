@@ -78,6 +78,11 @@ DRY_RUN = bool(os.environ.get("TOUCH_DRY_RUN"))
 INPUT_FILE = os.environ.get("TOUCH_INPUT_FILE") or os.path.join(
     os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "criticality-input"
 )
+# each gesture, for the shell's touch test page (its touch.gestureFile)
+GESTURE_FILE = os.environ.get("TOUCH_GESTURE_FILE") or os.path.join(
+    os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "criticality-gestures"
+)
+GESTURES = 0
 SHELL_CONFIG = (
     os.environ.get("TOUCH_SHELL_CONFIG")
     or os.environ.get("CRITICALITY_CONFIG")
@@ -639,8 +644,25 @@ def locked():
     return out is not None and out.stdout.strip() == "true"
 
 
+def note(gesture):
+    """Says each gesture to the shell's touch test page, which reads the file
+    only while it is open: a count, so that the same gesture twice is two."""
+    global GESTURES
+    GESTURES += 1
+    kind, fingers, where = gesture
+    if DRY_RUN:
+        return
+    try:
+        # in place, not renamed over: the shell watches this file
+        with open(GESTURE_FILE, "w") as f:
+            f.write(f"{GESTURES} {kind} {fingers} {where or '-'}\n")
+    except OSError as e:
+        log(f"can't write {GESTURE_FILE}: {e}")
+
+
 def send(gesture):
     kind, fingers, where = on_screen(gesture, transform())
+    note((kind, fingers, where))
     lua = f'touch_gesture("{kind}", {fingers}, "{where}")'
     if DRY_RUN:
         log(f"would run: {lua}")
@@ -691,10 +713,13 @@ class Keyboard:
         dev.close()
 
     def arm(self):
-        if self.armed or not OSK:
+        if not OSK:
             return
-        self.armed = True
-        self.rescan()
+        if not self.armed:
+            self.armed = True
+            self.rescan()
+        # at every tap, not only the first after a key: the shell brings the
+        # keyboard up when a tap and a text field's word come together
         self.write(True)
 
     def disarm(self):
@@ -749,6 +774,7 @@ def handle_touch(dev, recogniser, palm, pen_near, keyboard, events):
                 continue
             if gesture[0] == "tap":
                 keyboard.arm()
+                note(gesture)
             else:
                 send(gesture)
 

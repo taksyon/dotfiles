@@ -144,7 +144,9 @@
         "scroll": {
             "workspaces": true,
             "volume": true
-        }
+        },
+        "profiles": {},
+        "profile": ""
     },
     "plant": {
         "interval": 2000,
@@ -355,7 +357,8 @@
         "holdTime": 500,
         "clusterDistance": 10,
         "clusterTime": 150,
-        "clusterApps": false
+        "clusterApps": false,
+        "gestureFile": ""
     },
     "lock": {
         "enabled": true,
@@ -598,7 +601,8 @@
         "live": false
     },
     "settings": {
-        "size": 0.25
+        "size": 0.25,
+        "snapshots": 12
     },
     "logging": {
         "enabled": true,
@@ -666,6 +670,10 @@
     "pointer": {
         "setSpeed": true,
         "speed": 0.3
+    },
+    "handover": {
+        "atLogin": false,
+        "news": true
     },
     "hosts": {
         "vengeance": {

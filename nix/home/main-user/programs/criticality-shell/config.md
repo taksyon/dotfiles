@@ -52,6 +52,7 @@ The sections:
 - [recording](#recording): screen recordings
 - [notifications](#notifications): the notification daemon, popups and event log
 - [calculator](#calculator): the keypad from the right edge
+- [handover](#handover): the shift handover's plate at login
 - [assistant](#assistant): Claude on a plate from the right edge
 - [timer](#timer): the timer and stopwatch from the right edge
 - [terminal](#terminal): the terminal tray under the dashboard
@@ -203,6 +204,8 @@ The frame drawn around the edges of every screen.
 | `tools` | `"slots"` | How the tools in the frame (event log, assistant, level gauges, calculator, timer, checklist, and the launcher's slot) show themselves. `"slots"`: a lit slot for each, shining softly at rest. `"dark"`: the same slots unlit at rest; the pointer resting against an edge wakes the slots in it, and a slot lights by itself only when it wants looking at (a timer ringing, a critical notification, Claude waiting for leave). `"bay"`: no slots; one service bay at mid-height of the tool edge, marked by two seam ticks, puts out a rail of labelled keys with their readouts, and only a tool that wants looking at shows in the frame. See [Frame tools](manual.md#frame-tools). |
 | `toolsDwell` | `180` | How long the pointer rests against an edge before `"dark"` wakes its slots or the `"bay"` puts its rail out, in ms. |
 | `toolsRelease` | `false` | On a touchpad, run a finger to the `"bay"`'s rail and on to a key: the key it is lifted from opens, with no tap. The pad is read for this while the rail is out, which takes the `input` group. `false`: a key is tapped or clicked. Off until it has been tried with a real finger. |
+| `toolsOrder` | `["log", "assistant", "levels", "calc", "timer", "checklist"]` | The tools in the frame, in the order they stand in: down the service bay's rail, and the calculator's, timer's and checklist's slots under the gauges with `"slots"` and `"dark"` (the event log, the assistant and the gauges keep their places there). The names are `"log"`, `"assistant"`, `"levels"`, `"calc"`, `"timer"` and `"checklist"`; a name the shell does not know is passed over, and a tool not named here (one the shell gains later, or one you left out of the list) stands after those that are, so nothing goes missing by an old list. To take one out, name it in `toolsHidden`. EDIT RAIL (a right click on the rail) writes both. |
+| `toolsHidden` | `[]` | Tools left out of the frame, by the same names: no key on the rail and no slot. They still open by their shortcuts and IPC calls, and the gauges still come out as the volume changes. |
 
 <!-- /keys -->
 
@@ -222,6 +225,8 @@ The bar down the left (or right) side of the screen.
 | `entries` | `["logo", "workspaces", "activeWindow", "spacer", "tray", "status", "clock", "power"]` | What the bar shows, from top to bottom. Leave an entry out to remove it. Up a side, `"logo"` right before `"workspaces"` stands right after it. See the table after this one. |
 | `excludedScreens` | `[]` | Outputs that get no bar, by name, such as `"HDMI-A-1"`. `hyprctl monitors` lists the names. |
 | `screens` | `{}` | A screen's own bar, by output name: `{ "HDMI-A-1": { "entries": ["workspaces", "spacer", "clock"] } }` gives that screen a list of its own in place of `entries`; the others keep `entries`. The bar's size, side and the rest are the same on every screen. EDIT BAR in the bar's menu writes this (OWN LIST, on its ENTRIES page). |
+| `profiles` | `{}` | Named layouts of the bar, each a copy of some of the keys of `bar`, written as they are here: `{ "docked": { "outputs": ["DP-1"], "side": "left", "width": 90, "entries": ["logo", "workspaces", "spacer", "clock"], "status": { "battery": false } } }`. Putting a profile on the bar copies the keys it holds over the bar's own and leaves the rest; PROFILE on the EDIT BAR page of the bar's menu saves, picks, renames and removes them (saved there, one holds `side`, `width`, `height`, `persistent`, `entries`, `screens` and `status`), and `crit-shell ipc call bar profile <name>` picks one. `outputs` is optional: the profile is put on by itself when every output it names is connected (the connector, `"DP-1"`, or what `hyprctl monitors` calls the monitor's `description`); of several such, the one that names the most, then the first by name. With no `outputs` anywhere nothing switches by itself. See [Bar profiles](manual.md#bar-profiles). |
+| `profile` | `""` | The profile last put on the bar, `""` for none. The shell writes this; the bar can have been changed since. |
 
 <!-- /keys -->
 
@@ -428,7 +433,7 @@ pocket over a bottom bar). Its APPARATUS tab holds the apparatus rack's keys (`a
 |---|---|---|
 | `enabled` | `true` | `false` removes the launcher. |
 | `handle` | `true` | A lit slot in the bottom frame. Click it to open the launcher, or drag it up to pull the launcher out by hand. With `false`, open it with a keybind (`crit-shell ipc call launcher toggle`). Over a bottom bar it is in the bar's pocket (none with no room for a pocket, nor the `showOnHover` strip). |
-| `showOnHover` | `false` | Brings the launcher up when the pointer touches the bottom edge under it. It goes again when the pointer leaves the edge and the launcher, unless you've typed in it or clicked the slot; then it stays until Escape or a click elsewhere. Works with or without `handle`. |
+| `showOnHover` | `false` | Brings the launcher up when the pointer touches its slot in the bottom frame (the edge from one of the slot's end stops to the other, no wider). It goes again when the pointer leaves the slot and the launcher, unless you've typed in it or clicked the slot; then it stays until Escape or a click elsewhere. Works with or without `handle` (without, the same stretch of the edge, unmarked). |
 | `shown` | `7` | How many rows of apps show before the list scrolls. |
 | `width` | `640` | How wide the launcher is, in px. Like every size, it's scaled with the shell (`appearance.fontScale`). |
 | `terminal` | `["xdg-terminal-exec"]` | The terminal that runs apps marked `Terminal=true`. The app's command is appended. |
@@ -750,6 +755,7 @@ touch, as before. See [Palm rejection](manual.md#palm-rejection).
 | `clusterDistance` | `10` | Two touches landing closer together than this, mm, within `clusterTime` of each other are parts of one palm: the gesture daemon leaves both out until they spread apart (fingertips bunched for a pinch out can land that close; a palm's parts move together or not at all). |
 | `clusterTime` | `150` | That time, ms. On a touch zone, two fingers at once, or a second landing within this of the first, are a hand: neither opens anything, and nothing does until all have lifted. |
 | `clusterApps` | `false` | Hold back from the apps, too, a touch landing that close to another so soon (only the later one: the first has already gone to the app). Off, as a pinch can begin with the fingers together, and an app that loses the second finger pans instead of zooming. |
+| `gestureFile` | `""` | The file a gesture daemon writes each gesture to, for the touch test page (`ipc call touchtest open`): one line, written in place, `<n> <kind> <fingers> <direction>` with `n` counted up (`17 swipe 3 up`, `18 tap 1 -`). Read only while that page is open. `""` is `$XDG_RUNTIME_DIR/criticality-gestures`. `crit-shell ipc call touch gesture swipe 3 up` says one too. |
 
 <!-- /keys -->
 
@@ -908,6 +914,22 @@ A keypad out of the right frame that works sums out with `bc -l`
 |---|---|---|
 | `enabled` | `true` | `false` leaves it out: no slot, and the shortcut and IPC do nothing. |
 | `handle` | `true` | A lit slot in the right frame, below the gauges' drawer, that opens and closes it. |
+
+<!-- /keys -->
+
+## handover
+
+The shift handover: one plate, out of the bottom frame, of what the shift
+before left (work orders open, what is left on the checklist, the alarms
+since the login before), and of what is new in the shell since the build
+before. See [Shift handover](manual.md#shift-handover).
+`crit-shell ipc call handover open` brings it out at any time.
+
+<!-- keys handover -->
+| Key | Default | What it does |
+|---|---|---|
+| `atLogin` | `false` | The plate comes by itself once as you log in (never when the shell is restarted inside a login), if a line of it has something to say: work orders open, items left on the checklist, alarms since the login before. `false`: only when asked for (`crit-shell ipc call handover open`). |
+| `news` | `true` | After a rebuild the plate comes by itself with what is new in the shell since the build before (the entries of its `NEWS.md` not shown yet), each with a key that puts its lines on the checklist. It takes no keys until the pointer is on it. `false`: only when asked for. |
 
 <!-- /keys -->
 
@@ -1140,8 +1162,8 @@ or two fingers on its keys, to move it.
 | Key | Default | What it does |
 |---|---|---|
 | `enabled` | `false` | Run it. It becomes the seat's input method, so nothing else may be one: not squeekboard, fcitx5 or ibus. |
-| `show` | `"touch"` | When a text field taking focus brings it up: `"touch"` if the touchscreen was the last thing used (see `inputFile`), `"always"` for every field, `"never"` only by hand. |
-| `inputFile` | `""` | The file a gesture daemon writes `touch` or `keys` to, for `"touch"`: whichever was used last. A hardware key puts the keyboard away. `""` is `$XDG_RUNTIME_DIR/criticality-input`. `crit-shell ipc call osk input touch` does the same. |
+| `show` | `"touch"` | What brings it up by itself: `"touch"` a tap on the touchscreen in a text field (a tap anywhere else brings nothing, whether a field has focus or not; see `inputFile`), `"always"` every field that takes focus, `"never"` only by hand. |
+| `inputFile` | `""` | The file a gesture daemon writes `touch` to at every tap on the screen and `keys` at a hardware key or the pointer, for `"touch"`. A tap brings the keyboard up if a text field takes focus or moves its cursor at that moment; a hardware key puts it away. `""` is `$XDG_RUNTIME_DIR/criticality-input`. `crit-shell ipc call osk input touch` does the same. |
 | `width` | `0.5` | How wide it is, as a share of the screen (at least 480 pixels). The keys grow with it, up to a limit. |
 | `layout` | `"us"` | The XKB layout of the keymap it types with. Characters it lacks, like é or €, are sent as text to the field instead. |
 | `preview` | `true` | Show the key under your finger above it, larger. Never shown in a password field. |
@@ -1212,6 +1234,7 @@ the gear in the control panel).
 | Key | Default | What it does |
 |---|---|---|
 | `size` | `0.25` | The share of the screen's area the window's plate opens at, 0.1 to 0.9, in the screen's shape: `0.25` is half its width and half its height. Its two trays have their room beside it. The other app windows open at this share whole. They are windows, so you can resize them from there. |
+| `snapshots` | `12` | How many copies of `shell.json` are kept to go back to (0 to 50): the file as it stood before it was changed, by the shell or by hand, one a minute at the most, in `$XDG_STATE_HOME/criticality/shell-snapshots`. The settings window lists them (Panels, Go back). `0` keeps none; the ones already there stay. See [the manual](manual.md#going-back-to-an-earlier-shelljson). |
 
 <!-- /keys -->
 
