@@ -79,6 +79,8 @@ crit.setup({
         calendar         = keys(vars.kbCalendar),
         cheatsheet       = keys(vars.kbCheatsheet),
         tools            = keys(vars.kbTools),
+        -- (a shell from before the pick mode has no such key)
+        pick             = crit.keys.pick ~= nil and keys(vars.kbPick) or nil,
         apps             = keys(vars.kbApps),
         clipboard        = keys(vars.kbClipboard),
         emoji            = keys(vars.kbEmoji),
