@@ -24,6 +24,9 @@
 # to the peers by their MagicDNS names. No discovery servers, relays, LAN
 # broadcasts or usage reports. The web GUI stays on 127.0.0.1:8384.
 #
+# ~/Shared goes the same way (`shared` below): a folder for the user's own
+# files.
+#
 # Adding a host: start Syncthing there once (rebuild with this imported, or
 # run `syncthing generate --home ~/.local/state/syncthing` from the pinned
 # package), read its device ID, add it to `peers` and rebuild every host.
@@ -110,6 +113,22 @@ in
           type = "trashcan";
           fsPath = "${home}/.local/state/syncthing/versions/shiftlog-orders";
           params.cleanoutDays = "90";
+        };
+      };
+
+      # ~/Shared: the user's own files, the same on every host. Syncthing
+      # makes the directory on a host that has none.
+      folders.shared = {
+        path = "${home}/Shared";
+        label = "Shared";
+        devices = lib.attrNames others;
+        # What another machine replaced or deleted here, last copy of each
+        # file, kept 30 days outside the folder. Not a backup: a deletion
+        # still reaches every host.
+        versioning = {
+          type = "trashcan";
+          fsPath = "${home}/.local/state/syncthing/versions/shared";
+          params.cleanoutDays = "30";
         };
       };
     };
