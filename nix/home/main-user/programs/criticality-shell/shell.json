@@ -86,12 +86,12 @@
         "entries": [
             "workspaces",
             "spacer",
+            "tray",
             "status",
             "clock",
             "power",
             "logo",
-            "activeWindow",
-            "tray"
+            "activeWindow"
         ],
         "excludedScreens": [],
         "screens": {},
