@@ -68,6 +68,7 @@ in
     ./programs/zathura.nix
     ./programs/firefox
     ./programs/zen-browser.nix
+    ./programs/apple-music.nix
     ./programs/tor-browser.nix
     ./programs/i2p-browser.nix
     ./programs/btop
