@@ -569,7 +569,8 @@
             "Europe/London",
             "Asia/Tokyo"
         ],
-        "soundTrimDefault": true
+        "soundTrimDefault": true,
+        "pickKeys": false
     },
     "osk": {
         "enabled": true,
