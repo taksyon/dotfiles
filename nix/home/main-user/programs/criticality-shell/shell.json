@@ -569,7 +569,7 @@
             "Europe/London",
             "Asia/Tokyo"
         ],
-        "soundTrimDefault": false
+        "soundTrimDefault": true
     },
     "osk": {
         "enabled": true,
@@ -672,7 +672,7 @@
         "speed": 0.3
     },
     "handover": {
-        "atLogin": false,
+        "atLogin": true,
         "news": true
     },
     "hosts": {
