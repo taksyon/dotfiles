@@ -74,6 +74,7 @@ in
     ./programs/btop
     ./programs/claude.nix
     ./programs/repo-hooks.nix
+    ./programs/repo-autopull.nix
   ];
 
   programs.home-manager.enable = true;
