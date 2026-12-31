@@ -93,6 +93,8 @@ crit.setup({
         mediaNext        = keys(vars.kbMediaNext, "XF86AudioNext"),
         mediaPrev        = keys(vars.kbMediaPrev, "XF86AudioPrev"),
         mediaStop        = keys(vars.kbMediaStop, "XF86AudioStop"),
+        -- the shell's own editor, where vars.editor asks for it
+        editor           = vars.editor == "shell" and keys(vars.kbEditor) or nil,
     },
     -- can turn off shapes plugin here with plugin = false
     -- plugin = false,
@@ -297,8 +299,16 @@ end
 
 create_bind(vars.kbTerminal, counted(vars.terminal))
 create_bind(vars.kbBrowser, counted(vars.browser))
-create_bind(vars.kbEditor, counted(vars.editor))
-create_bind(vars.kbFileExplorer, counted(vars.fileExplorer))
+-- "shell" for the editor or the file manager is the shell's own: the editor
+-- has a key of the shell's (crit.setup above), the file manager is asked for
+if vars.editor ~= "shell" then
+    create_bind(vars.kbEditor, counted(vars.editor))
+end
+if vars.fileExplorer == "shell" then
+    create_bind(vars.kbFileExplorer, hl.dsp.exec_cmd("crit-shell ipc call files toggle"))
+else
+    create_bind(vars.kbFileExplorer, counted(vars.fileExplorer))
+end
 create_bind(vars.kbAudioSettings, counted(vars.audioSettings))
 if valid_keybind(vars.starApp) then
     create_bind(vars.kbStarApp, counted(vars.starApp))

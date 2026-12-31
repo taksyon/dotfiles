@@ -13,8 +13,11 @@ return {
     -- Apps
     terminal                     = "foot",
     browser                      = "firefox",
-    editor                       = "code",
-    fileExplorer                 = "thunar",
+    -- "shell" is criticality-shell's own (PROCEDURES, the text editor, and
+    -- Fuel handling, the file manager: the key brings it out and puts it
+    -- away); anything else is a command to start, "code" or "thunar" say
+    editor                       = "shell",
+    fileExplorer                 = "shell",
     audioSettings                = "pavucontrol",
     -- What the star key at the bottom of the Yoga's side column starts
     -- (kbStarApp): any command

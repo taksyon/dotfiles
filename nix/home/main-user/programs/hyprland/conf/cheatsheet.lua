@@ -14,6 +14,9 @@
 local vars = require("conf.vars")
 
 local function ws(var) return vars[var] .. " + 1-0" end
+-- An app's name for its line: the shell's own one by the name the shell
+-- gives it (vars.editor, vars.fileExplorer: "shell")
+local function app_name(cmd, own) return cmd == "shell" and own or cmd end
 
 local keybinds = {
     { "Workspaces", {
@@ -68,8 +71,8 @@ local keybinds = {
     { "Apps", {
         { "kbTerminal",                              "Terminal (" .. vars.terminal .. ")" },
         { "kbBrowser",                               "Browser (" .. vars.browser .. ")" },
-        { "kbEditor",                                "Editor (" .. vars.editor .. ")" },
-        { "kbFileExplorer",                          "Files (" .. vars.fileExplorer .. ")" },
+        { "kbEditor",                                "Editor (" .. app_name(vars.editor, "PROCEDURES") .. ")" },
+        { "kbFileExplorer",                          "Files (" .. app_name(vars.fileExplorer, "Fuel handling") .. ")" },
         { "kbAudioSettings",                         "Audio settings (" .. vars.audioSettings .. ")" },
         { "kbStarApp",                               "Star key (" .. tostring(vars.starApp) .. ")" },
         { "kbFavorites",                             "Favourites / bookmarks in the active window" },
