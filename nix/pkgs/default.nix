@@ -106,4 +106,19 @@ final: prev: {
   # (Quickshell + a C++ QML plugin); its own repo, checked out here as a git
   # submodule. Installed by home/main-user/programs/criticality-shell
   criticality-shell = final.callPackage ./criticality-shell/nix/local.nix { };
+
+  # hid-parser 0.1.0 (Solaar needs it) asks for flit_core below 4 to build
+  # and nixpkgs has 4.2: the build stops at "Unmet dependencies". It builds
+  # and passes its tests with 4, so the upper bound comes off. Drop once
+  # nixpkgs' hid-parser builds by itself.
+  pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+    (_: pyPrev: {
+      hid-parser = pyPrev.hid-parser.overridePythonAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace pyproject.toml \
+            --replace-fail "flit_core >=3.2,<4" "flit_core >=3.2"
+        '';
+      });
+    })
+  ];
 }
