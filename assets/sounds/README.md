@@ -5,6 +5,9 @@
 (`sounds.directory` in `shell.json` points here). A file there replaces the
 bundled sound of the same name.
 
+[SOUNDS.md](SOUNDS.md) says what each of them is like (measured by
+`measure-sounds.py`): read it before giving a new feature a sound.
+
 A sound gets there by hand: it is made, trimmed, and put into
 `criticality/` under the shell's name for it. A sound that goes with a
 motion (a drawer, a panel, a tray, the bar popouts' glitch, the special
