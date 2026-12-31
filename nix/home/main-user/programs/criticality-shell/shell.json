@@ -64,26 +64,25 @@
     },
     "bar": {
         "persistent": true,
-        "width": 100,
+        "width": 83,
         "side": "top",
         "height": 57,
         "sideSizes": {
             "left": 100,
-            "right": 89,
-            "top": 60,
-            "bottom": 63
+            "right": 83,
+            "top": 57,
+            "bottom": 61
         },
         "clickToOpen": true,
         "entries": [
-            "launcher",
             "workspaces",
-            "activeWindow",
             "spacer",
-            "tray",
             "status",
             "clock",
+            "power",
             "logo",
-            "power"
+            "activeWindow",
+            "tray"
         ],
         "excludedScreens": [],
         "screens": {},
