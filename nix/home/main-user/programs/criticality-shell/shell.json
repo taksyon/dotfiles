@@ -60,7 +60,16 @@
         "brackets": true,
         "tools": "bay",
         "toolsDwell": 180,
-        "toolsRelease": true
+        "toolsRelease": true,
+        "toolsOrder": [
+            "levels",
+            "log",
+            "assistant",
+            "checklist",
+            "calc",
+            "timer"
+        ],
+        "toolsHidden": []
     },
     "bar": {
         "persistent": true,
