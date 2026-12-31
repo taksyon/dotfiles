@@ -18,8 +18,10 @@ do: the rebuild would read it.
   `git clone -b main ~/.dotfiles ~/Dev/dotfiles-<branch>`, then
   `git switch -c <branch>` there (and `git submodule update --init` if it is
   to be evaluated or built there). Finished:
-  `git -C ~/.dotfiles pull --ff-only ~/Dev/dotfiles-<branch> <branch>`, push,
-  delete the clone. Its encrypted files stay encrypted: don't edit those there.
+  `git -C ~/.dotfiles fetch ~/Dev/dotfiles-<branch> <branch>` then
+  `git -C ~/.dotfiles merge --ff-only FETCH_HEAD` (not `pull --ff-only`:
+  `pull.rebase` is on here and it refuses while anything is uncommitted),
+  push, and delete the clone only after the push went through. Its encrypted files stay encrypted: don't edit those there.
 - Straight on `main` here: what a rebuild doesn't build from (this file,
   `claude/memory`, notes), the submodule pointer, and `shell.json: settings`.
 - History stays linear.
