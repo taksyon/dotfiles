@@ -51,6 +51,7 @@
     (brave.override {
       commandLineArgs = "--force-device-scale-factor=1.25";
     })
+    bubblewrap # bwrap: the sandbox coredrill runs tests in
 
     cabextract
     # cider-2 # Apple Music client, from a hand-downloaded AppImage (pkgs/cider-2.nix).
