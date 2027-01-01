@@ -9,6 +9,9 @@ final: prev: {
 
   sweet-cursors = final.callPackage ./sweet-cursors.nix { };
 
+  # Coding practice in the terminal, our own (github.com/taksyon/coredrill)
+  coredrill = final.callPackage ./coredrill.nix { };
+
   # Cider 2 (Apple Music client): paid and closed-source, so the AppImage is
   # bought, downloaded by hand to ~/.local/share/appimages/ and added to the
   # store with `nix-store --add-fixed sha256 <file>` (requireFile). Other

@@ -51,7 +51,6 @@
     (brave.override {
       commandLineArgs = "--force-device-scale-factor=1.25";
     })
-    bubblewrap # bwrap: the sandbox coredrill runs tests in
 
     cabextract
     # cider-2 # Apple Music client, from a hand-downloaded AppImage (pkgs/cider-2.nix).
@@ -61,6 +60,7 @@
     llvmPackages_23.clang-tools
     claude-code
     codex
+    coredrill # coding practice: Rust and bash problems (pkgs/)
     cmake
     csharp-ls # C# language server; runs with the dotnet on PATH, which must be 11
 
