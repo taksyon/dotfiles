@@ -642,6 +642,7 @@
         "folders": "shell",
         "vimKeys": true,
         "preview": true,
+        "pictureDefault": true,
         "portal": true,
         "swipe": true,
         "startIn": "",
