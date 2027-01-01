@@ -107,6 +107,10 @@ final: prev: {
   # submodule. Installed by home/main-user/programs/criticality-shell
   criticality-shell = final.callPackage ./criticality-shell/nix/local.nix { };
 
+  # Touchpad scrolling that coasts after a flick in every app window, a
+  # Hyprland plugin (home/main-user/programs/hyprland loads it)
+  hypr-kinetic-scroll = final.callPackage ./hypr-kinetic-scroll { };
+
   # hid-parser 0.1.0 (Solaar needs it) asks for flit_core below 4 to build
   # and nixpkgs has 4.2: the build stops at "Unmet dependencies". It builds
   # and passes its tests with 4, so the upper bound comes off. Drop once

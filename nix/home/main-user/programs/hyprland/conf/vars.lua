@@ -43,6 +43,22 @@ return {
     -- btop, nvim), so 0.3 made them move one item per swipe. foot scales its
     -- own scrollback with scrollback.multiplier (shell.nix) instead.
     touchpadTerminalScrollFactor = 1,
+    -- Kinetic scrolling: a two-finger flick keeps an app window scrolling
+    -- after the fingers lift, and a touch stops it (the hypr-kinetic-scroll
+    -- plugin, loaded in conf/input.lua). false unloads it on save. Browsers
+    -- are left to their own, and so is criticality-shell, which coasts by
+    -- itself.
+    kineticScroll                = true,
+    -- How hard a flick throws: the coast starts at this many times the
+    -- speed the fingers had.
+    kineticScrollPush            = 1.25,
+    -- How much of its speed the coast keeps from one 16 ms step to the
+    -- next, under 1: higher glides further (0.95 long, 0.88 short).
+    kineticScrollGlide           = 0.92,
+    -- Window classes (exact, as `hyprctl clients` gives them) that get no
+    -- coast: the shell's own windows, and the file and process lists, where
+    -- one step is one row.
+    kineticScrollOff             = { "org.quickshell", "yazi", "btop" },
     gestureFingers               = 3,
     workspaceSwipeFingers        = 3,
     gestureFingersMore           = 4,

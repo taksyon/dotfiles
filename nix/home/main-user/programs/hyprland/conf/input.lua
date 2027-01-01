@@ -51,6 +51,43 @@ hl.window_rule({
     scroll_touchpad = vars.touchpadTerminalScrollFactor,
 })
 
+-- Kinetic scrolling (vars.kineticScroll): the hypr-kinetic-scroll plugin,
+-- at the path Home Manager writes to ~/.config/hypr/kinetic-scroll.lua
+-- (../default.nix; no file, no plugin). Every load of the config names it
+-- again, or Hyprland unloads it: that is how false turns it off.
+local kinetic_note = (os.getenv("XDG_CONFIG_HOME") or ((os.getenv("HOME") or "") .. "/.config"))
+    .. "/hypr/kinetic-scroll.lua"
+if vars.kineticScroll then
+    local ok, path = pcall(dofile, kinetic_note)
+    local found = ok and type(path) == "string" and io.open(path)
+    if found then
+        found:close()
+        hl.plugin.load(path)
+    end
+end
+-- Its settings, once it is loaded: at login the config is read once before
+-- any plugin is, and its keys are unknown until then.
+local kinetic = vars.kineticScroll and hl.plugin and hl.plugin.kinetic_scroll
+if kinetic then
+    local factor = vars.touchpadScrollFactor
+    hl.config({
+        plugin = {
+            ["kinetic-scroll"] = {
+                enabled          = 1,
+                decel            = vars.kineticScrollGlide,
+                -- The plugin measures the fingers before any scroll factor
+                -- and sends its own steps times the global one, while app
+                -- windows get the fingers times touchpadWindowScrollFactor:
+                -- this makes the coast start from the speed the window saw.
+                delta_multiplier = vars.kineticScrollPush * vars.touchpadWindowScrollFactor / (factor > 0 and factor or 1),
+            },
+        },
+    })
+    for _, class in ipairs(vars.kineticScrollOff or {}) do
+        kinetic.disable(class)
+    end
+end
+
 -- Minecraft takes WASD and the mouse at once: let the touchpad work while
 -- typing there, and only there.
 local function is_minecraft(win)

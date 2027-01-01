@@ -1,0 +1,31 @@
+diff --git a/kinetic.cpp b/kinetic.cpp
+index 84d30b7..f9dcf48 100644
+--- a/kinetic.cpp
++++ b/kinetic.cpp
+@@ -114,6 +114,14 @@ void KineticState::onAxis(IPointer::SAxisEvent& e) {
+     if (!getKineticConfigInt("enabled", 1))
+         return;
+ 
++    // A layer surface (a bar, a panel) is under the pointer: leave it to
++    // scroll as it does. Window rules and classes say nothing about it.
++    if (g_pInputManager && g_pInputManager->m_lastFocusOnLS) {
++        if (m_tracking || m_decaying)
++            stopKinetic("layerSurface");
++        return;
++    }
++
+     const auto targetKeys = currentScrollTargetKeys();
+ 
+     if (getKineticConfigInt("stop_on_target_change", 1) && m_scrollTargetWindowKey != 0) {
+@@ -319,6 +327,11 @@ int KineticState::onDecayTimer(void* data) {
+         return 0;
+     }
+ 
++    if (g_pInputManager && g_pInputManager->m_lastFocusOnLS) {
++        self->stopKinetic("layerSurfaceDecay");
++        return 0;
++    }
++
+     const auto targetKeys = currentScrollTargetKeys();
+ 
+     if (getKineticConfigInt("stop_on_target_change", 1) && self->m_scrollTargetWindowKey != 0) {
