@@ -66,13 +66,14 @@ if vars.kineticScroll then
     end
 end
 -- Its settings, once it is loaded: at login the config is read once before
--- any plugin is, and its keys are unknown until then.
+-- any plugin is, and its keys are unknown until then. (Lua names them with
+-- an underscore: the plugin's plugin:kinetic-scroll:* is plugin.kinetic_scroll.*)
 local kinetic = vars.kineticScroll and hl.plugin and hl.plugin.kinetic_scroll
 if kinetic then
     local factor = vars.touchpadScrollFactor
     hl.config({
         plugin = {
-            ["kinetic-scroll"] = {
+            kinetic_scroll = {
                 enabled          = 1,
                 decel            = vars.kineticScrollGlide,
                 -- The plugin measures the fingers before any scroll factor
