@@ -282,12 +282,6 @@
       }
     ]
   },
-  "widget-state-21": {
-    "url": "https://localhost:47990/",
-    "icon": "icon-139edcd9-3de9-4944-b8ec-6dbee8b076fe",
-    "text": "Legion7A Sunshine",
-    "useWebsiteIcons": true
-  },
   "widgets": [
     {
       "type": "Currencies",
@@ -408,28 +402,6 @@
         "__type__": "vec2",
         "x": 5,
         "y": 1
-      }
-    },
-    {
-      "id": 21,
-      "type": "Button",
-      "position": {
-        "__type__": "vec2",
-        "x": 8,
-        "y": 0
-      },
-      "size": {
-        "__type__": "vec2",
-        "x": 5,
-        "y": 1
-      },
-      "theme": {
-        "showPanelBG": true,
-        "listBoxStyle": 0,
-        "color": "#007DB8",
-        "showText": true,
-        "fontScaling": 100,
-        "opacity": 40
       }
     }
   ]
