@@ -60,7 +60,7 @@
     llvmPackages_23.clang-tools
     claude-code
     codex
-    coredrill # coding practice: Rust and bash problems (pkgs/)
+    coredrill # coding practice: Rust and bash problems; coredrill-gui is its window (pkgs/)
     cmake
     csharp-ls # C# language server; runs with the dotnet on PATH, which must be 11
 
