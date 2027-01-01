@@ -163,9 +163,6 @@
             },
             "legion7a": {
                 "tempWarn": 98
-            },
-            "vengeance": {
-                "tempWarn": 100
             }
         }
     },
@@ -689,6 +686,9 @@
             },
             "assistant": {
                 "messageFontSize": 16
+            },
+            "plant": {
+                "tempWarn": 105
             }
         }
     }
