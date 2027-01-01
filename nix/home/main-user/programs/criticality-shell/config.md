@@ -805,6 +805,7 @@ recorder, keep-awake, and volume and brightness.
 |---|---|---|
 | `enabled` | `true` | `false` turns the control panel off. |
 | `showOnHover` | `true` | Bring the panel out when the pointer goes into its corner (no mark shows it). It goes away again when the pointer leaves. With `false`, open it with `crit-shell ipc call controls toggle` or the `criticality:controls` shortcut. |
+| `scale` | `0.7` | How big the panel's levers, keys and rows are drawn: `1` is their full size, which makes a panel most of a screen tall; `0.7` is about as tall as the apparatus rack. From `0.5` to `1`. The plain look's sheet is not scaled. |
 
 <!-- /keys -->
 
@@ -951,6 +952,7 @@ both. See the [manual](manual.md#assistant).
 |---|---|---|
 | `enabled` | `true` | `false` leaves it out: no slot, and the shortcut and IPC do nothing. |
 | `handle` | `true` | A lit slot in the right frame, between the event log's and the gauges, that opens and closes it. It glows while a reply is coming and flashes red while leave is asked. |
+| `suggestions` | `true` | What Claude Code thinks you may say next, dim in the empty box to type in after a reply: Tab puts it there to send or change. Claude's own tabs only; each is a small request more of your plan. `false`: none asked for. |
 | `width` | `520` | How wide the plate's contents are, in px before the shell's own scaling. Never more than half the screen. The conversation's margins (`margin`) come out of it. The editor's bench takes its share of the room left beside it. |
 | `margin` | `24` | The room left either side of the conversation, in px before the shell's own scaling, so that it reads as a column of text with margins and not from edge to edge. |
 | `measure` | `760` | The widest the conversation's column of text goes, in px before the shell's own scaling: in a wider plate or window it stays this wide, in the middle. `0` is as wide as there is room. |

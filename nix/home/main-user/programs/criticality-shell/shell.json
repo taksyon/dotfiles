@@ -388,7 +388,8 @@
     },
     "controls": {
         "enabled": true,
-        "showOnHover": true
+        "showOnHover": true,
+        "scale": 0.7
     },
     "apps": {
         "enabled": true,
@@ -428,6 +429,7 @@
     },
     "assistant": {
         "enabled": true,
+        "suggestions": true,
         "engine": "claude",
         "codeEngine": "claude",
         "codexCommand": "codex",
