@@ -90,13 +90,14 @@ of you and `"touch": true` on a touchscreen (see [Touchscreen](#touchscreen)):
 "monitors": {
   "vengeance": [
     { "output": "DP-3", "mode": "3840x2160@240", "position": "0x0", "scale": 1.6, "vrr": 0, "primary": true },
-    { "output": "DP-2", "mode": "3840x2160@240", "position": "2400x0", "scale": 1.6, "vrr": 0 }
+    { "output": "DP-2", "mode": "3840x2160@240", "position": "0x1350", "scale": 1.6, "vrr": 0 }
   ]
 }
 ```
 
 Output names are the connectors (`hyprctl monitors`). Positions are in
-scaled pixels: a 3840-wide screen at scale 1.6 is 2400 wide.
+scaled pixels: a 3840x2160 screen at scale 1.6 is 2400x1350, so here DP-2
+sits right below DP-3.
 
 - **Hyprland** gets them as `~/.config/hypr/screens.lua`. With more than one
   screen, each gets its own group of 10 workspaces in the order listed

@@ -31,7 +31,7 @@
       {
         "output": "DP-2",
         "mode": "3840x2160@240",
-        "position": "2400x0",
+        "position": "0x1350",
         "scale": 1.6,
         "vrr": 0
       }
