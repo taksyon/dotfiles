@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798887338,
-        "narHash": "sha256-IwmqG2+XRYfqNqUyxOui6giKtudDJ2MwqZENcAp6k8g=",
+        "lastModified": 1798887999,
+        "narHash": "sha256-7uylSPH8d3/ywCt0j1kuPq/wYNKOzCB6H6rxMr/EROA=",
         "owner": "taksyon",
         "repo": "applesauce",
-        "rev": "c75c9f42991de27378e301e62878dbf3c81ed777",
+        "rev": "90b2efb58e51bb7d8485943b86a00d1e3d32ee1f",
         "type": "github"
       },
       "original": {
