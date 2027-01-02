@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "applesauce": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798887338,
+        "narHash": "sha256-IwmqG2+XRYfqNqUyxOui6giKtudDJ2MwqZENcAp6k8g=",
+        "owner": "taksyon",
+        "repo": "applesauce",
+        "rev": "c75c9f42991de27378e301e62878dbf3c81ed777",
+        "type": "github"
+      },
+      "original": {
+        "owner": "taksyon",
+        "repo": "applesauce",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -199,6 +219,7 @@
     },
     "root": {
       "inputs": {
+        "applesauce": "applesauce",
         "home-manager": "home-manager",
         "nix-citizen": "nix-citizen",
         "nix-gaming": "nix-gaming",

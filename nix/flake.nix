@@ -26,6 +26,12 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    # applesauce, an Apple Music client (home/main-user/programs/applesauce.nix).
+    applesauce = {
+      url = "github:taksyon/applesauce";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # For Star Citizen
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-citizen = {

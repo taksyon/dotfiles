@@ -235,9 +235,9 @@ return {
                 move    = true,
             },
             feishin = { match = { { class = "feishin" } }, move = true },
-            -- its website in a Firefox of its own (programs/apple-music.nix);
-            -- started from the launcher, not by this key
-            applemusic = { match = { { class = "apple-music" } }, move = true },
+            -- applesauce (programs/applesauce.nix); started from the
+            -- launcher, not by this key
+            applemusic = { match = { { class = "applesauce" } }, move = true },
         },
         sysmon = {
             -- the same foot window conf/autostart.lua starts there

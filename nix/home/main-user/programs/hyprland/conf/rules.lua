@@ -135,7 +135,7 @@ tagged_rule(system_monitor_tag, { "btop" }, "class")
 tagged_rule(music_player_tag, {
     "feishin|Supersonic|Plexamp",                                  -- Self hosted
     "Spotify",                                                     -- Spotify
-    "Cider|apple-music",                                           -- Apple music (apple-music: programs/apple-music.nix)
+    "Cider|applesauce",                                            -- Apple music (applesauce: programs/applesauce.nix)
     "com.github.th-ch.youtube-music|com-maxrave-simpmusic-MainKt", -- YouTube music
 }, "class")
 tagged_rule(music_player_tag, {
